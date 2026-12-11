@@ -142,7 +142,15 @@
 <section class="tab" id="education" role="tabpanel">
   <div class="wrap">
     <h2>Education</h2>
-    <p class="lead">Workshops, school visits and plain answers for neighbours who want to understand the bees next door.</p>
+    <p class="lead">A bookable service: hands-on beekeeping classes, school visits and talks, led by our keepers at your site or at one of our hives.</p>
+    <ul class="ticks">
+      <li>Sessions shaped to the group: beginners, classrooms, residents or staff</li>
+      <li>Live observation frame and protective gear provided where the session calls for it</li>
+      <li>One-off sessions or a series through the season</li>
+      <li>Part of <a href="#beebetter" data-go="beebetter">Bee-Better</a>, our educational outreach program</li>
+    </ul>
+    <div class="row"><button class="cta" data-go="contact" data-svc="Education">Request education</button></div>
+    <h2 style="margin-top:36px">Classes and visits</h2>
     <div class="grid">
       <div class="card"><h3>Beginner beekeeping</h3><p>Hive anatomy, the colony's year, suits and smoke, and your first inspection with a keeper beside you.</p></div>
       <div class="card"><h3>School and youth visits</h3><p>An observation frame, the life of a worker bee, pollination and why cities need bees.</p></div>
@@ -254,7 +262,7 @@ const SERVICES = [
    points:["Swarm collection from trees, fences, cars and walls","Live removal of established colonies from structures","Bees rehomed, never exterminated","Advice on keeping them from coming back"]},
   {id:"harvest", name:"Honey Harvest", icon:"◉", blurb:"Extraction and jarring of your own local honey.",
    points:["Harvest timed to leave the colony enough for winter","Extraction, filtering and jarring","Labels for hosts who share or gift their honey","Wax and comb by request"]},
-  {id:"education", name:"Education", icon:"✎", blurb:"Workshops, school visits and community talks.", points:[]}
+  {id:"education", name:"Education", icon:"✎", blurb:"Bookable classes, school visits and community talks.", points:[]}
 ];
 
 // Service cards on Home + service tabs
@@ -283,7 +291,7 @@ function show(id, svc){
 }
 // deep links: index.html#about opens that tab
 const startTab=location.hash.slice(1);
-if(startTab&&document.getElementById(startTab)?.classList.contains("tab")) setTimeout(()=>show(startTab),0);
+if(startTab&&document.getElementById(startTab)?.classList.contains("tab")) setTimeout(()=>{show(startTab); setTimeout(()=>window.scrollTo({top:0}),80);},0);   // undo the browser's own jump to the #anchor, which hides the title under the menu
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-go]"); if(!t) return;
   show(t.dataset.tab||t.dataset.go, t.dataset.svc);
