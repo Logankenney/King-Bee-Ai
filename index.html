@@ -23,7 +23,7 @@
   nav button:hover{background:#2a241a}
   nav button[aria-selected="true"]{background:var(--honey);color:var(--coat);font-weight:600}
   .hero{background:radial-gradient(circle at 80% 20%,#ffe28a 0,transparent 45%),linear-gradient(180deg,var(--comb),var(--paper));border-bottom:1px solid var(--line)}
-  .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding-top:48px;padding-bottom:48px}
+  .hero .wrap{padding-top:72px;padding-bottom:72px}.hero .wrap>div{max-width:680px}
   h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.1;margin:0 0 14px}
   h2{font-size:1.7rem;margin:0 0 10px}
   h3{margin:0 0 6px}
@@ -54,12 +54,28 @@
   footer a{color:var(--honey)}
 
   /* Mee agent (name and colours from mee/queen-bee/agent.json) */
-  .mee{position:relative;background:#fffdf6;border:1px solid var(--line);border-radius:18px;padding:12px}
-  .mee canvas{width:100%;height:auto;display:block}
-  .mee .tag{position:absolute;top:10px;left:12px;background:var(--coat);color:var(--honey);font-size:.75rem;padding:3px 9px;border-radius:999px;font-weight:600}
-  .mee .pause{position:absolute;top:8px;right:10px;font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
-  .chat{margin-top:10px;display:grid;gap:8px}
-  .log{max-height:190px;overflow:auto;display:grid;gap:6px;font-size:.93rem}
+  /* free-floating Mee, like Rova on Traveler Ai: no frame, fixed to the screen, flies in place, opens a chat pop-up */
+  .mee-fly{position:fixed;right:24px;bottom:22px;width:200px;height:228px;z-index:40;will-change:transform}
+  .mee-fly .body{all:unset;display:block;width:100%;height:100%;cursor:pointer;border-radius:50%}
+  .mee-fly canvas{width:100%;height:100%;display:block;pointer-events:none;transition:transform .3s cubic-bezier(.2,1.4,.4,1),filter .3s ease}
+  .mee-fly .body:hover canvas,.mee-fly .body:focus-visible canvas,.mee-fly .body[aria-expanded="true"] canvas{transform:scale(1.07);filter:drop-shadow(0 10px 18px rgba(201,141,0,.4))}
+  .mee-fly .body:focus-visible{outline:3px solid var(--honey);outline-offset:-6px}
+  .mee-tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);white-space:nowrap;background:var(--coat);color:var(--honey);font-size:.72rem;padding:3px 9px;border-radius:999px;font-weight:600;pointer-events:none}
+  .mee-pause{position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:.7rem;cursor:pointer;line-height:1}
+  .mee-hint{position:absolute;right:calc(100% - 18px);top:34px;width:190px;background:#fff;border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:9px 12px;font-size:.88rem;box-shadow:0 14px 30px -18px rgba(27,23,18,.5);animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+  .mee-pop{position:fixed;right:24px;bottom:262px;width:min(360px,92vw);z-index:41;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -28px rgba(27,23,18,.55);display:flex;flex-direction:column;max-height:440px;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+  .mee-pop[hidden],.mee-hint[hidden]{display:none}
+  .mp-head{display:flex;align-items:baseline;gap:.4rem;padding:.8rem 1rem .4rem}.mp-head span{font-size:.75rem;color:var(--muted)}
+  .mp-x{margin-left:auto;border:0;background:none;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--muted)}
+  .mee-pop .log{flex:1;padding:.2rem 1rem .6rem;min-height:90px}
+  .mee-pop .chips{padding:0 1rem .5rem}
+  .mee-pop .ask{padding:.6rem .7rem .7rem;border-top:1px solid var(--line)}
+  .mee-pop .ask input{border-radius:999px;padding:.5rem .9rem}
+  .mee-pop .ask .send{width:2.4rem;border:0;border-radius:50%;background:var(--coat);color:var(--honey);font-size:1rem;cursor:pointer}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+  @media (max-width:820px){.mee-fly{width:120px;height:137px;right:10px;bottom:10px}.mee-hint{display:none}.mee-pop{left:4vw;right:4vw;width:auto;bottom:156px}}
+  @media (prefers-reduced-motion:reduce){.mee-pop,.mee-hint{animation:none}}
+  .log{max-height:220px;overflow:auto;display:grid;gap:6px;font-size:.93rem;align-content:start}
   .msg{padding:8px 11px;border-radius:12px;max-width:90%}
   .msg.bee{background:var(--comb);border:1px solid #f1dc9c}
   .msg.you{background:var(--coat);color:#fff;justify-self:end}
@@ -67,7 +83,7 @@
   .ask input{flex:1}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .chips button{font-size:.8rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
-  @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.face{grid-template-columns:1fr}}
+  @media (max-width:820px){.face{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -101,19 +117,6 @@
         <div class="row">
           <button class="cta" data-go="contact">Request a visit</button>
           <button class="cta alt" data-go="education">Learn about bees</button>
-        </div>
-      </div>
-      <div class="mee" id="mee">
-        <span class="tag"><span data-mee-name>Bee-yonce</span> · AI agent</span>
-        <button class="pause" id="meePause" aria-pressed="false">Pause</button>
-        <canvas id="meeCanvas" width="420" height="300" role="img" aria-label="The King Bee Ai agent, a small animated queen bee in a black lab coat and crown"></canvas>
-        <div class="chat">
-          <div class="log" id="log" aria-live="polite"></div>
-          <div class="chips" id="chips"></div>
-          <form class="ask" id="askForm" onsubmit="return false">
-            <input id="ask" placeholder="Ask about our services" aria-label="Ask the King Bee Ai agent">
-            <button class="cta" type="submit">Ask</button>
-          </form>
         </div>
       </div>
     </div>
@@ -190,6 +193,23 @@
 </section>
 </main>
 
+<!-- Mee agent: free floating, opens a chat pop-up -->
+<div class="mee-fly" id="meeFly">
+  <div class="mee-hint" id="meeHint" hidden>Hi, I'm <span data-mee-name>Bee-yonce</span>, an AI agent. Tap me to ask about our services.</div>
+  <button type="button" class="body" id="meeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="meePop" aria-label="Chat with the King Bee Ai agent"><canvas id="meeCanvas" width="220" height="250" role="img" aria-label="The King Bee Ai agent, a small animated queen bee in a black lab coat and crown"></canvas></button>
+  <button type="button" class="mee-pause" id="meePause" aria-pressed="false" aria-label="Pause the animation">❚❚</button>
+  <span class="mee-tag"><span data-mee-name>Bee-yonce</span> · AI agent</span>
+</div>
+<div class="mee-pop" id="meePop" role="dialog" aria-label="Chat with the King Bee Ai agent" hidden>
+  <div class="mp-head"><strong data-mee-name>Bee-yonce</strong><span>AI agent · answers from this site</span><button type="button" class="mp-x" id="meeClose" aria-label="Close chat">×</button></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="ask" id="askForm" onsubmit="return false">
+    <input id="ask" placeholder="Ask about our services" aria-label="Ask the King Bee Ai agent">
+    <button class="send" type="submit" aria-label="Send">➤</button>
+  </form>
+</div>
+
 <footer>
   <div class="wrap">
     King Bee Ai · Urban Beehive Services · New York, Connecticut, New Jersey, Pennsylvania · a <a href="https://mentisveritas.com">Mentis Veritas</a> family product.
@@ -239,7 +259,7 @@ function show(id, svc){
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===id));
   if(svc){document.getElementById("svc").value=svc;}
   window.scrollTo({top:0});
-  if(id!=="home") bee.say("point");
+  if(id!=="home"){ bee.say("point"); bee.flip&&bee.flip(); }
 }
 // deep links: index.html#about opens that tab
 const startTab=location.hash.slice(1);
@@ -265,22 +285,16 @@ function stroke(w=3){g.lineWidth=w;g.lineCap="round";g.lineJoin="round";g.stroke
 function ell(x,y,rx,ry,fill){g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){g.fillStyle=fill;g.fill();}g.stroke();}
 
 function draw(){
-  const W=cv.width,H=cv.height; g.clearRect(0,0,W,H);
-  const bob=bee.paused?0:Math.sin(bee.t*2)*3, cx=200, base=250;
-  // wireframe floor
-  g.save();g.strokeStyle="rgba(201,141,0,.25)";g.lineWidth=1;
-  for(let i=-6;i<=6;i++){g.beginPath();g.moveTo(cx+i*18,base);g.lineTo(cx+i*55,H);g.stroke();}
-  for(let j=0;j<4;j++){const y=base+j*j*4+j*6;g.beginPath();g.moveTo(40,y);g.lineTo(360,y);g.stroke();}
-  g.restore();
-  g.fillStyle="rgba(0,0,0,.12)";g.beginPath();g.ellipse(cx,base+4,52,9,0,0,7);g.fill();
-  // server + data line
-  g.fillStyle="#fff";stroke(2);g.strokeRect(330,40,46,60);
-  for(let i=0;i<3;i++){g.beginPath();g.moveTo(337,55+i*16);g.lineTo(369,55+i*16);g.stroke();
-    g.fillStyle=C.accent;g.beginPath();g.arc(366,51+i*16,2.5,0,7);g.fill();}
+  g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height);
+  const S=0.9; g.setTransform(S,0,0,S,110-200*S,8-18*S);   // drawing space is 400 wide; fit her to the frameless canvas
+  const bob=bee.paused?0:Math.sin(bee.t*2.4)*5, cx=200;
+  // soft hover shadow (she flies; no floor)
+  g.fillStyle=`rgba(27,23,18,${bee.paused?.10:.07+Math.sin(bee.t*2.4)*.03})`;g.beginPath();g.ellipse(cx,262,40-bob,7,0,0,7);g.fill();
+  // AI signal: dashed data line from the antenna up to the server, out of frame
   const ax=cx+26, ay=46+bob;
   g.save();g.setLineDash([5,6]);g.strokeStyle="rgba(201,141,0,.6)";g.lineWidth=2;
-  g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(290,10,330,62);g.stroke();g.restore();
-  packets.forEach(p=>{const u=p,x=(1-u)*(1-u)*ax+2*(1-u)*u*290+u*u*330,y=(1-u)*(1-u)*ay+2*(1-u)*u*10+u*u*62;
+  g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(300,40,330,-20);g.stroke();g.restore();
+  packets.forEach(p=>{const u=p,x=(1-u)*(1-u)*ax+2*(1-u)*u*300+u*u*330,y=(1-u)*(1-u)*ay+2*(1-u)*u*40+u*u*-20;
     g.fillStyle=C.accent;g.fillRect(x-3,y-3,6,6);});
   const y0=bob;
   // wings
@@ -345,17 +359,27 @@ function draw(){
   [-36,36].forEach(dx=>{for(let i=0;i<3;i++){g.beginPath();g.moveTo(cx+dx-6+i*5,128+y0);g.lineTo(cx+dx-9+i*5,134+y0);g.stroke();}});
   stroke(2.5);g.strokeStyle="#b8325a";g.beginPath();g.moveTo(cx-8,128+y0);g.quadraticCurveTo(cx-4,134+y0,cx,128+y0);g.quadraticCurveTo(cx+4,134+y0,cx+8,128+y0);g.stroke();
   // sparkles
-  if(!bee.paused){[[70,70],[120,30],[300,150]].forEach(([x,y],i)=>{const s=3+Math.max(0,Math.sin(bee.t*3+i*2))*5;
+  if(!bee.paused){[[92,140],[300,190],[110,40]].forEach(([x,y],i)=>{const s=3+Math.max(0,Math.sin(bee.t*3+i*2))*5;
     g.fillStyle=C.accent;g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s/3,y);g.lineTo(x,y+s);g.lineTo(x-s/3,y);g.closePath();g.fill();
     g.beginPath();g.moveTo(x-s,y);g.lineTo(x,y+s/3);g.lineTo(x+s,y);g.lineTo(x,y-s/3);g.closePath();g.fill();});}
   // speech bubble
   if(bee.mood==="think"||bee.mood==="done"){
-    g.fillStyle="#fff";stroke(2);g.beginPath();g.roundRect(40,40,70,40,12);g.fill();g.stroke();
-    if(bee.mood==="think"){for(let i=0;i<3;i++){g.fillStyle=Math.floor(bee.t*4)%3===i?C.accent:"#ccc";g.beginPath();g.arc(60+i*15,60,4,0,7);g.fill();}}
-    else{g.strokeStyle=C.ok||"#2f7d4f";g.strokeStyle="#2f7d4f";g.lineWidth=4;g.beginPath();g.moveTo(62,60);g.lineTo(72,70);g.lineTo(90,50);g.stroke();}
+    g.fillStyle="#fff";stroke(2);g.beginPath();g.roundRect(256,150,64,38,12);g.fill();g.stroke();
+    if(bee.mood==="think"){for(let i=0;i<3;i++){g.fillStyle=Math.floor(bee.t*4)%3===i?C.accent:"#ccc";g.beginPath();g.arc(274+i*14,169,4,0,7);g.fill();}}
+    else{g.strokeStyle="#2f7d4f";g.lineWidth=4;g.beginPath();g.moveTo(276,169);g.lineTo(285,178);g.lineTo(301,160);g.stroke();}
   }
 }
 
+// free flight: a slow figure-eight in place, a tilt into the turn, and a loop-the-loop hop when something happens
+const flyEl=document.getElementById("meeFly"), flyBody=document.getElementById("meeBtn");
+function fly(){
+  const t=bee.t, small=innerWidth<820, A=small?14:46, B=small?8:18;
+  let x=(Math.sin(t*.55)-1)*A, y=Math.sin(t*1.1)*B, r=Math.cos(t*.55)*5;
+  if(bee.hop>0){const u=1-bee.hop/1.2; x-=Math.abs(Math.sin(u*Math.PI*2))*(small?16:40); y-=Math.sin(u*Math.PI)*(small?40:90); r+=u*360;}
+  flyEl.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  flyBody.style.transform=`rotate(${r.toFixed(1)}deg)`;   // she tilts; her label and hint stay level
+}
+bee.hop=0; bee.flip=()=>{ if(!bee.paused) bee.hop=1.2; };
 let last=performance.now(), runFor=0;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000); last=now;
@@ -365,15 +389,25 @@ function loop(now){
     if(bee.blink>0) bee.blink-=dt;
     packets=packets.map(p=>(p+dt*.35)%1);
     if(bee.moodT>0){bee.moodT-=dt; if(bee.moodT<=0&&bee.mood!=="think") bee.mood="idle";}
+    if(bee.hop>0) bee.hop=Math.max(0,bee.hop-dt);
+    fly();
   }
   draw(); requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 
 const pauseBtn=document.getElementById("meePause");
-function setPaused(p){bee.paused=p;pauseBtn.textContent=p?"Play":"Pause";pauseBtn.setAttribute("aria-pressed",p);}
+function setPaused(p){bee.paused=p;pauseBtn.textContent=p?"▶":"❚❚";pauseBtn.setAttribute("aria-pressed",p);pauseBtn.setAttribute("aria-label",p?"Play the animation":"Pause the animation");if(p){flyEl.style.transform="";flyBody.style.transform="";}}
 setPaused(reduce);
 pauseBtn.onclick=()=>setPaused(!bee.paused);
+// open and close the chat pop-up, like Rova
+const meeBtn=document.getElementById("meeBtn"), pop=document.getElementById("meePop"), hint=document.getElementById("meeHint");
+function openChat(open){pop.hidden=!open;meeBtn.setAttribute("aria-expanded",open);hint.hidden=true;
+  if(open){bee.say("wave");bee.flip();setTimeout(()=>document.getElementById("ask").focus(),50);} else meeBtn.focus();}
+meeBtn.onclick=()=>openChat(pop.hidden);
+document.getElementById("meeClose").onclick=()=>openChat(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)openChat(false);});
+setTimeout(()=>{if(pop.hidden){hint.hidden=false;bee.say("wave");setTimeout(()=>hint.hidden=true,8000);}},1200);
 
 // ---- Mee answers: only from what this page says (true claims only) ----
 const KB=[
