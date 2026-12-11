@@ -82,6 +82,10 @@
   .ask{display:flex;gap:6px}
   .ask input{flex:1}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .filt button{font-size:.95rem;padding:7px 14px}.filt button[aria-pressed="true"]{background:var(--honey);border-color:var(--honey);font-weight:600}
+  .note{font-size:.9rem;color:#5b5140;margin:.6rem 0 0}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin:.2rem 0 .6rem}.badge{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
+  .badge.commercial{background:#fff1c7;border-color:#c98d00;color:#5a3d00}.badge.institutional{background:#e6f1fb;border-color:#3b82c4;color:#123d66}
   .chips button{font-size:.8rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
   @media (max-width:820px){.face{grid-template-columns:1fr}}
 </style>
@@ -99,7 +103,7 @@
       <button role="tab" data-tab="maintenance">Maintenance</button>
       <button role="tab" data-tab="swarm">Swarm Removal</button>
       <button role="tab" data-tab="harvest">Honey Harvest</button>
-      <button role="tab" data-tab="education">Education</button>
+      <button role="tab" data-tab="education">Education Portal</button>
       <button role="tab" data-tab="beebetter">Bee-Better</button>
       <button role="tab" data-tab="about">About Us</button>
       <button role="tab" data-tab="contact">Contact</button>
@@ -141,22 +145,21 @@
 <!-- EDUCATION -->
 <section class="tab" id="education" role="tabpanel">
   <div class="wrap">
-    <h2>Education</h2>
-    <p class="lead">A bookable service: hands-on beekeeping classes, school visits and talks, led by our keepers at your site or at one of our hives.</p>
+    <h2>Education Portal</h2>
+    <p class="lead">Our education service: every King Bee Ai course in one place. Hands-on beekeeping classes, school visits and talks, led by our keepers at your site or at one of our hives.</p>
     <ul class="ticks">
       <li>Sessions shaped to the group: beginners, classrooms, residents or staff</li>
       <li>Live observation frame and protective gear provided where the session calls for it</li>
       <li>One-off sessions or a series through the season</li>
-      <li>Part of <a href="#beebetter" data-go="beebetter">Bee-Better</a>, our educational outreach program</li>
+      <li>Courses for schools and community groups also run through <a href="#beebetter" data-go="beebetter">Bee-Better</a>, our educational outreach program</li>
     </ul>
-    <div class="row"><button class="cta" data-go="contact" data-svc="Education">Request education</button></div>
-    <h2 style="margin-top:36px">Classes and visits</h2>
-    <div class="grid">
-      <div class="card"><h3>Beginner beekeeping</h3><p>Hive anatomy, the colony's year, suits and smoke, and your first inspection with a keeper beside you.</p></div>
-      <div class="card"><h3>School and youth visits</h3><p>An observation frame, the life of a worker bee, pollination and why cities need bees.</p></div>
-      <div class="card"><h3>Workplace and community talks</h3><p>For buildings hosting hives: what to expect, how to stay safe, and how the honey gets made.</p></div>
-      <div class="card"><h3>Pollinator-friendly planting</h3><p>Balcony, rooftop and garden plants that feed bees through the season.</p></div>
+    <div class="row"><button class="cta" data-go="contact" data-svc="Education Portal">Request a course</button></div>
+    <h2 style="margin-top:36px">Courses</h2>
+    <div class="chips filt" role="group" aria-label="Show courses for">
+      <button data-filt="all" aria-pressed="true">All courses</button><button data-filt="commercial" aria-pressed="false">Commercial</button><button data-filt="institutional" aria-pressed="false">Institutional</button>
     </div>
+    <p class="note">Commercial: businesses, building hosts and private groups. Institutional: schools, nonprofits, community and public bodies.</p>
+    <div class="grid" id="portalGrid"></div>
     <h2 style="margin-top:36px">Bee basics</h2>
     <details><summary>Are honey bees aggressive?</summary><p>Foraging honey bees away from the hive rarely sting. Colonies defend the hive itself, which is why we place hives away from foot traffic and handle inspections.</p></details>
     <details><summary>What is a swarm?</summary><p>A swarm is how a colony reproduces: the old queen leaves with about half the bees. Swarms are usually calm because they have no hive to defend yet. Call us rather than spraying them.</p></details>
@@ -170,7 +173,10 @@
   <div class="wrap">
     <h2>Bee-Better</h2>
     <p class="lead"><strong>Our educational outreach program.</strong> Bee-Better takes King Bee Ai out into schools, community groups and workplaces across New York, Connecticut, New Jersey and Pennsylvania, to teach neighbours why city bees matter and how everyone can help them thrive.</p>
-    <div class="row"><button class="cta" data-go="contact">Bring Bee-Better to your group</button> <button class="cta alt" data-go="education">See our classes</button></div>
+    <div class="row"><button class="cta" data-go="contact">Bring Bee-Better to your group</button> <button class="cta alt" data-go="education">Education Portal</button></div>
+    <h2 style="margin-top:36px">Bee-Better courses</h2>
+    <p>Education is at the heart of outreach. These Education Portal courses are offered to schools, nonprofits and community groups. <a href="#education" data-go="education">See every course in the Education Portal</a>.</p>
+    <div class="grid" id="outreachGrid"></div>
     <h2 style="margin-top:36px">How you can Bee-Better</h2>
     <p>Small things anyone can do, on a rooftop, a balcony or a backyard, to make the city a better place for bees.</p>
     <div class="grid">
@@ -209,7 +215,7 @@
     <p>Email us at <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>, or fill in the form below: it opens your own email app with the request written out, ready to send.</p>
     <form id="visitForm">
       <label>Service
-        <select id="svc"><option>Hive Installs</option><option>Maintenance</option><option>Swarm Removal</option><option>Honey Harvest</option><option>Education</option></select>
+        <select id="svc"><option>Hive Installs</option><option>Maintenance</option><option>Swarm Removal</option><option>Honey Harvest</option><option>Education Portal</option></select>
       </label>
       <label>State<select id="fState"><option>New York</option><option>Connecticut</option><option>New Jersey</option><option>Pennsylvania</option></select></label>
       <label>Town or ZIP <input id="fTown" placeholder="We serve NY, CT, NJ and PA"></label>
@@ -253,6 +259,18 @@ document.getElementById("visitForm").addEventListener("submit",e=>{e.preventDefa
   const subject=`Visit request: ${v("svc")} (${v("fState")})`;
   const body=`Name: ${v("fName")}\nService: ${v("svc")}\nState: ${v("fState")}\nTown or ZIP: ${v("fTown")}\n\n${v("fMsg")}`;
   location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;});
+/*EDU-CONFIG*/const PROGRAMS = [{"id": "beginner-beekeeping", "name": "Beginner beekeeping", "summary": "Hive anatomy, the colony's year, suits and smoke, and your first inspection with a keeper beside you.", "designation": "commercial"}, {"id": "school-youth", "name": "School and youth visits", "summary": "An observation frame, the life of a worker bee, pollination and why cities need bees.", "designation": "institutional"}, {"id": "workplace-community", "name": "Workplace and community talks", "summary": "For buildings and groups hosting hives: what to expect, how to stay safe, and how the honey gets made.", "designation": "both"}, {"id": "pollinator-planting", "name": "Pollinator-friendly planting", "summary": "Balcony, rooftop and garden plants that feed bees through the season.", "designation": "both"}];/*END-EDU-CONFIG*/
+// Rendered from PROGRAMS (education/programs.json, synced by `python -m kingbee edu sync`). Designation is set by an admin only.
+const LABEL={commercial:"Commercial",institutional:"Institutional"};
+function courseCard(p){const tags=p.designation==="both"?["commercial","institutional"]:[p.designation];
+  return `<div class="card"><h3>${p.name}</h3><div class="badges">${tags.map(t=>`<span class="badge ${t}">${LABEL[t]}</span>`).join("")}</div><p>${p.summary}</p><button class="cta alt" data-go="contact" data-svc="Education Portal" data-course="${p.name}">Request this course</button></div>`;}
+function renderCourses(filt="all"){
+  document.getElementById("portalGrid").innerHTML=PROGRAMS.filter(p=>filt==="all"||p.designation===filt||p.designation==="both").map(courseCard).join("");
+  document.querySelectorAll(".filt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filt===filt));}
+renderCourses();
+document.getElementById("outreachGrid").innerHTML=PROGRAMS.filter(p=>p.designation!=="commercial").map(courseCard).join("");
+document.querySelector(".filt").addEventListener("click",e=>{const b=e.target.closest("[data-filt]"); if(b) renderCourses(b.dataset.filt);});
+
 const SERVICES = [
   {id:"installs", name:"Hive Installs", icon:"⬡", blurb:"Rooftop, backyard and balcony hives, sited for the bees and the neighbours.",
    points:["Site survey: sun, wind, water, flight path and foot traffic","Check of local rules before anything is placed","Hive, stand, colony and first inspection included","Hosting options for buildings, schools and businesses"]},
@@ -262,7 +280,7 @@ const SERVICES = [
    points:["Swarm collection from trees, fences, cars and walls","Live removal of established colonies from structures","Bees rehomed, never exterminated","Advice on keeping them from coming back"]},
   {id:"harvest", name:"Honey Harvest", icon:"◉", blurb:"Extraction and jarring of your own local honey.",
    points:["Harvest timed to leave the colony enough for winter","Extraction, filtering and jarring","Labels for hosts who share or gift their honey","Wax and comb by request"]},
-  {id:"education", name:"Education", icon:"✎", blurb:"Bookable classes, school visits and community talks.", points:[]}
+  {id:"education", name:"Education Portal", icon:"✎", blurb:"Bookable courses for businesses, schools and community groups.", points:[]}
 ];
 
 // Service cards on Home + service tabs
@@ -295,6 +313,7 @@ if(startTab&&document.getElementById(startTab)?.classList.contains("tab")) setTi
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-go]"); if(!t) return;
   show(t.dataset.tab||t.dataset.go, t.dataset.svc);
+  if(t.dataset.course){const m=document.getElementById("fMsg"); m.value=`Course: ${t.dataset.course}\n`+m.value.replace(/^Course: .*\n/,"");}
 });
 
 // ---- Mee agent (vMia), drawn in code. Name and colours: written by `python -m kingbee mee sync|rename` ----
@@ -487,7 +506,7 @@ const KB=[
   {k:["maint","inspect","mite","winter","feed","queen","health"],a:"Maintenance: seasonal inspections, queen and brood checks, mite monitoring and winter prep. See the Maintenance tab.",tab:"maintenance"},
   {k:["swarm","remove","removal","wall","tree","colony in"],a:"Swarm Removal: live, humane collection and rehoming. Please don't spray a swarm; they're usually calm. See the Swarm Removal tab.",tab:"swarm"},
   {k:["honey","harvest","extract","jar","wax","comb"],a:"Honey Harvest: we time the harvest to leave the colony enough for winter, then extract, filter and jar it. See the Honey Harvest tab.",tab:"harvest"},
-  {k:["learn","class","school","workshop","teach","education","talk"],a:"Education: beginner beekeeping, school and youth visits, community talks and pollinator planting. See the Education tab.",tab:"education"},
+  {k:["learn","class","school","workshop","teach","education","talk"],a:"Education Portal: courses for businesses (commercial) and for schools and community groups (institutional), from beginner beekeeping to pollinator planting. Schools and groups can also join Bee-Better, our outreach program.",tab:"education"},
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
   {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Email hello@kingbee.com or use the Contact tab to request a visit.",tab:"contact"},
   {k:["area","where","city","location","zip","near"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Use the Contact tab to ask whether we reach your town.",tab:"contact"},
