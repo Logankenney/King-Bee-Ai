@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>King Bee Ai · Urban Beehive Services</title>
-<meta name="description" content="Urban beehive services: hive installs, maintenance, swarm removal, honey harvest and education. A Mentis Veritas family product.">
+<meta name="description" content="Urban beehive services in New York, Connecticut, New Jersey and Pennsylvania: hive installs, maintenance, swarm removal, honey harvest and an Education Portal. A Mentis Veritas family product.">
+<link rel="canonical" href="https://logankenney.github.io/King-Bee-Ai/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="King Bee Ai"><meta property="og:title" content="King Bee Ai · Urban Beehive Services">
+<meta property="og:description" content="Hive installs, maintenance, swarm removal, honey harvest and education across NY, CT, NJ and PA.">
 <style>
   :root{
     --ink:#1b1712; --paper:#fffaf0; --honey:#f2b705; --honey-deep:#c98d00; --comb:#fff1c7;
@@ -84,6 +87,8 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .filt button{font-size:.95rem;padding:7px 14px}.filt button[aria-pressed="true"]{background:var(--honey);border-color:var(--honey);font-weight:600}
   .note{font-size:.9rem;color:#5b5140;margin:.6rem 0 0}
+  .feature{display:flex;gap:16px;align-items:flex-start;margin-top:32px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#fff1c7,#ffe08a);border:2px solid var(--honey)}
+  .feature h3{margin:0 0 4px}.feature p{margin:0}.feature .row{margin-top:12px}.ficon{font-size:2rem;line-height:1;color:var(--honey-deep)}
   .badges{display:flex;gap:6px;flex-wrap:wrap;margin:.2rem 0 .6rem}.badge{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
   .badge.commercial{background:#fff1c7;border-color:#c98d00;color:#5a3d00}.badge.institutional{background:#e6f1fb;border-color:#3b82c4;color:#123d66}
   .chips button{font-size:.8rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
@@ -102,7 +107,6 @@
       <button role="tab" data-tab="installs">Hive Installs</button>
       <button role="tab" data-tab="maintenance">Maintenance</button>
       <button role="tab" data-tab="swarm">Swarm Removal</button>
-      <button role="tab" data-tab="harvest">Honey Harvest</button>
       <button role="tab" data-tab="education">Education Portal</button>
       <button role="tab" data-tab="beebetter">Bee-Better</button>
       <button role="tab" data-tab="about">About Us</button>
@@ -140,7 +144,6 @@
 <section class="tab" id="installs" role="tabpanel"></section>
 <section class="tab" id="maintenance" role="tabpanel"></section>
 <section class="tab" id="swarm" role="tabpanel"></section>
-<section class="tab" id="harvest" role="tabpanel"></section>
 
 <!-- EDUCATION -->
 <section class="tab" id="education" role="tabpanel">
@@ -154,6 +157,7 @@
       <li>Courses for schools and community groups also run through <a href="#beebetter" data-go="beebetter">Bee-Better</a>, our educational outreach program</li>
     </ul>
     <div class="row"><button class="cta" data-go="contact" data-svc="Education Portal">Request a course</button></div>
+    <div id="harvestEdu"></div>
     <h2 style="margin-top:36px">Courses</h2>
     <div class="chips filt" role="group" aria-label="Show courses for">
       <button data-filt="all" aria-pressed="true">All courses</button><button data-filt="commercial" aria-pressed="false">Commercial</button><button data-filt="institutional" aria-pressed="false">Institutional</button>
@@ -185,7 +189,7 @@
       <div class="card"><h3>Offer a drink</h3><p>Bees need water. A shallow dish with pebbles or corks to land on keeps them from drowning.</p></div>
       <div class="card"><h3>Let it bloom</h3><p>Clover and dandelions in a lawn are early food for bees. Mow a little less often and leave a wild corner.</p></div>
       <div class="card"><h3>Call, don't kill</h3><p>A swarm or a colony in a wall can usually be rehomed alive. <a href="#swarm" data-go="swarm">Call us for swarm removal</a> instead of spraying.</p></div>
-      <div class="card"><h3>Buy local honey</h3><p>Local honey supports beekeepers who keep colonies healthy near you. <a href="#harvest" data-go="harvest">See our honey harvest</a>.</p></div>
+      <div class="card"><h3>Buy local honey</h3><p>Local honey supports beekeepers who keep colonies healthy near you. <a href="honey-harvest.html">See our honey harvest</a>.</p></div>
     </div>
   </div>
 </section>
@@ -246,7 +250,7 @@
 
 <footer>
   <div class="wrap">
-    King Bee Ai · Urban Beehive Services · New York, Connecticut, New Jersey, Pennsylvania · a <a href="https://mentisveritas.com">Mentis Veritas</a> family product.
+    King Bee Ai · Urban Beehive Services · New York, Connecticut, New Jersey, Pennsylvania · a <a href="https://mentisveritas.com">Mentis Veritas</a> family product. <a href="honey-harvest.html">Honey Harvest</a>.
     Contact: <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>. <span data-mee-name>Bee-yonce</span> is an AI agent; she gives general information and never books, quotes or approves on its own.
   </div>
 </footer>
@@ -259,7 +263,7 @@ document.getElementById("visitForm").addEventListener("submit",e=>{e.preventDefa
   const subject=`Visit request: ${v("svc")} (${v("fState")})`;
   const body=`Name: ${v("fName")}\nService: ${v("svc")}\nState: ${v("fState")}\nTown or ZIP: ${v("fTown")}\n\n${v("fMsg")}`;
   location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;});
-/*EDU-CONFIG*/const PROGRAMS = [{"id": "beginner-beekeeping", "name": "Beginner beekeeping", "summary": "Hive anatomy, the colony's year, suits and smoke, and your first inspection with a keeper beside you.", "designation": "commercial"}, {"id": "school-youth", "name": "School and youth visits", "summary": "An observation frame, the life of a worker bee, pollination and why cities need bees.", "designation": "institutional"}, {"id": "workplace-community", "name": "Workplace and community talks", "summary": "For buildings and groups hosting hives: what to expect, how to stay safe, and how the honey gets made.", "designation": "both"}, {"id": "pollinator-planting", "name": "Pollinator-friendly planting", "summary": "Balcony, rooftop and garden plants that feed bees through the season.", "designation": "both"}];/*END-EDU-CONFIG*/
+/*EDU-CONFIG*/const PROGRAMS = [{"id": "beginner-beekeeping", "name": "Beginner beekeeping", "summary": "Hive anatomy, the colony's year, suits and smoke, and your first inspection with a keeper beside you.", "designation": "commercial"}, {"id": "school-youth", "name": "School and youth visits", "summary": "An observation frame, the life of a worker bee, pollination and why cities need bees.", "designation": "institutional"}, {"id": "workplace-community", "name": "Workplace and community talks", "summary": "For buildings and groups hosting hives: what to expect, how to stay safe, and how the honey gets made.", "designation": "both"}, {"id": "pollinator-planting", "name": "Pollinator-friendly planting", "summary": "Balcony, rooftop and garden plants that feed bees through the season.", "designation": "both"}, {"id": "live-honey-harvest", "name": "Live Honey Harvest", "summary": "A honey harvest in front of a live audience: frames lifted, uncapped and spun, with honey flowing from the extractor while our keeper explains each step. For businesses, building hosts and events.", "designation": "commercial"}];/*END-EDU-CONFIG*/
 // Rendered from PROGRAMS (education/programs.json, synced by `python -m kingbee edu sync`). Designation is set by an admin only.
 const LABEL={commercial:"Commercial",institutional:"Institutional"};
 function courseCard(p){const tags=p.designation==="both"?["commercial","institutional"]:[p.designation];
@@ -278,20 +282,26 @@ const SERVICES = [
    points:["Regular inspections through the season","Queen and brood checks","Mite monitoring and treatment plans","Feeding, space management and winter prep"]},
   {id:"swarm", name:"Swarm Removal", icon:"➜", blurb:"Live, humane removal of swarms and colonies in the wrong place.",
    points:["Swarm collection from trees, fences, cars and walls","Live removal of established colonies from structures","Bees rehomed, never exterminated","Advice on keeping them from coming back"]},
-  {id:"harvest", name:"Honey Harvest", icon:"◉", blurb:"Extraction and jarring of your own local honey.",
-   points:["Harvest timed to leave the colony enough for winter","Extraction, filtering and jarring","Labels for hosts who share or gift their honey","Wax and comb by request"]},
+  {id:"harvest", name:"Honey Harvest", icon:"◉", blurb:"Extraction and jarring of your own local honey, and live harvests in front of an audience.", href:"honey-harvest.html", points:[]},
   {id:"education", name:"Education Portal", icon:"✎", blurb:"Bookable courses for businesses, schools and community groups.", points:[]}
 ];
+
+/*HARVEST-CONFIG*/const HARVEST = {"title": "Honey Harvest", "action": "See Honey Harvest", "href": "honey-harvest.html", "places": {"installs": "Every hive we install is set up for harvest: when the colony is strong, the honey is yours.", "maintenance": "Maintenance keeps the colony strong enough to harvest, and tells us when the honey is ready.", "education": "Watch a harvest happen: the Live Honey Harvest is a commercial course held in front of a live audience."}, "live": {"id": "live-honey-harvest", "name": "Live Honey Harvest"}};/*END-HARVEST-CONFIG*/
+// Honey Harvest feature action: one source (site/content/honey-harvest.json), shown in Hive Installs, Maintenance and the Education Portal.
+function harvestFeature(place){const line=HARVEST.places&&HARVEST.places[place]; if(!line) return "";
+  const live=place==="education"?`<button class="cta" data-go="contact" data-svc="Education Portal" data-course="${HARVEST.live.name}">Request ${HARVEST.live.name}</button>`:"";
+  return `<aside class="feature" aria-label="${HARVEST.title}"><span class="ficon" aria-hidden="true">◉</span><div><h3>${HARVEST.title}</h3><p>${line}</p><div class="row"><a class="cta alt" href="${HARVEST.href}">${HARVEST.action}</a>${live}</div></div></aside>`;}
+document.getElementById("harvestEdu").innerHTML=harvestFeature("education");
 
 // Service cards on Home + service tabs
 const cards = document.getElementById("serviceCards");
 SERVICES.forEach(s=>{
   const c=document.createElement("div"); c.className="card";
-  c.innerHTML=`<svg class="hex" viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,3 30,3 40,20 30,37 10,37 0,20" fill="#fff1c7" stroke="#c98d00" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#15120d">${s.icon}</text></svg><h3>${s.name}</h3><p>${s.blurb}</p><button class="cta alt" data-go="${s.id}">More</button>`;
+  c.innerHTML=`<svg class="hex" viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,3 30,3 40,20 30,37 10,37 0,20" fill="#fff1c7" stroke="#c98d00" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#15120d">${s.icon}</text></svg><h3>${s.name}</h3><p>${s.blurb}</p>${s.href?`<a class="cta alt" href="${s.href}">More</a>`:`<button class="cta alt" data-go="${s.id}">More</button>`}`;
   cards.appendChild(c);
   const tab=document.getElementById(s.id);
   if(tab && s.points.length){
-    tab.innerHTML=`<div class="wrap"><h2>${s.name}</h2><p class="lead">${s.blurb}</p><ul class="ticks">${s.points.map(p=>`<li>${p}</li>`).join("")}</ul><div class="row"><button class="cta" data-go="contact" data-svc="${s.name}">Request ${s.name.toLowerCase()}</button></div></div>`;
+    tab.innerHTML=`<div class="wrap"><h2>${s.name}</h2><p class="lead">${s.blurb}</p><ul class="ticks">${s.points.map(p=>`<li>${p}</li>`).join("")}</ul><div class="row"><button class="cta" data-go="contact" data-svc="${s.name}">Request ${s.name.toLowerCase()}</button></div>${harvestFeature(s.id)}</div>`;
   }
 });
 
@@ -505,7 +515,7 @@ const KB=[
   {k:["install","rooftop","backyard","balcony","host","new hive","setup","set up"],a:"Hive Installs: we survey the site, check local rules, then place the hive, stand and colony and do the first inspection. See the Hive Installs tab.",tab:"installs"},
   {k:["maint","inspect","mite","winter","feed","queen","health"],a:"Maintenance: seasonal inspections, queen and brood checks, mite monitoring and winter prep. See the Maintenance tab.",tab:"maintenance"},
   {k:["swarm","remove","removal","wall","tree","colony in"],a:"Swarm Removal: live, humane collection and rehoming. Please don't spray a swarm; they're usually calm. See the Swarm Removal tab.",tab:"swarm"},
-  {k:["honey","harvest","extract","jar","wax","comb"],a:"Honey Harvest: we time the harvest to leave the colony enough for winter, then extract, filter and jar it. See the Honey Harvest tab.",tab:"harvest"},
+  {k:["honey","harvest","extract","jar","wax","comb"],a:"Honey Harvest: we time the harvest to leave the colony enough for winter, then extract, filter and jar it. Businesses can book a Live Honey Harvest in front of an audience through the Education Portal. See the Honey Harvest page.",tab:"education"},
   {k:["learn","class","school","workshop","teach","education","talk"],a:"Education Portal: courses for businesses (commercial) and for schools and community groups (institutional), from beginner beekeeping to pollinator planting. Schools and groups can also join Bee-Better, our outreach program.",tab:"education"},
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
   {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Email hello@kingbee.com or use the Contact tab to request a visit.",tab:"contact"},
