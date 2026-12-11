@@ -233,17 +233,17 @@
 
 <!-- Mee agent: free floating, opens a chat pop-up -->
 <div class="mee-fly" id="meeFly">
-  <div class="mee-hint" id="meeHint" hidden>Hi, I'm <span data-mee-name>Bee-yonce</span>, an AI agent. Tap me to ask about our services.</div>
-  <button type="button" class="body" id="meeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="meePop" aria-label="Chat with the King Bee Ai agent"><canvas id="meeCanvas" width="220" height="250" role="img" aria-label="The King Bee Ai agent, a small animated queen bee with a crown, a black lab coat and a honey-stick wand"></canvas></button>
+  <div class="mee-hint" id="meeHint" hidden>Hi, I'm <span data-mee-name>Bee-yonce</span>! Tap me to ask about our services.</div>
+  <button type="button" class="body" id="meeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="meePop" aria-label="Chat with Bee-yonce"><canvas id="meeCanvas" width="220" height="250" role="img" aria-label="Bee-yonce, a small animated queen bee with a crown, a black lab coat and a honey-stick wand"></canvas></button>
   <button type="button" class="mee-pause" id="meePause" aria-pressed="false" aria-label="Pause the animation">❚❚</button>
-  <span class="mee-tag"><span data-mee-name>Bee-yonce</span> · AI agent</span>
+  <span class="mee-tag"><span data-mee-name>Bee-yonce</span></span>
 </div>
-<div class="mee-pop" id="meePop" role="dialog" aria-label="Chat with the King Bee Ai agent" hidden>
-  <div class="mp-head"><strong data-mee-name>Bee-yonce</strong><span>AI agent · answers from this site</span><button type="button" class="mp-x" id="meeClose" aria-label="Close chat">×</button></div>
+<div class="mee-pop" id="meePop" role="dialog" aria-label="Chat with Bee-yonce" hidden>
+  <div class="mp-head"><strong data-mee-name>Bee-yonce</strong><span>Answers from this site</span><button type="button" class="mp-x" id="meeClose" aria-label="Close chat">×</button></div>
   <div class="log" id="log" aria-live="polite"></div>
   <div class="chips" id="chips"></div>
   <form class="ask" id="askForm" onsubmit="return false">
-    <input id="ask" placeholder="Ask about our services" aria-label="Ask the King Bee Ai agent">
+    <input id="ask" placeholder="Ask about our services" aria-label="Ask Bee-yonce">
     <button class="send" type="submit" aria-label="Send">➤</button>
   </form>
 </div>
@@ -251,7 +251,7 @@
 <footer>
   <div class="wrap">
     King Bee Ai · Urban Beehive Services · New York, Connecticut, New Jersey, Pennsylvania · a <a href="https://mentisveritas.com">Mentis Veritas</a> family product. <a href="honey-harvest.html">Honey Harvest</a>.
-    Contact: <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>. <span data-mee-name>Bee-yonce</span> is an AI agent; she gives general information and never books, quotes or approves on its own.
+    Contact: <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>. <span data-mee-name>Bee-yonce</span> gives general information; she never books, quotes or approves on her own.
   </div>
 </footer>
 
@@ -330,7 +330,7 @@ document.addEventListener("click",e=>{
 /*MEE-CONFIG*/const MEE = {"id": "queen-bee", "name": "Bee-yonce", "kind": "Queen Bee", "brand": "King Bee Ai", "coat": "#15120d", "trim": "#f2b705", "accent": "#f2b705"};/*END-MEE-CONFIG*/
 document.querySelectorAll('[data-mee-name]').forEach(e=>e.textContent=MEE.name);
 document.getElementById('ask').placeholder='Ask '+MEE.name+' about our services';
-document.getElementById('meeCanvas').setAttribute('aria-label',MEE.name+', the King Bee Ai agent, a small animated queen bee with a crown, a black lab coat and a honey-stick wand');
+document.getElementById('meeCanvas').setAttribute('aria-label',MEE.name+', a small animated queen bee with a crown, a black lab coat and a honey-stick wand');
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv=document.getElementById("meeCanvas"), g=cv.getContext("2d");
 const C={coat:MEE.coat||"#15120d",trim:MEE.trim||"#f2b705",accent:MEE.accent||"#f2b705",line:"#2b241a",skin:"#ffe9c9",hair:"#6b3f10",hairHi:"#c98d00",wing:"rgba(180,220,255,.45)"};
@@ -520,8 +520,8 @@ const KB=[
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
   {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Email hello@kingbee.com or use the Contact tab to request a visit.",tab:"contact"},
   {k:["area","where","city","location","zip","near"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Use the Contact tab to ask whether we reach your town.",tab:"contact"},
-  {k:["ryan","who","about","team"],tab:"about",a:`Ryan Hughes is a partner and the face of King Bee Ai. I'm ${MEE.name}, an AI agent, not Ryan.`},
-  {k:["are you","human","real","ai","bot"],a:`I'm ${MEE.name}, an AI agent. I'm not a person, and a person on the team approves anything that matters.`}
+  {k:["ryan","who","about","team"],tab:"about",a:`Ryan Hughes is a partner and the face of King Bee Ai. I'm ${MEE.name}, not Ryan.`},
+  {k:["are you","human","real","ai","bot"],a:`I'm ${MEE.name}, King Bee Ai's virtual guide. I'm not a person, and a person on the team approves anything that matters.`}
 ];
 const log=document.getElementById("log");
 function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
@@ -540,7 +540,7 @@ document.getElementById("askForm").addEventListener("submit",()=>{
 const chips=document.getElementById("chips");
 ["Swarm on my fence","Host a rooftop hive","Classes for a school","Are you a person?"].forEach(t=>{
   const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{add(t,"you");answer(t);};chips.appendChild(b);});
-add(`Hi, I'm ${MEE.name}, an AI agent for King Bee Ai. Ask me about urban beehive services.`,"bee");
+add(`Hi, I'm ${MEE.name}! Ask me about urban beehive services.`,"bee");
 </script>
 </body>
 </html>
