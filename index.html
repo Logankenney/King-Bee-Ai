@@ -84,6 +84,7 @@
       <button role="tab" data-tab="swarm">Swarm Removal</button>
       <button role="tab" data-tab="harvest">Honey Harvest</button>
       <button role="tab" data-tab="education">Education</button>
+      <button role="tab" data-tab="about">About Us</button>
       <button role="tab" data-tab="contact">Contact</button>
     </nav>
   </div>
@@ -121,15 +122,6 @@
     <h2>What we do</h2>
     <div class="grid" id="serviceCards"></div>
 
-    <h2 style="margin-top:44px">Meet the face of the hive</h2>
-    <div class="face card">
-      <div class="photo">Ryan's photo comes from the program's Instagram</div>
-      <div>
-        <h3>Ryan Hughes</h3>
-        <p>Partner and the face of King Bee Ai. Ryan leads the program's community and social side, and you'll see him on site visits, at workshops and across our Instagram.</p>
-      </div>
-    </div>
-
     <h2 style="margin-top:44px">From the hive</h2>
     <p class="note">Photos here are pulled from the program's Instagram. The feed connects once the account is linked.</p>
     <div class="gallery" id="gallery"></div>
@@ -158,6 +150,24 @@
     <details><summary>What is a swarm?</summary><p>A swarm is how a colony reproduces: the old queen leaves with about half the bees. Swarms are usually calm because they have no hive to defend yet. Call us rather than spraying them.</p></details>
     <details><summary>Can I keep bees in the city?</summary><p>Often yes, but local rules differ on registration, hive count and setbacks. We check the rules for your address before any install.</p></details>
     <details><summary>What if I'm stung or allergic?</summary><p>Remove the stinger by scraping it out. If you have trouble breathing, swelling of the face or throat, or feel faint, call emergency services right away.</p></details>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="tab" id="about" role="tabpanel">
+  <div class="wrap">
+    <h2>About Us</h2>
+    <p class="lead">King Bee Ai brings honey bees into city life and keeps them thriving. We install and care for urban hives, rehome swarms, harvest honey and teach neighbours about the bees next door, across New York, Connecticut, New Jersey and Pennsylvania.</p>
+    <p>King Bee Ai is part of the <a href="https://mentisveritas.com">Mentis Veritas</a> family of products.</p>
+    <h2 style="margin-top:36px">Our team</h2>
+    <div class="face card">
+      <div class="photo">Ryan's photo comes from the program's Instagram</div>
+      <div>
+        <h3>Ryan Hughes</h3>
+        <p><strong>Partner · the face of King Bee Ai</strong></p>
+        <p>Ryan leads the program's community and social side. You'll see him on site visits, at workshops and across our Instagram.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -231,6 +241,9 @@ function show(id, svc){
   window.scrollTo({top:0});
   if(id!=="home") bee.say("point");
 }
+// deep links: index.html#about opens that tab
+const startTab=location.hash.slice(1);
+if(startTab&&document.getElementById(startTab)?.classList.contains("tab")) setTimeout(()=>show(startTab),0);
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-go]"); if(!t) return;
   show(t.dataset.tab||t.dataset.go, t.dataset.svc);
@@ -372,7 +385,7 @@ const KB=[
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
   {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Email hello@kingbee.com or use the Contact tab to request a visit.",tab:"contact"},
   {k:["area","where","city","location","zip","near"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Use the Contact tab to ask whether we reach your town.",tab:"contact"},
-  {k:["ryan","who"],a:`Ryan Hughes is a partner and the face of King Bee Ai. I'm ${MEE.name}, an AI agent, not Ryan.`},
+  {k:["ryan","who","about","team"],tab:"about",a:`Ryan Hughes is a partner and the face of King Bee Ai. I'm ${MEE.name}, an AI agent, not Ryan.`},
   {k:["are you","human","real","ai","bot"],a:`I'm ${MEE.name}, an AI agent. I'm not a person, and a person on the team approves anything that matters.`}
 ];
 const log=document.getElementById("log");
