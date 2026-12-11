@@ -18,8 +18,8 @@
   .bar{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:.3px}
   .brand svg{width:30px;height:30px}
-  nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-  nav button{background:none;border:0;color:#f5ecd6;font:inherit;padding:8px 12px;border-radius:999px;cursor:pointer}
+  nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+  nav button{background:none;border:0;color:#f5ecd6;font:inherit;font-size:15px;padding:8px 10px;border-radius:999px;cursor:pointer}
   nav button:hover{background:#2a241a}
   nav button[aria-selected="true"]{background:var(--honey);color:var(--coat);font-weight:600}
   .hero{background:radial-gradient(circle at 80% 20%,#ffe28a 0,transparent 45%),linear-gradient(180deg,var(--comb),var(--paper));border-bottom:1px solid var(--line)}
@@ -100,6 +100,7 @@
       <button role="tab" data-tab="swarm">Swarm Removal</button>
       <button role="tab" data-tab="harvest">Honey Harvest</button>
       <button role="tab" data-tab="education">Education</button>
+      <button role="tab" data-tab="beebetter">Bee-Better</button>
       <button role="tab" data-tab="about">About Us</button>
       <button role="tab" data-tab="contact">Contact</button>
     </nav>
@@ -153,6 +154,22 @@
     <details><summary>What is a swarm?</summary><p>A swarm is how a colony reproduces: the old queen leaves with about half the bees. Swarms are usually calm because they have no hive to defend yet. Call us rather than spraying them.</p></details>
     <details><summary>Can I keep bees in the city?</summary><p>Often yes, but local rules differ on registration, hive count and setbacks. We check the rules for your address before any install.</p></details>
     <details><summary>What if I'm stung or allergic?</summary><p>Remove the stinger by scraping it out. If you have trouble breathing, swelling of the face or throat, or feel faint, call emergency services right away.</p></details>
+  </div>
+</section>
+
+<!-- BEE-BETTER -->
+<section class="tab" id="beebetter" role="tabpanel">
+  <div class="wrap">
+    <h2>Bee-Better</h2>
+    <p class="lead">Small things anyone can do, on a rooftop, a balcony or a backyard, to make the city a better place for bees.</p>
+    <div class="grid">
+      <div class="card"><h3>Plant for pollinators</h3><p>Choose native flowering plants that bloom from spring to fall, so bees have food all season. Even a window box helps.</p></div>
+      <div class="card"><h3>Skip the sprays</h3><p>Avoid pesticides where you can. If you must use them, never spray open blooms, and spray in the evening when bees are not flying.</p></div>
+      <div class="card"><h3>Offer a drink</h3><p>Bees need water. A shallow dish with pebbles or corks to land on keeps them from drowning.</p></div>
+      <div class="card"><h3>Let it bloom</h3><p>Clover and dandelions in a lawn are early food for bees. Mow a little less often and leave a wild corner.</p></div>
+      <div class="card"><h3>Call, don't kill</h3><p>A swarm or a colony in a wall can usually be rehomed alive. <a href="#swarm" data-go="swarm">Call us for swarm removal</a> instead of spraying.</p></div>
+      <div class="card"><h3>Buy local honey</h3><p>Local honey supports beekeepers who keep colonies healthy near you. <a href="#harvest" data-go="harvest">See our honey harvest</a>.</p></div>
+    </div>
   </div>
 </section>
 
