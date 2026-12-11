@@ -196,7 +196,7 @@
 <!-- Mee agent: free floating, opens a chat pop-up -->
 <div class="mee-fly" id="meeFly">
   <div class="mee-hint" id="meeHint" hidden>Hi, I'm <span data-mee-name>Bee-yonce</span>, an AI agent. Tap me to ask about our services.</div>
-  <button type="button" class="body" id="meeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="meePop" aria-label="Chat with the King Bee Ai agent"><canvas id="meeCanvas" width="220" height="250" role="img" aria-label="The King Bee Ai agent, a small animated queen bee in a black lab coat and crown"></canvas></button>
+  <button type="button" class="body" id="meeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="meePop" aria-label="Chat with the King Bee Ai agent"><canvas id="meeCanvas" width="220" height="250" role="img" aria-label="The King Bee Ai agent, a small animated queen bee with a crown, a black lab coat and a honey-stick wand"></canvas></button>
   <button type="button" class="mee-pause" id="meePause" aria-pressed="false" aria-label="Pause the animation">❚❚</button>
   <span class="mee-tag"><span data-mee-name>Bee-yonce</span> · AI agent</span>
 </div>
@@ -273,7 +273,7 @@ document.addEventListener("click",e=>{
 /*MEE-CONFIG*/const MEE = {"id": "queen-bee", "name": "Bee-yonce", "kind": "Queen Bee", "brand": "King Bee Ai", "coat": "#15120d", "trim": "#f2b705", "accent": "#f2b705"};/*END-MEE-CONFIG*/
 document.querySelectorAll('[data-mee-name]').forEach(e=>e.textContent=MEE.name);
 document.getElementById('ask').placeholder='Ask '+MEE.name+' about our services';
-document.getElementById('meeCanvas').setAttribute('aria-label',MEE.name+', the King Bee Ai agent, a small animated queen bee in a black lab coat and crown');
+document.getElementById('meeCanvas').setAttribute('aria-label',MEE.name+', the King Bee Ai agent, a small animated queen bee with a crown, a black lab coat and a honey-stick wand');
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv=document.getElementById("meeCanvas"), g=cv.getContext("2d");
 const C={coat:MEE.coat||"#15120d",trim:MEE.trim||"#f2b705",accent:MEE.accent||"#f2b705",line:"#2b241a",skin:"#ffe9c9",hair:"#6b3f10",hairHi:"#c98d00",wing:"rgba(180,220,255,.45)"};
@@ -290,74 +290,82 @@ function draw(){
   const bob=bee.paused?0:Math.sin(bee.t*2.4)*5, cx=200;
   // soft hover shadow (she flies; no floor)
   g.fillStyle=`rgba(27,23,18,${bee.paused?.10:.07+Math.sin(bee.t*2.4)*.03})`;g.beginPath();g.ellipse(cx,262,40-bob,7,0,0,7);g.fill();
-  // AI signal: dashed data line from the antenna up to the server, out of frame
-  const ax=cx+26, ay=46+bob;
+  // AI signal: dashed data line from her right antenna up to the server, out of frame
+  const ax=cx+34, ay=26+bob;
   g.save();g.setLineDash([5,6]);g.strokeStyle="rgba(201,141,0,.6)";g.lineWidth=2;
-  g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(300,40,330,-20);g.stroke();g.restore();
-  packets.forEach(p=>{const u=p,x=(1-u)*(1-u)*ax+2*(1-u)*u*300+u*u*330,y=(1-u)*(1-u)*ay+2*(1-u)*u*40+u*u*-20;
+  g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(300,30,330,-20);g.stroke();g.restore();
+  packets.forEach(p=>{const u=p,x=(1-u)*(1-u)*ax+2*(1-u)*u*300+u*u*330,y=(1-u)*(1-u)*ay+2*(1-u)*u*30+u*u*-20;
     g.fillStyle=C.accent;g.fillRect(x-3,y-3,6,6);});
-  const y0=bob;
-  // wings
-  const flap=bee.paused?0:Math.sin(bee.t*18)*0.25;
+  const y0=bob, Y=C.accent, K="#1d1912";
+  // wings: two pairs, translucent, buzzing
+  const flap=bee.paused?0:Math.sin(bee.t*22)*0.35;
   g.save();g.translate(cx,150+y0);
-  [-1,1].forEach(s=>{g.save();g.scale(s,1);g.rotate(-0.5+flap);g.fillStyle=C.wing;stroke(2);
-    g.beginPath();g.ellipse(48,-6,34,18,-.3,0,7);g.fill();g.stroke();g.restore();});
+  [-1,1].forEach(s=>{g.save();g.scale(s,1);
+    g.save();g.rotate(-0.75+flap);g.fillStyle="rgba(190,225,255,.55)";stroke(2);g.beginPath();g.ellipse(52,-10,44,22,-.25,0,7);g.fill();g.stroke();
+      g.strokeStyle="rgba(43,36,26,.35)";g.lineWidth=1.2;g.beginPath();g.moveTo(14,-4);g.quadraticCurveTo(50,-16,88,-14);g.stroke();g.restore();
+    g.save();g.rotate(-0.25+flap*.7);g.fillStyle="rgba(190,225,255,.45)";stroke(2);g.beginPath();g.ellipse(40,8,28,14,.15,0,7);g.fill();g.stroke();g.restore();
+    g.restore();});
   g.restore();
-  // legs + shoes
-  stroke(3);
-  [[-14,0],[14,0]].forEach(([dx])=>{g.beginPath();g.moveTo(cx+dx,210+y0);g.lineTo(cx+dx,236+y0);g.stroke();
-    g.fillStyle=C.accent;ell(cx+dx+(dx<0?-4:4),240+y0,9,5,C.accent);});
-  // coat (trapezoid body)
-  g.fillStyle=C.coat;stroke(3);
-  g.beginPath();g.moveTo(cx-24,148+y0);g.lineTo(cx+24,148+y0);g.lineTo(cx+36,214+y0);g.lineTo(cx-36,214+y0);g.closePath();g.fill();g.stroke();
-  // stripes peeking under coat + trim + lapels
-  g.fillStyle=C.trim;g.fillRect(cx-8,150+y0,16,62);
-  g.fillStyle=C.coat;for(let i=0;i<4;i++)g.fillRect(cx-8,158+i*14+y0,16,6);
-  g.strokeStyle=C.trim;g.lineWidth=3;g.beginPath();g.moveTo(cx-36,214+y0);g.lineTo(cx+36,214+y0);g.stroke();
-  g.beginPath();g.moveTo(cx-24,148+y0);g.lineTo(cx-8,176+y0);g.moveTo(cx+24,148+y0);g.lineTo(cx+8,176+y0);g.stroke();
-  // arms: right arm waves or points
-  stroke(3);g.strokeStyle=C.coat;g.lineWidth=9;
-  g.beginPath();g.moveTo(cx-26,160+y0);g.lineTo(cx-40,196+y0);g.stroke();
-  let ang = bee.mood==="wave"&&!bee.paused ? -1.2+Math.sin(bee.t*10)*0.5 : bee.mood==="point" ? -0.2 : 0.9;
-  const ex=cx+26+Math.cos(ang)*34, ey=160+y0+Math.sin(ang)*34;
-  g.beginPath();g.moveTo(cx+26,160+y0);g.lineTo(ex,ey);g.stroke();
-  stroke(3);g.beginPath();g.moveTo(cx-44,228+y0);g.lineTo(cx-38,170+y0);g.stroke();
-  g.fillStyle=C.accent;stroke(2);for(let i=0;i<4;i++){ell(cx-37.5,166-i*5+y0,7-i%2*2,3,C.accent);}
-  g.fillStyle="#fff";g.beginPath();g.arc(cx-36,150+y0,4,0,7);g.fill();g.stroke();
-  g.fillStyle=C.skin;stroke(2);ell(cx-41,199+y0,6,6,C.skin);ell(ex,ey,6,6,C.skin);
-  // long wavy hair behind the head (queen)
-  g.fillStyle=C.hair;stroke(3);g.beginPath();g.moveTo(cx-54,86+y0);
-  g.bezierCurveTo(cx-78,120+y0,cx-58,150+y0,cx-72,182+y0);g.quadraticCurveTo(cx-50,176+y0,cx-40,150+y0);
-  g.lineTo(cx+40,150+y0);g.quadraticCurveTo(cx+50,176+y0,cx+72,182+y0);g.bezierCurveTo(cx+58,150+y0,cx+78,120+y0,cx+54,86+y0);g.closePath();g.fill();g.stroke();
-  g.strokeStyle=C.hairHi;g.lineWidth=2;[[-62,110],[62,110],[-64,150],[64,150]].forEach(([dx,dy])=>{g.beginPath();g.arc(cx+dx,dy+y0,8,0.4,2.6);g.stroke();});
-  // head (about 45% of height)
-  stroke(3);ell(cx,100+y0,58,52,C.skin);
-  // hair cap with stripes
-  g.fillStyle=C.hair;stroke(3);g.beginPath();g.ellipse(cx,82+y0,57,36,0,Math.PI,0);g.quadraticCurveTo(cx+20,70+y0,cx-10,86+y0);g.quadraticCurveTo(cx-30,72+y0,cx-57,82+y0);g.fill();g.stroke();
-  g.strokeStyle=C.hairHi;g.lineWidth=3;g.beginPath();g.arc(cx-18,74+y0,22,3.6,4.6);g.stroke();
-  // crown
-  g.fillStyle=C.accent;stroke(2);g.beginPath();
-  g.moveTo(cx-30,52+y0);g.lineTo(cx-30,38+y0);g.lineTo(cx-18,46+y0);g.lineTo(cx-10,30+y0);g.lineTo(cx,22+y0);g.lineTo(cx+10,30+y0);g.lineTo(cx+18,46+y0);g.lineTo(cx+30,38+y0);g.lineTo(cx+30,52+y0);g.closePath();g.fill();g.stroke();
-  [[0,36,"#d8346b",4.5],[-16,44,"#3b82c4",3],[16,44,"#3b82c4",3]].forEach(([dx,dy,col,r])=>{g.fillStyle=col;stroke(1.5);g.beginPath();g.arc(cx+dx,dy+y0,r,0,7);g.fill();g.stroke();});
-  g.fillStyle="#fff";[-30,0,30].forEach(dx=>{g.beginPath();g.arc(cx+dx,(dx?38:22)+y0,2.5,0,7);g.fill();});
-  // antenna (AI signal) + glowing node
-  stroke(3);g.beginPath();g.moveTo(cx+16,52+y0);g.quadraticCurveTo(cx+30,30+y0,ax,ay);g.stroke();
+  // abdomen: round, striped, with a little stinger
+  g.save();g.translate(cx+6,214+y0);g.rotate(0.18+(bee.paused?0:Math.sin(bee.t*2.4)*.04));
+  stroke(3);g.fillStyle=Y;g.beginPath();g.ellipse(0,0,40,36,0,0,7);g.fill();
+  g.save();g.clip();g.fillStyle=K;[-14,4,22].forEach(dy=>{g.beginPath();g.ellipse(0,dy+6,44,6,0,0,7);g.fill();});g.restore();
+  g.beginPath();g.ellipse(0,0,40,36,0,0,7);g.stroke();
+  g.fillStyle=K;g.beginPath();g.moveTo(-5,34);g.lineTo(0,48);g.lineTo(5,34);g.closePath();g.fill();g.stroke();
+  g.restore();
+  // six little legs
+  stroke(3);g.strokeStyle=K;
+  [[-18,172,-34,200],[-14,182,-26,216],[-8,190,-14,228],[18,172,34,198],[14,182,24,214]].forEach(([a,b,c2,d])=>{g.beginPath();g.moveTo(cx+a,b+y0);g.quadraticCurveTo(cx+(a+c2)/2+(a<0?-6:6),(b+d)/2+y0,cx+c2,d+y0);g.stroke();});
+  // fuzzy thorax in her lab coat (coat only: black, amber trim)
+  g.fillStyle=C.coat;stroke(3);g.beginPath();g.ellipse(cx,164+y0,30,26,0,0,7);g.fill();g.stroke();
+  g.strokeStyle=C.trim;g.lineWidth=3;g.beginPath();g.moveTo(cx-20,146+y0);g.lineTo(cx,172+y0);g.lineTo(cx+20,146+y0);g.stroke();
+  g.fillStyle=C.trim;g.beginPath();g.arc(cx,180+y0,2.5,0,7);g.fill();
+  // the large honey-stick wand, held in her front right leg; it sways, and swings when she waves
+  const swing = bee.mood==="wave"&&!bee.paused ? Math.sin(bee.t*8)*0.3 : bee.mood==="point" ? 0.3 : Math.sin(bee.t*1.6)*0.08;
+  const hx=cx+38, hy=184+y0;
+  g.save();g.translate(hx,hy);g.rotate(0.08+swing);
+  stroke(3);g.strokeStyle="#7a4a12";g.lineWidth=7;g.beginPath();g.moveTo(0,22);g.lineTo(0,-84);g.stroke();
+  g.strokeStyle="#a86a24";g.lineWidth=2.5;g.beginPath();g.moveTo(-1.5,18);g.lineTo(-1.5,-80);g.stroke();
+  // dipper head: stacked grooved rings, glossy honey
+  stroke(2.5);
+  for(let i=0;i<5;i++){const w=17-Math.abs(i-2)*3;g.fillStyle=i%2?"#e09a00":Y;ell(0,-90-i*9,w,6,g.fillStyle);}
+  g.fillStyle="#fff7";g.beginPath();g.ellipse(-6,-112,3,8,0,0,7);g.fill();
+  g.fillStyle=Y;stroke(2);ell(0,-136,6,6,Y);
+  // a honey drip that grows and falls
+  const d=bee.paused?0.4:(bee.t*0.7)%1;
+  g.fillStyle="#e7a400";g.beginPath();g.moveTo(-4,-84);g.quadraticCurveTo(0,-84+d*14,4,-84);g.fill();
+  if(d>0.55){g.beginPath();g.arc(0,-78+(d-0.55)*70,3.5,0,7);g.fill();}
+  g.restore();
+  g.fillStyle=K;stroke(2);ell(hx,hy,6,6,K);
+  // head: big round fuzzy bee head (no human features)
+  stroke(3);g.fillStyle=Y;g.beginPath();g.ellipse(cx,100+y0,56,50,0,0,7);g.fill();g.stroke();
+  g.strokeStyle="rgba(150,95,0,.55)";g.lineWidth=1.6;
+  for(let i=0;i<16;i++){const a=Math.PI*1.05+i*(Math.PI*0.9/15);const x1=cx+Math.cos(a)*56,y1=100+y0+Math.sin(a)*50;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+Math.cos(a)*5,y1+Math.sin(a)*5);g.stroke();}
+  // antennae: left one plain, right one is the AI antenna with the glowing node
+  stroke(3);g.strokeStyle=K;
+  g.beginPath();g.moveTo(cx-16,54+y0);g.quadraticCurveTo(cx-24,30+y0,cx-36,ay);g.stroke();
+  g.fillStyle=K;ell(cx-36,ay,5,5,K);
+  g.strokeStyle=K;g.beginPath();g.moveTo(cx+16,54+y0);g.quadraticCurveTo(cx+24,30+y0,ax,ay);g.stroke();
   const glow=bee.paused?0.8:0.6+Math.sin(bee.t*4)*0.4;
-  g.fillStyle=`rgba(242,183,5,${glow})`;g.beginPath();g.arc(ax,ay,9,0,7);g.fill();
-  g.fillStyle=C.accent;stroke(2);ell(ax,ay,5,5,C.accent);
-  // eyes
+  g.fillStyle=`rgba(242,183,5,${glow})`;g.beginPath();g.arc(ax,ay,10,0,7);g.fill();
+  g.fillStyle=C.accent;stroke(2);ell(ax,ay,5.5,5.5,C.accent);
+  // little queen's crown between the antennae
+  g.fillStyle=C.accent;stroke(2);g.beginPath();
+  g.moveTo(cx-18,58+y0);g.lineTo(cx-18,44+y0);g.lineTo(cx-9,51+y0);g.lineTo(cx,38+y0);g.lineTo(cx+9,51+y0);g.lineTo(cx+18,44+y0);g.lineTo(cx+18,58+y0);g.closePath();g.fill();g.stroke();
+  g.fillStyle="#d8346b";stroke(1.5);g.beginPath();g.arc(cx,50+y0,3.5,0,7);g.fill();g.stroke();
+  // eyes: big glossy bee eyes with a honey iris, lashes for the queen
   const closed=bee.blink>0;
-  [[-22],[22]].forEach(([dx])=>{
-    if(closed){stroke(3);g.beginPath();g.arc(cx+dx,108+y0,10,Math.PI*1.1,Math.PI*1.9);g.stroke();}
-    else{stroke(2.5);ell(cx+dx,106+y0,12,15,"#fff");g.fillStyle="#8a5a00";g.beginPath();g.ellipse(cx+dx,108+y0,8,11,0,0,7);g.fill();
-      g.fillStyle="#2a1a00";g.beginPath();g.ellipse(cx+dx,109+y0,4.5,6,0,0,7);g.fill();
-      g.fillStyle="#fff";g.beginPath();g.arc(cx+dx-3,103+y0,3.2,0,7);g.fill();
-      stroke(2.5);const sx=dx<0?-1:1;[[8,-12,14,-18],[11,-8,18,-12]].forEach(([a,b,c2,d])=>{g.beginPath();g.moveTo(cx+dx+sx*a,106+b+y0);g.lineTo(cx+dx+sx*c2,106+d+y0);g.stroke();});g.beginPath();g.arc(cx+dx+3,112+y0,1.6,0,7);g.fill();}
+  [[-21],[21]].forEach(([dx])=>{
+    if(closed){stroke(3);g.beginPath();g.arc(cx+dx,104+y0,11,Math.PI*1.1,Math.PI*1.9);g.stroke();}
+    else{stroke(2.5);ell(cx+dx,102+y0,14,17,K);
+      g.fillStyle="#8a5a00";g.beginPath();g.ellipse(cx+dx,106+y0,8,10,0,0,7);g.fill();
+      g.fillStyle="#fff";g.beginPath();g.arc(cx+dx-5,96+y0,4.5,0,7);g.fill();g.beginPath();g.arc(cx+dx+4,110+y0,2,0,7);g.fill();
+      stroke(2.5);g.strokeStyle=K;const sx=dx<0?-1:1;[[10,-12,17,-18],[13,-6,21,-9]].forEach(([a,b,c2,e])=>{g.beginPath();g.moveTo(cx+dx+sx*a,102+b+y0);g.lineTo(cx+dx+sx*c2,102+e+y0);g.stroke();});}
   });
-  // blush (hatched) + cat mouth
-  g.strokeStyle="rgba(230,110,90,.6)";g.lineWidth=1.5;
-  [-36,36].forEach(dx=>{for(let i=0;i<3;i++){g.beginPath();g.moveTo(cx+dx-6+i*5,128+y0);g.lineTo(cx+dx-9+i*5,134+y0);g.stroke();}});
-  stroke(2.5);g.strokeStyle="#b8325a";g.beginPath();g.moveTo(cx-8,128+y0);g.quadraticCurveTo(cx-4,134+y0,cx,128+y0);g.quadraticCurveTo(cx+4,134+y0,cx+8,128+y0);g.stroke();
+  // blush (hatched) + small smile
+  g.strokeStyle="rgba(230,110,90,.65)";g.lineWidth=1.5;
+  [-36,36].forEach(dx=>{for(let i=0;i<3;i++){g.beginPath();g.moveTo(cx+dx-6+i*5,124+y0);g.lineTo(cx+dx-9+i*5,130+y0);g.stroke();}});
+  stroke(2.5);g.strokeStyle=K;g.beginPath();g.moveTo(cx-8,126+y0);g.quadraticCurveTo(cx-4,132+y0,cx,126+y0);g.quadraticCurveTo(cx+4,132+y0,cx+8,126+y0);g.stroke();
   // sparkles
   if(!bee.paused){[[92,140],[300,190],[110,40]].forEach(([x,y],i)=>{const s=3+Math.max(0,Math.sin(bee.t*3+i*2))*5;
     g.fillStyle=C.accent;g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s/3,y);g.lineTo(x,y+s);g.lineTo(x-s/3,y);g.closePath();g.fill();
