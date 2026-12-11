@@ -53,7 +53,7 @@
   footer{background:var(--coat);color:#cfc5b0;padding:26px 0;font-size:.9rem}
   footer a{color:var(--honey)}
 
-  /* King Bee Mee agent */
+  /* Mee agent (name and colours from mee/queen-bee/agent.json) */
   .mee{position:relative;background:#fffdf6;border:1px solid var(--line);border-radius:18px;padding:12px}
   .mee canvas{width:100%;height:auto;display:block}
   .mee .tag{position:absolute;top:10px;left:12px;background:var(--coat);color:var(--honey);font-size:.75rem;padding:3px 9px;border-radius:999px;font-weight:600}
@@ -103,14 +103,14 @@
         </div>
       </div>
       <div class="mee" id="mee">
-        <span class="tag">King Bee · AI agent</span>
+        <span class="tag"><span data-mee-name>Bee-yonce</span> · AI agent</span>
         <button class="pause" id="meePause" aria-pressed="false">Pause</button>
-        <canvas id="meeCanvas" width="420" height="300" role="img" aria-label="King Bee, the King Bee Ai agent, a small animated bee character in a black lab coat"></canvas>
+        <canvas id="meeCanvas" width="420" height="300" role="img" aria-label="The King Bee Ai agent, a small animated queen bee in a black lab coat and crown"></canvas>
         <div class="chat">
           <div class="log" id="log" aria-live="polite"></div>
           <div class="chips" id="chips"></div>
           <form class="ask" id="askForm" onsubmit="return false">
-            <input id="ask" placeholder="Ask King Bee about our services" aria-label="Ask King Bee">
+            <input id="ask" placeholder="Ask about our services" aria-label="Ask the King Bee Ai agent">
             <button class="cta" type="submit">Ask</button>
           </form>
         </div>
@@ -183,7 +183,7 @@
 <footer>
   <div class="wrap">
     King Bee Ai · Urban Beehive Services · New York, Connecticut, New Jersey, Pennsylvania · a <a href="https://mentisveritas.com">Mentis Veritas</a> family product.
-    Contact: <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>. King Bee is an AI agent; it gives general information and never books, quotes or approves on its own.
+    Contact: <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>. <span data-mee-name>Bee-yonce</span> is an AI agent; she gives general information and never books, quotes or approves on its own.
   </div>
 </footer>
 
@@ -236,10 +236,14 @@ document.addEventListener("click",e=>{
   show(t.dataset.tab||t.dataset.go, t.dataset.svc);
 });
 
-// ---- King Bee Mee agent (vMia), drawn in code -------------------------------
+// ---- Mee agent (vMia), drawn in code. Name and colours: written by `python -m kingbee mee sync|rename` ----
+/*MEE-CONFIG*/const MEE = {"id": "queen-bee", "name": "Bee-yonce", "kind": "Queen Bee", "brand": "King Bee Ai", "coat": "#15120d", "trim": "#f2b705", "accent": "#f2b705"};/*END-MEE-CONFIG*/
+document.querySelectorAll('[data-mee-name]').forEach(e=>e.textContent=MEE.name);
+document.getElementById('ask').placeholder='Ask '+MEE.name+' about our services';
+document.getElementById('meeCanvas').setAttribute('aria-label',MEE.name+', the King Bee Ai agent, a small animated queen bee in a black lab coat and crown');
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv=document.getElementById("meeCanvas"), g=cv.getContext("2d");
-const C={coat:"#15120d",trim:"#f2b705",accent:"#f2b705",line:"#2b241a",skin:"#ffe9c9",hair:"#3a2b12",wing:"rgba(180,220,255,.45)"};
+const C={coat:MEE.coat||"#15120d",trim:MEE.trim||"#f2b705",accent:MEE.accent||"#f2b705",line:"#2b241a",skin:"#ffe9c9",hair:"#6b3f10",hairHi:"#c98d00",wing:"rgba(180,220,255,.45)"};
 const bee={t:0,blink:0,nextBlink:3,wave:2.5,paused:reduce,mood:"wave",moodT:2.5,
   say(m){this.mood=m;this.moodT=2;}};
 let packets=[0,.33,.66];
@@ -290,15 +294,25 @@ function draw(){
   let ang = bee.mood==="wave"&&!bee.paused ? -1.2+Math.sin(bee.t*10)*0.5 : bee.mood==="point" ? -0.2 : 0.9;
   const ex=cx+26+Math.cos(ang)*34, ey=160+y0+Math.sin(ang)*34;
   g.beginPath();g.moveTo(cx+26,160+y0);g.lineTo(ex,ey);g.stroke();
+  stroke(3);g.beginPath();g.moveTo(cx-44,228+y0);g.lineTo(cx-38,170+y0);g.stroke();
+  g.fillStyle=C.accent;stroke(2);for(let i=0;i<4;i++){ell(cx-37.5,166-i*5+y0,7-i%2*2,3,C.accent);}
+  g.fillStyle="#fff";g.beginPath();g.arc(cx-36,150+y0,4,0,7);g.fill();g.stroke();
   g.fillStyle=C.skin;stroke(2);ell(cx-41,199+y0,6,6,C.skin);ell(ex,ey,6,6,C.skin);
+  // long wavy hair behind the head (queen)
+  g.fillStyle=C.hair;stroke(3);g.beginPath();g.moveTo(cx-54,86+y0);
+  g.bezierCurveTo(cx-78,120+y0,cx-58,150+y0,cx-72,182+y0);g.quadraticCurveTo(cx-50,176+y0,cx-40,150+y0);
+  g.lineTo(cx+40,150+y0);g.quadraticCurveTo(cx+50,176+y0,cx+72,182+y0);g.bezierCurveTo(cx+58,150+y0,cx+78,120+y0,cx+54,86+y0);g.closePath();g.fill();g.stroke();
+  g.strokeStyle=C.hairHi;g.lineWidth=2;[[-62,110],[62,110],[-64,150],[64,150]].forEach(([dx,dy])=>{g.beginPath();g.arc(cx+dx,dy+y0,8,0.4,2.6);g.stroke();});
   // head (about 45% of height)
   stroke(3);ell(cx,100+y0,58,52,C.skin);
   // hair cap with stripes
-  g.fillStyle=C.hair;g.beginPath();g.ellipse(cx,82+y0,56,34,0,Math.PI,0);g.fill();g.stroke();
-  g.fillStyle=C.trim;g.fillRect(cx-40,62+y0,80,7);
+  g.fillStyle=C.hair;stroke(3);g.beginPath();g.ellipse(cx,82+y0,57,36,0,Math.PI,0);g.quadraticCurveTo(cx+20,70+y0,cx-10,86+y0);g.quadraticCurveTo(cx-30,72+y0,cx-57,82+y0);g.fill();g.stroke();
+  g.strokeStyle=C.hairHi;g.lineWidth=3;g.beginPath();g.arc(cx-18,74+y0,22,3.6,4.6);g.stroke();
   // crown
   g.fillStyle=C.accent;stroke(2);g.beginPath();
-  g.moveTo(cx-22,50+y0);g.lineTo(cx-22,36+y0);g.lineTo(cx-11,44+y0);g.lineTo(cx,32+y0);g.lineTo(cx+11,44+y0);g.lineTo(cx+22,36+y0);g.lineTo(cx+22,50+y0);g.closePath();g.fill();g.stroke();
+  g.moveTo(cx-30,52+y0);g.lineTo(cx-30,38+y0);g.lineTo(cx-18,46+y0);g.lineTo(cx-10,30+y0);g.lineTo(cx,22+y0);g.lineTo(cx+10,30+y0);g.lineTo(cx+18,46+y0);g.lineTo(cx+30,38+y0);g.lineTo(cx+30,52+y0);g.closePath();g.fill();g.stroke();
+  [[0,36,"#d8346b",4.5],[-16,44,"#3b82c4",3],[16,44,"#3b82c4",3]].forEach(([dx,dy,col,r])=>{g.fillStyle=col;stroke(1.5);g.beginPath();g.arc(cx+dx,dy+y0,r,0,7);g.fill();g.stroke();});
+  g.fillStyle="#fff";[-30,0,30].forEach(dx=>{g.beginPath();g.arc(cx+dx,(dx?38:22)+y0,2.5,0,7);g.fill();});
   // antenna (AI signal) + glowing node
   stroke(3);g.beginPath();g.moveTo(cx+16,52+y0);g.quadraticCurveTo(cx+30,30+y0,ax,ay);g.stroke();
   const glow=bee.paused?0.8:0.6+Math.sin(bee.t*4)*0.4;
@@ -310,12 +324,13 @@ function draw(){
     if(closed){stroke(3);g.beginPath();g.arc(cx+dx,108+y0,10,Math.PI*1.1,Math.PI*1.9);g.stroke();}
     else{stroke(2.5);ell(cx+dx,106+y0,12,15,"#fff");g.fillStyle="#8a5a00";g.beginPath();g.ellipse(cx+dx,108+y0,8,11,0,0,7);g.fill();
       g.fillStyle="#2a1a00";g.beginPath();g.ellipse(cx+dx,109+y0,4.5,6,0,0,7);g.fill();
-      g.fillStyle="#fff";g.beginPath();g.arc(cx+dx-3,103+y0,3.2,0,7);g.fill();g.beginPath();g.arc(cx+dx+3,112+y0,1.6,0,7);g.fill();}
+      g.fillStyle="#fff";g.beginPath();g.arc(cx+dx-3,103+y0,3.2,0,7);g.fill();
+      stroke(2.5);const sx=dx<0?-1:1;[[8,-12,14,-18],[11,-8,18,-12]].forEach(([a,b,c2,d])=>{g.beginPath();g.moveTo(cx+dx+sx*a,106+b+y0);g.lineTo(cx+dx+sx*c2,106+d+y0);g.stroke();});g.beginPath();g.arc(cx+dx+3,112+y0,1.6,0,7);g.fill();}
   });
   // blush (hatched) + cat mouth
   g.strokeStyle="rgba(230,110,90,.6)";g.lineWidth=1.5;
   [-36,36].forEach(dx=>{for(let i=0;i<3;i++){g.beginPath();g.moveTo(cx+dx-6+i*5,128+y0);g.lineTo(cx+dx-9+i*5,134+y0);g.stroke();}});
-  stroke(2.5);g.beginPath();g.moveTo(cx-8,128+y0);g.quadraticCurveTo(cx-4,134+y0,cx,128+y0);g.quadraticCurveTo(cx+4,134+y0,cx+8,128+y0);g.stroke();
+  stroke(2.5);g.strokeStyle="#b8325a";g.beginPath();g.moveTo(cx-8,128+y0);g.quadraticCurveTo(cx-4,134+y0,cx,128+y0);g.quadraticCurveTo(cx+4,134+y0,cx+8,128+y0);g.stroke();
   // sparkles
   if(!bee.paused){[[70,70],[120,30],[300,150]].forEach(([x,y],i)=>{const s=3+Math.max(0,Math.sin(bee.t*3+i*2))*5;
     g.fillStyle=C.accent;g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s/3,y);g.lineTo(x,y+s);g.lineTo(x-s/3,y);g.closePath();g.fill();
@@ -347,7 +362,7 @@ function setPaused(p){bee.paused=p;pauseBtn.textContent=p?"Play":"Pause";pauseBt
 setPaused(reduce);
 pauseBtn.onclick=()=>setPaused(!bee.paused);
 
-// ---- King Bee answers: only from what this page says (true claims only) ----
+// ---- Mee answers: only from what this page says (true claims only) ----
 const KB=[
   {k:["install","rooftop","backyard","balcony","host","new hive","setup","set up"],a:"Hive Installs: we survey the site, check local rules, then place the hive, stand and colony and do the first inspection. See the Hive Installs tab.",tab:"installs"},
   {k:["maint","inspect","mite","winter","feed","queen","health"],a:"Maintenance: seasonal inspections, queen and brood checks, mite monitoring and winter prep. See the Maintenance tab.",tab:"maintenance"},
@@ -357,8 +372,8 @@ const KB=[
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
   {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Email hello@kingbee.com or use the Contact tab to request a visit.",tab:"contact"},
   {k:["area","where","city","location","zip","near"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Use the Contact tab to ask whether we reach your town.",tab:"contact"},
-  {k:["ryan","who"],a:"Ryan Hughes is a partner and the face of King Bee Ai. I'm King Bee, an AI agent, not Ryan."},
-  {k:["are you","human","real","ai","bot"],a:"I'm King Bee, an AI agent. I'm not a person, and a person on the team approves anything that matters."}
+  {k:["ryan","who"],a:`Ryan Hughes is a partner and the face of King Bee Ai. I'm ${MEE.name}, an AI agent, not Ryan.`},
+  {k:["are you","human","real","ai","bot"],a:`I'm ${MEE.name}, an AI agent. I'm not a person, and a person on the team approves anything that matters.`}
 ];
 const log=document.getElementById("log");
 function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
@@ -377,7 +392,7 @@ document.getElementById("askForm").addEventListener("submit",()=>{
 const chips=document.getElementById("chips");
 ["Swarm on my fence","Host a rooftop hive","Classes for a school","Are you a person?"].forEach(t=>{
   const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{add(t,"you");answer(t);};chips.appendChild(b);});
-add("Hi, I'm King Bee, an AI agent for King Bee Ai. Ask me about urban beehive services.","bee");
+add(`Hi, I'm ${MEE.name}, an AI agent for King Bee Ai. Ask me about urban beehive services.`,"bee");
 </script>
 </body>
 </html>
