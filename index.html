@@ -21,9 +21,9 @@
   .bar{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:.3px}
   .brand svg{width:30px;height:30px}
-  nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
-  nav button{background:none;border:0;color:#f5ecd6;font:inherit;font-size:15px;padding:8px 10px;border-radius:999px;cursor:pointer}
-  nav button:hover{background:#2a241a}
+  nav{display:flex;gap:1px;flex-wrap:wrap;margin-left:auto}
+  nav button,nav .navlink{background:none;border:0;color:#f5ecd6;font:inherit;font-size:14px;padding:7px 7px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:normal}
+  nav button:hover,nav .navlink:hover{background:#2a241a}
   nav button[aria-selected="true"]{background:var(--honey);color:var(--coat);font-weight:600}
   .hero{background:radial-gradient(circle at 80% 20%,#ffe28a 0,transparent 45%),linear-gradient(180deg,var(--comb),var(--paper));border-bottom:1px solid var(--line)}
   .hero .wrap{padding-top:72px;padding-bottom:72px}.hero .wrap>div{max-width:680px}
@@ -105,8 +105,10 @@
       <button role="tab" data-tab="installs">Hive Installs</button>
       <button role="tab" data-tab="maintenance">Maintenance</button>
       <button role="tab" data-tab="swarm">Swarm Removal</button>
+      <a class="navlink" href="honey-harvest.html">Honey Harvest</a>
       <button role="tab" data-tab="education">Education Portal</button>
       <button role="tab" data-tab="beebetter">Bee-Better</button>
+      <button role="tab" data-tab="store">Store</button>
       <button role="tab" data-tab="about">About Us</button>
       <button role="tab" data-tab="contact">Contact</button>
     </nav>
@@ -192,6 +194,16 @@
   </div>
 </section>
 
+<!-- STORE -->
+<section class="tab" id="store" role="tabpanel">
+  <div class="wrap">
+    <h2>Store</h2>
+    <p class="lead">Honey and hive goods from our own urban colonies in New York, Connecticut, New Jersey and Pennsylvania. Online checkout is coming soon. Until then, ask about any item and we'll confirm what's available, the price and pickup or delivery by email.</p>
+    <div class="grid" id="storeGrid"></div>
+    <p class="note">Honey is a raw farm product. Never give honey to a baby under 12 months old. See our <a href="terms.html#services">terms</a>.</p>
+  </div>
+</section>
+
 <!-- ABOUT US -->
 <section class="tab" id="about" role="tabpanel">
   <div class="wrap">
@@ -217,7 +229,7 @@
     <p>Email us at <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>, or fill in the form below: it opens your own email app with the request written out, ready to send.</p>
     <form id="visitForm">
       <label>Service
-        <select id="svc"><option>Hive Installs</option><option>Maintenance</option><option>Swarm Removal</option><option>Honey Harvest</option><option>Education Portal</option></select>
+        <select id="svc"><option>Hive Installs</option><option>Maintenance</option><option>Swarm Removal</option><option>Honey Harvest</option><option>Education Portal</option><option>Store</option></select>
       </label>
       <label>State<select id="fState"><option>New York</option><option>Connecticut</option><option>New Jersey</option><option>Pennsylvania</option></select></label>
       <label>Town or ZIP <input id="fTown" placeholder="We serve NY, CT, NJ and PA"></label>
@@ -305,6 +317,16 @@ SERVICES.forEach(s=>{
 const gal=document.getElementById("gallery");
 for(let i=0;i<6;i++){const d=document.createElement("div");d.textContent="Instagram image";gal.appendChild(d);}
 
+// Store: items only, no prices or checkout until the team confirms them by email
+const STORE = [
+  {name:"Raw local honey", text:"Jars of raw honey from our city hives, harvested by season and neighbourhood."},
+  {name:"Comb honey", text:"Honey still sealed in the wax comb the bees built, cut and boxed."},
+  {name:"Beeswax candles", text:"Hand-poured candles from our own beeswax, clean-burning with a light honey scent."},
+  {name:"Beeswax wraps", text:"Reusable food wraps made with our beeswax, a swap for plastic wrap."},
+  {name:"Course gift card", text:"Give a place in an Education Portal course, or a Live Honey Harvest."},
+  {name:"Hive starter kit", text:"The gear a new hive host needs, chosen to match a King Bee Ai install."}];
+document.getElementById("storeGrid").innerHTML=STORE.map(s=>`<div class="card"><h3>${s.name}</h3><p>${s.text}</p><span class="badge">Coming soon</span><p><button class="cta alt" data-go="contact" data-svc="Store" data-item="${s.name}">Ask about this</button></p></div>`).join("");
+
 // Tabs
 function show(id, svc){
   document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===id));
@@ -320,6 +342,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-go]"); if(!t) return;
   show(t.dataset.tab||t.dataset.go, t.dataset.svc);
   if(t.dataset.course){const m=document.getElementById("fMsg"); m.value=`Course: ${t.dataset.course}\n`+m.value.replace(/^Course: .*\n/,"");}
+  if(t.dataset.item){const m=document.getElementById("fMsg"); m.value=`Store item: ${t.dataset.item}\n`+m.value.replace(/^Store item: .*\n/,"");}
 });
 
 // ---- Mee agent (vMia), drawn in code. Name and colours: written by `python -m kingbee mee sync|rename` ----
@@ -507,6 +530,7 @@ const KB=[
   {k:["install","rooftop","backyard","balcony","host","new hive","setup","set up"],a:"Hive Installs: we survey the site, check local rules, then place the hive, stand and colony and do the first inspection. See the Hive Installs tab.",tab:"installs"},
   {k:["maint","inspect","mite","winter","feed","queen","health"],a:"Maintenance: seasonal inspections, queen and brood checks, mite monitoring and winter prep. See the Maintenance tab.",tab:"maintenance"},
   {k:["swarm","remove","removal","wall","tree","colony in"],a:"Swarm Removal: live, humane collection and rehoming. Please don't spray a swarm; they're usually calm. See the Swarm Removal tab.",tab:"swarm"},
+  {k:["store","shop","buy","candle","wrap","gift","kit","order"],a:"Our Store has raw local honey, comb honey, beeswax candles and wraps, course gift cards and hive starter kits. Online checkout is coming soon; tap Ask about this on any item and our team confirms availability and price by email.",tab:"store"},
   {k:["honey","harvest","extract","jar","wax","comb"],a:"Honey Harvest: we time the harvest to leave the colony enough for winter, then extract, filter and jar it. Businesses can book a Live Honey Harvest in front of an audience through the Education Portal. See the Honey Harvest page.",tab:"education"},
   {k:["learn","class","school","workshop","teach","education","talk"],a:"Education Portal: courses for businesses (commercial) and for schools and community groups (institutional), from beginner beekeeping to pollinator planting. Schools and groups can also join Bee-Better, our outreach program.",tab:"education"},
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
