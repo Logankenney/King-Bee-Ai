@@ -63,7 +63,6 @@
   .mee-fly canvas{width:100%;height:100%;display:block;pointer-events:none;transition:transform .3s cubic-bezier(.2,1.4,.4,1),filter .3s ease}
   .mee-fly .body:hover canvas,.mee-fly .body:focus-visible canvas,.mee-fly .body[aria-expanded="true"] canvas{transform:scale(1.07);filter:drop-shadow(0 10px 18px rgba(201,141,0,.4))}
   .mee-fly .body:focus-visible{outline:3px solid var(--honey);outline-offset:-6px}
-  .mee-pause{position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:.7rem;cursor:pointer;line-height:1}
   .mee-hint{position:absolute;right:calc(100% - 18px);top:34px;width:190px;background:#fff;border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:9px 12px;font-size:.88rem;box-shadow:0 14px 30px -18px rgba(27,23,18,.5);animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
   .mee-pop{position:fixed;right:24px;bottom:262px;width:min(360px,92vw);z-index:41;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -28px rgba(27,23,18,.55);display:flex;flex-direction:column;max-height:440px;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
   .mee-pop[hidden],.mee-hint[hidden]{display:none}
@@ -234,7 +233,6 @@
 <div class="mee-fly" id="meeFly">
   <div class="mee-hint" id="meeHint" hidden>Hi, I'm <span data-mee-name>Bee-yonce</span>! Tap me to ask about our services.</div>
   <button type="button" class="body" id="meeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="meePop" aria-label="Chat with Bee-yonce"><canvas id="meeCanvas" width="220" height="250" role="img" aria-label="Bee-yonce, a small animated queen bee with a crown, a black lab coat and a honey-stick wand"></canvas></button>
-  <button type="button" class="mee-pause" id="meePause" aria-pressed="false" aria-label="Pause the animation">❚❚</button>
 </div>
 <div class="mee-pop" id="meePop" role="dialog" aria-label="Chat with Bee-yonce" hidden>
   <div class="mp-head"><strong data-mee-name>Bee-yonce</strong><span>Answers from this site · <a href="terms.html#bee-yonce">Terms</a></span><button type="button" class="mp-x" id="meeClose" aria-label="Close chat">×</button></div>
@@ -332,7 +330,7 @@ document.getElementById('meeCanvas').setAttribute('aria-label',MEE.name+', a sma
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv=document.getElementById("meeCanvas"), g=cv.getContext("2d");
 const C={coat:MEE.coat||"#15120d",trim:MEE.trim||"#f2b705",accent:MEE.accent||"#f2b705",line:"#2b241a",skin:"#ffe9c9",hair:"#6b3f10",hairHi:"#c98d00",wing:"rgba(180,220,255,.45)"};
-const bee={t:0,blink:0,nextBlink:3,wave:2.5,paused:reduce,mood:"wave",moodT:2.5,
+const bee={t:0,blink:0,nextBlink:3,wave:2.5,paused:false,mood:"wave",moodT:2.5,
   say(m){this.mood=m;this.moodT=2;}};
 let packets=[0,.33,.66];
 
@@ -495,10 +493,6 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 
-const pauseBtn=document.getElementById("meePause");
-function setPaused(p){bee.paused=p;pauseBtn.textContent=p?"▶":"❚❚";pauseBtn.setAttribute("aria-pressed",p);pauseBtn.setAttribute("aria-label",p?"Play the animation":"Pause the animation");if(p){flyEl.style.transform="";flyBody.style.transform="";}}
-setPaused(reduce);
-pauseBtn.onclick=()=>setPaused(!bee.paused);
 // open and close the chat pop-up, like Rova
 const meeBtn=document.getElementById("meeBtn"), pop=document.getElementById("meePop"), hint=document.getElementById("meeHint");
 function openChat(open){pop.hidden=!open;meeBtn.setAttribute("aria-expanded",open);hint.hidden=true;
