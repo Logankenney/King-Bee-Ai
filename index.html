@@ -136,6 +136,7 @@
   .card{background:var(--wax);border:1px solid var(--line);border-radius:var(--r-m);padding:22px}
   .card p{color:var(--ink-2)}
   .card .cta{margin-top:8px}
+  .card.course{display:flex;flex-direction:column}.card.course>p{margin-bottom:14px}.card.course>.cta,.card.course>.cta-foot{margin-top:auto;align-self:flex-start}
   .split{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:start}
   .aside{position:sticky;top:92px;background:var(--coat);color:#efe5cf;border-radius:var(--r-l);padding:26px}
   .aside h3{color:#fff}.aside p{color:#d9cfb7}
@@ -596,7 +597,7 @@ document.getElementById("visitForm").addEventListener("submit",async e=>{e.preve
 // Rendered from PROGRAMS (education/programs.json, synced by `python -m kingbee edu sync`). Designation is set by an admin only.
 const LABEL={commercial:"Commercial",institutional:"Institutional"};
 function courseCard(p){const tags=p.designation==="both"?["commercial","institutional"]:[p.designation];
-  return `<div class="card"><h3>${p.name}</h3><div class="badges">${tags.map(t=>`<span class="badge ${t}">${LABEL[t]}</span>`).join("")}</div><p>${p.summary}</p><button class="cta alt" data-go="contact" data-svc="Education Portal" data-course="${p.name}">Request this course</button></div>`;}
+  return `<div class="card course"><h3>${p.name}</h3><div class="badges">${tags.map(t=>`<span class="badge ${t}">${LABEL[t]}</span>`).join("")}</div><p>${p.summary}</p><button class="cta alt" data-go="contact" data-svc="Education Portal" data-course="${p.name}">Request this course</button></div>`;}
 function renderCourses(filt="all"){
   document.getElementById("portalGrid").innerHTML=PROGRAMS.filter(p=>filt==="all"||p.designation===filt||p.designation==="both").map(courseCard).join("");
   document.querySelectorAll(".filt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filt===filt));}
