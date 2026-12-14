@@ -3,58 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>King Bee Ai · Urban Beehive Services</title>
+<title>King Bee Ai: urban beehive services in NY, CT, NJ and PA</title>
 <meta name="description" content="Urban beehive services in New York, Connecticut, New Jersey and Pennsylvania: hive installs, maintenance, swarm removal, honey harvest and an Education Portal. A Mentis Veritas family product.">
 <link rel="canonical" href="https://logankenney.github.io/King-Bee-Ai/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="King Bee Ai"><meta property="og:title" content="King Bee Ai · Urban Beehive Services">
 <meta property="og:description" content="Hive installs, maintenance, swarm removal, honey harvest and education across NY, CT, NJ and PA.">
+<meta property="og:url" content="https://logankenney.github.io/King-Bee-Ai/">
+<meta property="og:image" content="https://logankenney.github.io/King-Bee-Ai/social-images/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="King Bee Ai: hives on city rooftops, with a bee's flight path between them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17130c">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='10,3 30,3 40,20 30,37 10,37 0,20' fill='%23f2b705'/%3E%3Cpath d='M13 20h14M15 14h10M15 26h10' stroke='%2317130c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"King Bee Ai","description":"Urban beehive services: hive installs, maintenance, live swarm removal, honey harvest and bee education.","url":"https://logankenney.github.io/King-Bee-Ai/","email":"hello@kingbee.com","image":"https://logankenney.github.io/King-Bee-Ai/social-images/og.png","areaServed":[{"@type":"State","name":"New York"},{"@type":"State","name":"Connecticut"},{"@type":"State","name":"New Jersey"},{"@type":"State","name":"Pennsylvania"}],"parentOrganization":{"@type":"Organization","name":"Mentis Veritas","url":"https://mentisveritas.com/"},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hive Installs"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Swarm Removal"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Honey Harvest"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Education Portal"}}]}</script>
 <style>
   :root{
-    --ink:#1b1712; --paper:#fffaf0; --honey:#f2b705; --honey-deep:#c98d00; --comb:#fff1c7;
-    --muted:#6b6255; --line:#e7dcc4; --coat:#15120d; --ok:#2f7d4f;
+    --ink:#17130c; --ink-2:#3d352a; --muted:#6a604f; --paper:#fbf5e6; --wax:#fffdf7;
+    --honey:#f2b705; --honey-deep:#a86400; --comb:#fce8a6; --slate:#3e4a52; --slate-2:#5d6b74;
+    --line:#eadfc6; --coat:#17130c; --ok:#2f6b4a; --focus:#1f6fd1;
+    --slab:"Rockwell","Rockwell Nova","Roboto Slab","Zilla Slab","Bookman Old Style","DejaVu Serif",Georgia,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --r-s:8px; --r-m:14px; --r-l:26px;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
-  a{color:var(--honey-deep)}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;z-index:5;background:var(--coat);color:#fff}
-  .bar{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:.3px}
-  .brand svg{width:30px;height:30px}
-  nav{display:flex;gap:1px;flex-wrap:wrap;margin-left:auto}
-  nav button,nav .navlink{background:none;border:0;color:#f5ecd6;font:inherit;font-size:14px;padding:7px 7px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:normal}
-  nav button:hover,nav .navlink:hover{background:#2a241a}
-  nav button[aria-selected="true"]{background:var(--honey);color:var(--coat);font-weight:600}
-  .hero{background:radial-gradient(circle at 80% 20%,#ffe28a 0,transparent 45%),linear-gradient(180deg,var(--comb),var(--paper));border-bottom:1px solid var(--line)}
-  .hero .wrap{padding-top:72px;padding-bottom:72px}.hero .wrap>div{max-width:680px}
-  h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.1;margin:0 0 14px}
-  h2{font-size:1.7rem;margin:0 0 10px}
-  h3{margin:0 0 6px}
-  .lead{font-size:1.12rem;color:#3b342a;max-width:56ch}
-  .cta{display:inline-block;background:var(--coat);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font:inherit}
-  .cta.alt{background:transparent;color:var(--coat);border:2px solid var(--coat)}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  section.tab{display:none;padding:44px 0}
+  html{scroll-padding-top:84px}
+  body{margin:0;font-family:var(--sans);font-size:17px;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  a{color:var(--honey-deep);text-underline-offset:3px}
+  a:hover{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--honey);color:var(--ink);padding:10px 16px;border-radius:var(--r-s);font-weight:700;text-decoration:none}
+  .skip:focus{top:12px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* header */
+  header.site .wrap{max-width:1320px}
+  header.site{position:sticky;top:0;z-index:30;background:var(--coat);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  .bar{display:flex;align-items:center;gap:14px;min-height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--slab);font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;white-space:nowrap}
+  .brand svg{width:32px;height:32px;flex:none}
+  .brand:hover{color:var(--honey)}
+  nav.main{display:flex;gap:2px;margin-left:auto;align-items:center}
+  nav.main button,nav.main a{background:none;border:0;color:#efe5cf;font:inherit;font-size:14.5px;padding:8px 7px;border-radius:var(--r-s);cursor:pointer;text-decoration:none;line-height:1.2;white-space:nowrap}
+  nav.main button:hover,nav.main a:hover{color:#fff;background:#2b2419}
+  nav.main button[aria-current="page"]{color:var(--honey);box-shadow:inset 0 -2px 0 var(--honey);border-radius:0}
+  .book{background:var(--honey);color:var(--ink);border:0;font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .book:hover{background:#ffcb2e}
+  .menu-btn{display:none;margin-left:auto;background:none;border:1px solid #4a4032;color:#fff;font:inherit;font-size:15px;padding:8px 12px;border-radius:var(--r-s);cursor:pointer}
+  @media (max-width:1240px){
+    .menu-btn{display:inline-flex;align-items:center;gap:8px}
+    nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--coat);flex-direction:column;align-items:stretch;padding:8px 16px 18px;margin:0;border-top:1px solid #2e271c;max-height:calc(100vh - 68px);overflow:auto}
+    nav.main.open{display:flex}
+    nav.main button,nav.main a{font-size:17px;padding:13px 10px;text-align:left;border-radius:var(--r-s)}
+    nav.main button[aria-current="page"]{box-shadow:inset 3px 0 0 var(--honey);border-radius:0}
+    .bar .book{margin-left:0}
+  }
+  @media (max-width:520px){.bar .book{display:none}.brand{font-size:1.1rem}}
+
+  /* type */
+  h1,h2,h3{font-family:var(--slab);font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  h1{font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1.04;margin:0 0 18px}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin:0 0 12px}
+  h3{font-size:1.2rem;line-height:1.25;margin:0 0 6px}
+  p{margin:0 0 12px}
+  .lead{font-size:1.15rem;color:var(--ink-2);max-width:60ch}
+  .sub{color:var(--muted);max-width:62ch}
+
+  /* buttons */
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font:inherit;font-weight:650;border:2px solid var(--ink);cursor:pointer;line-height:1.2}
+  .cta:hover{background:#000;color:var(--honey)}
+  .cta.honey{background:var(--honey);border-color:var(--honey);color:var(--ink)}
+  .cta.honey:hover{background:#ffcb2e;color:var(--ink)}
+  .cta.alt{background:transparent;color:var(--ink);border-color:currentColor}
+  .cta.alt:hover{background:var(--ink);color:#fff}
+  .cta.small{padding:9px 16px;font-size:.95rem}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+
+  /* tabs */
+  section.tab{display:none;padding:0 0 72px}
   section.tab.on{display:block}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card .hex{width:38px;height:38px;margin-bottom:8px}
-  .card button{margin-top:10px}
-  ul.ticks{padding-left:0;list-style:none}
-  ul.ticks li{padding-left:26px;position:relative;margin:6px 0}
-  ul.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:12px;background:var(--honey);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-  .face{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center}
-  .photo{width:160px;height:160px;border-radius:50%;background:repeating-linear-gradient(45deg,var(--comb),var(--comb) 10px,#fff 10px,#fff 20px);border:3px solid var(--honey);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center;padding:10px}
-  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
-  .gallery div{aspect-ratio:1;border-radius:10px;background:var(--comb);border:1px dashed var(--honey-deep);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center;padding:8px}
-  .note{background:#fff8de;border-left:4px solid var(--honey);padding:10px 14px;border-radius:6px;color:#4a4032;font-size:.95rem}
-  form{display:grid;gap:12px;max-width:560px}
-  label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
-  input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
-  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
-  summary{cursor:pointer;font-weight:600}
-  footer{background:var(--coat);color:#cfc5b0;padding:26px 0;font-size:.9rem}
-  footer a{color:var(--honey)}
+  .band{padding:56px 0 34px;background:linear-gradient(180deg,#fff3c9,var(--paper));border-bottom:1px solid var(--line);margin-bottom:40px}
+  .band .crumb{font-size:.95rem;color:var(--muted);margin:0 0 10px}
+  .band .crumb button{all:unset;cursor:pointer;color:var(--honey-deep);text-decoration:underline;text-underline-offset:3px}
+
+  /* hero */
+  .hero{position:relative;background:var(--coat);color:#f6efdd;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:0}
+  .hero h1{color:#fff}
+  .hero .lead{color:#e4d9c1}
+  .hero .copy{padding-bottom:72px}
+  .hero .cta.alt{color:#fff}
+  .hero .cta.alt:hover{background:#fff;color:var(--ink)}
+  .states{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+  .states li{border:1px solid #4a4032;border-radius:999px;padding:4px 12px;font-size:.9rem;color:#e4d9c1}
+  .skyline{align-self:end;width:100%;height:auto;display:block}
+  .skyline .bldg{fill:#2a241a}.skyline .bldg2{fill:#3a3123}.skyline .win{fill:#4a3f2b}.skyline .win.lit{fill:#f2b705}
+  .skyline .hive{fill:#f2b705}.skyline .hive-line{stroke:#17130c;stroke-width:2}
+  .skyline .path{fill:none;stroke:#f2b705;stroke-width:2.5;stroke-dasharray:6 9;stroke-linecap:round}
+  .skyline .sun{fill:#f2b705;opacity:.16}
+  .skyline .bee{fill:#f2b705}
+
+  /* home blocks */
+  .facts{border-bottom:1px solid var(--line);background:var(--wax)}
+  .facts-in{display:grid;grid-template-columns:repeat(3,1fr)}
+  .facts-in>div{padding:22px 24px 22px 0;margin-right:24px;border-right:1px solid var(--line)}
+  .facts-in>div:last-child{border-right:0;margin-right:0}
+  .facts strong{display:block;font-family:var(--slab);font-size:1.1rem}
+  .facts span{color:var(--muted);font-size:.95rem}
+  .home-sec{padding-top:64px}
+  .services{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:26px}
+  .svc{grid-column:span 2;position:relative;background:var(--wax);border:1px solid var(--line);border-radius:var(--r-m);padding:24px;display:flex;flex-direction:column}
+  .svc.big{grid-column:span 3}
+  .svc .hex{width:46px;height:46px;margin-bottom:12px}
+  .svc p{color:var(--ink-2);flex:1}
+  .svc .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .svc .more{font-weight:650;color:var(--ink);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px 2px}
+  .svc .more:hover{color:var(--honey-deep)}
+  .steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding-top:58px}
+  .steps li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:40px;display:grid;place-items:center;font-family:var(--slab);font-weight:700;font-size:1.2rem;background:var(--honey);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+  .steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:56px;right:-14px;border-top:2px dashed #d9c48b}
+  .steps p{color:var(--ink-2)}
+  .closing{margin-top:72px;background:var(--honey);border-radius:var(--r-l);padding:40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .closing h2{margin:0}.closing p{margin:6px 0 0;color:#3b2c05}
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+  .gallery div{aspect-ratio:1;border-radius:var(--r-s);background:repeating-linear-gradient(135deg,var(--comb) 0 12px,#fff5d6 12px 24px);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center;padding:8px}
+
+  /* generic */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+  .card{background:var(--wax);border:1px solid var(--line);border-radius:var(--r-m);padding:22px}
+  .card p{color:var(--ink-2)}
+  .card .cta{margin-top:8px}
+  .split{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:start}
+  .aside{position:sticky;top:92px;background:var(--coat);color:#efe5cf;border-radius:var(--r-l);padding:26px}
+  .aside h3{color:#fff}.aside p{color:#d9cfb7}
+  .aside .cta.honey{width:100%;justify-content:center;margin-top:8px}
+  .aside small{display:block;margin-top:12px;color:#b9ae96}
+  ul.ticks{padding-left:0;list-style:none;margin:16px 0}
+  ul.ticks li{padding:10px 0 10px 32px;position:relative;border-bottom:1px solid var(--line)}
+  ul.ticks li:last-child{border-bottom:0}
+  ul.ticks li::before{content:"";position:absolute;left:0;top:15px;width:17px;height:15px;background:var(--honey);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+  .face{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center}
+  .photo{width:180px;height:180px;border-radius:50%;background:repeating-linear-gradient(135deg,var(--comb) 0 12px,#fff 12px 24px);border:4px solid var(--honey);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center;padding:14px}
+  .face .role{font-family:var(--slab);font-size:1.15rem;color:var(--honey-deep);margin-bottom:10px}
+  .note{background:#fff6d6;border-left:4px solid var(--honey);padding:10px 14px;border-radius:6px;color:#4a4032;font-size:.93rem;margin:.6rem 0 0}
+  details{background:var(--wax);border:1px solid var(--line);border-radius:var(--r-s);padding:14px 18px;margin:10px 0}
+  details[open]{border-color:#d9c48b}
+  summary{cursor:pointer;font-weight:650}
+  details p{margin:10px 0 0;color:var(--ink-2)}
+
+  /* form */
+  form.visit{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--wax);border:1px solid var(--line);border-radius:var(--r-l);padding:28px}
+  form.visit .full{grid-column:1/-1}
+  label{display:grid;gap:6px;font-weight:650;font-size:.95rem}
+  label .opt{font-weight:400;color:var(--muted)}
+  input,select,textarea{font:inherit;font-size:16px;padding:12px 13px;border:1px solid #d8cbab;border-radius:var(--r-s);background:#fff;color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(31,111,209,.35);border-color:var(--focus)}
+  input[aria-invalid="true"]{border-color:#b3261e}
+  .err{color:#b3261e;font-size:.9rem;font-weight:400;min-height:1em}
+  form.visit .send-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  form.visit .send-row small{color:var(--muted)}
+
+  footer{background:var(--coat);color:#cfc5b0;padding:48px 0 30px;font-size:.95rem}
+  footer a{color:#efe5cf}
+  footer a:hover{color:var(--honey)}
+  .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 200px;gap:30px}
+  .fcols h3{color:#fff;font-size:1.05rem;margin-bottom:10px}
+  .fcols ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+  .fcols button{all:unset;cursor:pointer;color:#efe5cf}
+  .fcols button:hover{color:var(--honey)}
+  .fine{border-top:1px solid #2e271c;margin-top:30px;padding-top:18px;color:#a99f88;font-size:.88rem}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:44px;gap:0}
+    .hero .copy{padding-bottom:20px}
+    .facts-in{grid-template-columns:1fr}.facts-in>div{border-right:0;margin-right:0;padding:16px 0;border-bottom:1px solid var(--line)}.facts-in>div:last-child{border-bottom:0}
+    .services{grid-template-columns:1fr}.svc,.svc.big{grid-column:auto}
+    .steps{grid-template-columns:1fr;gap:10px}.steps li{padding:0 0 0 62px;min-height:44px}.steps li::after{display:none}
+    .split{grid-template-columns:1fr}.aside{position:static}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+    form.visit{grid-template-columns:1fr;padding:20px}
+    .fcols{grid-template-columns:1fr}
+    .face{grid-template-columns:1fr}
+    .closing{padding:28px}
+    footer{padding-bottom:140px}
+    body{font-size:16.5px}
+  }
+
 
   /* Mee agent (name and colours from mee/queen-bee/agent.json) */
   /* free-floating Mee, like Rova on Traveler Ai: no frame, fixed to the screen, flies in place, opens a chat pop-up */
@@ -74,7 +211,7 @@
   .mee-pop .ask input{border-radius:999px;padding:.5rem .9rem}
   .mee-pop .ask .send{width:2.4rem;border:0;border-radius:50%;background:var(--coat);color:var(--honey);font-size:1rem;cursor:pointer}
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
-  @media (max-width:820px){.mee-fly{width:120px;height:137px;right:10px;bottom:10px}.mee-hint{display:none}.mee-pop{left:4vw;right:4vw;width:auto;bottom:156px}}
+  @media (max-width:820px){.mee-fly{width:96px;height:110px;right:6px;bottom:8px}.mee-hint{display:none}.mee-pop{left:3vw;right:3vw;width:auto;bottom:124px;max-height:min(440px,70vh)}}
   @media (prefers-reduced-motion:reduce){.mee-pop,.mee-hint{animation:none}}
   .log{max-height:220px;overflow:auto;display:grid;gap:6px;font-size:.93rem;align-content:start}
   .msg{padding:8px 11px;border-radius:12px;max-width:90%}
@@ -84,59 +221,100 @@
   .ask input{flex:1}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .filt button{font-size:.95rem;padding:7px 14px}.filt button[aria-pressed="true"]{background:var(--honey);border-color:var(--honey);font-weight:600}
-  .note{font-size:.9rem;color:#5b5140;margin:.6rem 0 0}
   .feature{display:flex;gap:16px;align-items:flex-start;margin-top:32px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#fff1c7,#ffe08a);border:2px solid var(--honey)}
   .feature h3{margin:0 0 4px}.feature p{margin:0}.feature .row{margin-top:12px}.ficon{font-size:2rem;line-height:1;color:var(--honey-deep)}
   .badges{display:flex;gap:6px;flex-wrap:wrap;margin:.2rem 0 .6rem}.badge{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
   .badge.commercial{background:#fff1c7;border-color:#c98d00;color:#5a3d00}.badge.institutional{background:#e6f1fb;border-color:#3b82c4;color:#123d66}
-  .chips button{font-size:.8rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
-  @media (max-width:820px){.face{grid-template-columns:1fr}}
+  .chips button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid #d8cbab;background:#fff;cursor:pointer}
+  .chips button:hover{border-color:var(--ink)}
+  .filt{margin-top:10px}
 </style>
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
   <div class="wrap bar">
-    <div class="brand">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,3 30,3 40,20 30,37 10,37 0,20" fill="#f2b705"/><path d="M13 20h14M15 14h10M15 26h10" stroke="#15120d" stroke-width="3" stroke-linecap="round"/></svg>
+    <a class="brand" href="#home" data-go="home" aria-label="King Bee Ai home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,3 30,3 40,20 30,37 10,37 0,20" fill="#f2b705"/><path d="M13 20h14M15 14h10M15 26h10" stroke="#17130c" stroke-width="3" stroke-linecap="round"/></svg>
       King Bee Ai
-    </div>
-    <nav role="tablist" aria-label="Site sections">
-      <button role="tab" data-tab="home" aria-selected="true">Home</button>
-      <button role="tab" data-tab="installs">Hive Installs</button>
-      <button role="tab" data-tab="maintenance">Maintenance</button>
-      <button role="tab" data-tab="swarm">Swarm Removal</button>
-      <a class="navlink" href="honey-harvest.html">Honey Harvest</a>
-      <button role="tab" data-tab="education">Education Portal</button>
-      <button role="tab" data-tab="beebetter">Bee-Better</button>
-      <button role="tab" data-tab="store">Store</button>
-      <button role="tab" data-tab="about">About Us</button>
-      <button role="tab" data-tab="contact">Contact</button>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav class="main" id="mainNav" aria-label="Site sections">
+      <button data-tab="home" aria-current="page">Home</button>
+      <button data-tab="installs">Hive Installs</button>
+      <button data-tab="maintenance">Maintenance</button>
+      <button data-tab="swarm">Swarm Removal</button>
+      <a href="honey-harvest.html">Honey Harvest</a>
+      <button data-tab="education">Education Portal</button>
+      <button data-tab="beebetter">Bee-Better</button>
+      <button data-tab="store">Store</button>
+      <button data-tab="about">About Us</button>
+      <button data-tab="contact">Contact</button>
     </nav>
+    <button class="book" data-go="contact">Book a visit</button>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- HOME -->
-<section class="tab on" id="home" role="tabpanel">
-  <div class="hero" style="margin-top:-44px">
+<section class="tab on" id="home" aria-labelledby="homeH">
+  <div class="hero">
     <div class="wrap">
-      <div>
-        <h1>Bees belong in the city.<br>We keep them thriving.</h1>
-        <p class="lead">Serving New York, Connecticut, New Jersey and Pennsylvania. Urban beehive services from install to harvest: rooftop and backyard hives, seasonal care, safe swarm removal, honey extraction, and hands-on education.</p>
+      <div class="copy">
+        <h1 id="homeH">Bees belong in the city. We keep them thriving.</h1>
+        <p class="lead">Rooftop and backyard hives, seasonal care, live swarm removal, honey harvests and hands-on education, from the first survey to the first jar.</p>
         <div class="row">
-          <button class="cta" data-go="contact">Request a visit</button>
-          <button class="cta alt" data-go="education">Learn about bees</button>
+          <button class="cta honey" data-go="contact">Book a visit</button>
+          <button class="cta alt" data-go="swarm">I have a swarm</button>
         </div>
+        <ul class="states" aria-label="States we serve"><li>New York</li><li>Connecticut</li><li>New Jersey</li><li>Pennsylvania</li></ul>
       </div>
+      <svg class="skyline" viewBox="0 0 560 420" role="img" aria-label="City rooftops with beehives on them, and a bee flying a path from hive to hive.">
+        <circle class="sun" cx="430" cy="110" r="90"/>
+        <rect class="bldg2" x="20" y="200" width="120" height="220"/>
+        <rect class="bldg" x="130" y="150" width="140" height="270"/>
+        <rect class="bldg2" x="262" y="230" width="110" height="190"/>
+        <rect class="bldg" x="362" y="120" width="120" height="300"/>
+        <rect class="bldg2" x="474" y="250" width="86" height="170"/>
+        <g>
+          <rect class="win lit" x="150" y="180" width="16" height="22"/><rect class="win" x="180" y="180" width="16" height="22"/><rect class="win" x="210" y="180" width="16" height="22"/><rect class="win lit" x="240" y="220" width="16" height="22"/>
+          <rect class="win" x="150" y="260" width="16" height="22"/><rect class="win lit" x="210" y="300" width="16" height="22"/><rect class="win" x="382" y="150" width="16" height="22"/><rect class="win lit" x="412" y="190" width="16" height="22"/>
+          <rect class="win" x="442" y="150" width="16" height="22"/><rect class="win" x="382" y="230" width="16" height="22"/><rect class="win lit" x="442" y="270" width="16" height="22"/><rect class="win" x="40" y="230" width="16" height="22"/>
+          <rect class="win lit" x="70" y="270" width="16" height="22"/><rect class="win" x="282" y="260" width="16" height="22"/><rect class="win lit" x="312" y="300" width="16" height="22"/><rect class="win" x="494" y="280" width="16" height="22"/>
+        </g>
+        <g><rect class="hive" x="160" y="118" width="40" height="32" rx="3"/><path class="hive-line" d="M160 129h40M160 139h40"/><rect class="hive" x="156" y="112" width="48" height="8" rx="2"/></g>
+        <g><rect class="hive" x="398" y="88" width="40" height="32" rx="3"/><path class="hive-line" d="M398 99h40M398 109h40"/><rect class="hive" x="394" y="82" width="48" height="8" rx="2"/></g>
+        <g><rect class="hive" x="48" y="168" width="40" height="32" rx="3"/><path class="hive-line" d="M48 179h40M48 189h40"/><rect class="hive" x="44" y="162" width="48" height="8" rx="2"/></g>
+        <path class="path" id="flight" d="M68 160 C 90 90, 150 70, 180 108 S 300 30, 340 70 S 400 40, 418 80"/>
+        <g class="bee"><ellipse cx="0" cy="0" rx="8" ry="6"/><ellipse cx="-2" cy="-7" rx="5" ry="4" fill="#fff" opacity=".7"/><animateMotion class="fly-once" dur="3.2s" begin="0s" fill="freeze" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"><mpath href="#flight"/></animateMotion></g>
+      </svg>
     </div>
   </div>
-  <div class="wrap" style="padding-top:44px">
+  <div class="facts"><div class="wrap facts-in">
+    <div><strong>Live removal, never extermination</strong><span>Swarms and colonies are rehomed alive.</span></div>
+    <div><strong>Local rules checked first</strong><span>We confirm what your town allows before any hive goes in.</span></div>
+    <div><strong>A person confirms every booking</strong><span>Dates, prices and what's included, in writing.</span></div>
+  </div></div>
+  <div class="wrap home-sec">
     <h2>What we do</h2>
-    <div class="grid" id="serviceCards"></div>
+    <p class="sub">Five services, one team. Pick one to see what's included, or book straight away.</p>
+    <div class="services" id="serviceCards"></div>
 
-    <h2 style="margin-top:44px">From the hive</h2>
-    <p class="note">Photos here are pulled from the program's Instagram. The feed connects once the account is linked.</p>
+    <h2 style="margin-top:72px">How booking works</h2>
+    <ol class="steps">
+      <li><h3>Tell us about the site</h3><p>Use the booking form or email. Rooftop, backyard, school, or a swarm on the fence.</p></li>
+      <li><h3>We reply and plan</h3><p>A keeper checks local rules and the spot, then confirms the date and price in writing.</p></li>
+      <li><h3>Bees in good hands</h3><p>We install, inspect, rehome or harvest, and tell you what we found.</p></li>
+    </ol>
+
+    <h2 style="margin-top:72px">From the hive</h2>
+    <p class="sub">Photos from the program's Instagram appear here once the account is linked.</p>
     <div class="gallery" id="gallery"></div>
+
+    <div class="closing">
+      <div><h2>Ready for bees?</h2><p>Book a visit and a keeper will get back to you.</p></div>
+      <button class="cta" data-go="contact">Book a visit</button>
+    </div>
   </div>
 </section>
 
@@ -146,9 +324,9 @@
 <section class="tab" id="swarm" role="tabpanel"></section>
 
 <!-- EDUCATION -->
-<section class="tab" id="education" role="tabpanel">
+<section class="tab" id="education" aria-labelledby="educationH">
+  <div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / Education Portal</p><h1 id="educationH">Education Portal</h1></div></div>
   <div class="wrap">
-    <h2>Education Portal</h2>
     <p class="lead">Our education service: every King Bee Ai course in one place. Hands-on beekeeping classes, school visits and talks, led by our keepers at your site or at one of our hives.</p>
     <ul class="ticks">
       <li>Sessions shaped to the group: beginners, classrooms, residents or staff</li>
@@ -173,9 +351,9 @@
 </section>
 
 <!-- BEE-BETTER -->
-<section class="tab" id="beebetter" role="tabpanel">
+<section class="tab" id="beebetter" aria-labelledby="beebetterH">
+  <div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / Bee-Better</p><h1 id="beebetterH">Bee-Better</h1></div></div>
   <div class="wrap">
-    <h2>Bee-Better</h2>
     <p class="lead"><strong>Our educational outreach program.</strong> Bee-Better takes King Bee Ai out into schools, community groups and workplaces across New York, Connecticut, New Jersey and Pennsylvania, to teach neighbours why city bees matter and how everyone can help them thrive.</p>
     <div class="row"><button class="cta" data-go="contact">Bring Bee-Better to your group</button> <button class="cta alt" data-go="education">Education Portal</button></div>
     <h2 style="margin-top:36px">Bee-Better courses</h2>
@@ -195,9 +373,9 @@
 </section>
 
 <!-- STORE -->
-<section class="tab" id="store" role="tabpanel">
+<section class="tab" id="store" aria-labelledby="storeH">
+  <div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / Store</p><h1 id="storeH">Store</h1></div></div>
   <div class="wrap">
-    <h2>Store</h2>
     <p class="lead">Honey and hive goods from our own urban colonies in New York, Connecticut, New Jersey and Pennsylvania. Online checkout is coming soon. Until then, ask about any item and we'll confirm what's available, the price and pickup or delivery by email.</p>
     <div class="grid" id="storeGrid"></div>
     <p class="note">Honey is a raw farm product. Never give honey to a baby under 12 months old. See our <a href="terms.html#services">terms</a>.</p>
@@ -205,9 +383,9 @@
 </section>
 
 <!-- ABOUT US -->
-<section class="tab" id="about" role="tabpanel">
+<section class="tab" id="about" aria-labelledby="aboutH">
+  <div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / About Us</p><h1 id="aboutH">About Us</h1></div></div>
   <div class="wrap">
-    <h2>About Us</h2>
     <p class="lead">King Bee Ai brings honey bees into city life and keeps them thriving. We install and care for urban hives, rehome swarms, harvest honey and teach neighbours about the bees next door, across New York, Connecticut, New Jersey and Pennsylvania.</p>
     <p>King Bee Ai is part of the <a href="https://mentisveritas.com">Mentis Veritas</a> family of products.</p>
     <h2 style="margin-top:36px">Our team</h2>
@@ -215,7 +393,7 @@
       <div class="photo">Ryan's photo comes from the program's Instagram</div>
       <div>
         <h3>Ryan Hughes</h3>
-        <p><strong>The King Bee</strong></p>
+        <p class="role">The King Bee</p>
         <p>Ryan leads the program's community and social side. You'll see him on site visits, at workshops and across our Instagram.</p>
       </div>
     </div>
@@ -223,20 +401,28 @@
 </section>
 
 <!-- CONTACT -->
-<section class="tab" id="contact" role="tabpanel">
-  <div class="wrap">
-    <h2>Request a visit</h2>
-    <p>Email us at <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>, or fill in the form below: it opens your own email app with the request written out, ready to send.</p>
-    <form id="visitForm">
-      <label>Service
+<section class="tab" id="contact" aria-labelledby="contactH">
+  <div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / Contact</p><h1 id="contactH">Book a visit</h1><p class="lead">Tell us what you need and where. A keeper replies by email to confirm the date and price.</p></div></div>
+  <div class="wrap split">
+    <form class="visit" id="visitForm" novalidate>
+      <label class="full">Service
         <select id="svc"><option>Hive Installs</option><option>Maintenance</option><option>Swarm Removal</option><option>Honey Harvest</option><option>Education Portal</option><option>Store</option></select>
       </label>
+      <label>Your name <input id="fName" autocomplete="name" required aria-describedby="fNameErr"><span class="err" id="fNameErr"></span></label>
+      <label>Phone <span class="opt">(optional)</span><input id="fPhone" type="tel" autocomplete="tel"></label>
       <label>State<select id="fState"><option>New York</option><option>Connecticut</option><option>New Jersey</option><option>Pennsylvania</option></select></label>
-      <label>Town or ZIP <input id="fTown" placeholder="We serve NY, CT, NJ and PA"></label>
-      <label>Your name <input id="fName" required></label>
-      <label>Tell us about the site <textarea id="fMsg" rows="4" placeholder="Rooftop, backyard, balcony, school..."></textarea></label>
-      <button class="cta" type="submit">Write the email</button>
+      <label>Town or ZIP <input id="fTown" autocomplete="postal-code" required aria-describedby="fTownErr" placeholder="For example 11211"><span class="err" id="fTownErr"></span></label>
+      <label class="full">Tell us about the site <textarea id="fMsg" rows="5" placeholder="Rooftop, backyard, balcony, school, or where the swarm is"></textarea></label>
+      <div class="full send-row"><button class="cta honey" type="submit">Write my booking email</button><small>Opens your own email app with everything filled in. Nothing is sent until you press send.</small></div>
     </form>
+    <aside class="aside" aria-label="Other ways to reach us">
+      <h3>Prefer to email?</h3>
+      <p>Write to <a class="mail" href="mailto:hello@kingbee.com" style="color:var(--honey)">hello@kingbee.com</a>.</p>
+      <h3 style="margin-top:20px">Swarm right now?</h3>
+      <p>Keep people and pets back and don't spray. Swarms are usually calm. Choose Swarm Removal and say where the bees are.</p>
+      <h3 style="margin-top:20px">Stung and unwell?</h3>
+      <p>Trouble breathing or swelling of the face or throat: call 911 now.</p>
+    </aside>
   </div>
 </section>
 </main>
@@ -258,8 +444,22 @@
 
 <footer>
   <div class="wrap">
-    King Bee Ai · Urban Beehive Services · New York, Connecticut, New Jersey, Pennsylvania · a <a href="https://mentisveritas.com">Mentis Veritas</a> family product. <a href="honey-harvest.html">Honey Harvest</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a>.
-    Contact: <a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a>. <span data-mee-name>Bee-yonce</span> gives general information; she never books, quotes or approves on her own.
+    <div class="fcols">
+      <div>
+        <h3>King Bee Ai</h3>
+        <p>Urban beehive services in New York, Connecticut, New Jersey and Pennsylvania. A <a href="https://mentisveritas.com">Mentis Veritas</a> family product.</p>
+        <p><a class="mail" href="mailto:hello@kingbee.com">hello@kingbee.com</a></p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul><li><button data-go="installs">Hive Installs</button></li><li><button data-go="maintenance">Maintenance</button></li><li><button data-go="swarm">Swarm Removal</button></li><li><a href="honey-harvest.html">Honey Harvest</a></li><li><button data-go="education">Education Portal</button></li></ul>
+      </div>
+      <div>
+        <h3>More</h3>
+        <ul><li><button data-go="beebetter">Bee-Better</button></li><li><button data-go="store">Store</button></li><li><button data-go="about">About Us</button></li><li><button data-go="contact">Book a visit</button></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+      </div>
+    </div>
+    <p class="fine"><span data-mee-name>Bee-yonce</span> gives general information; she never books, quotes or approves on her own. © 2026 Mentis Veritas LLC.</p>
   </div>
 </footer>
 
@@ -268,8 +468,12 @@ const CONTACT_EMAIL = "hello@kingbee.com"; // one place to change it
 document.querySelectorAll("a.mail").forEach(a=>{a.href="mailto:"+CONTACT_EMAIL;a.textContent=CONTACT_EMAIL;});
 document.getElementById("visitForm").addEventListener("submit",e=>{e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  const subject=`Visit request: ${v("svc")} (${v("fState")})`;
-  const body=`Name: ${v("fName")}\nService: ${v("svc")}\nState: ${v("fState")}\nTown or ZIP: ${v("fTown")}\n\n${v("fMsg")}`;
+  const need=[["fName","Add your name so we know who to reply to."],["fTown","Add your town or ZIP so we can check we reach you."]];
+  let first=null;
+  need.forEach(([id,msg])=>{const el=document.getElementById(id),bad=!v(id);el.setAttribute("aria-invalid",bad);document.getElementById(id+"Err").textContent=bad?msg:"";if(bad&&!first)first=el;});
+  if(first){first.focus();return;}
+  const subject=`Visit request: ${v("svc")} (${v("fTown")}, ${v("fState")})`;
+  const body=`Name: ${v("fName")}\nPhone: ${v("fPhone")||"-"}\nService: ${v("svc")}\nState: ${v("fState")}\nTown or ZIP: ${v("fTown")}\n\n${v("fMsg")}`;
   location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;});
 /*EDU-CONFIG*/const PROGRAMS = [{"id": "beginner-beekeeping", "name": "Beginner beekeeping", "summary": "Hive anatomy, the colony's year, suits and smoke, and your first inspection with a keeper beside you.", "designation": "commercial"}, {"id": "school-youth", "name": "School and youth visits", "summary": "An observation frame, the life of a worker bee, pollination and why cities need bees.", "designation": "institutional"}, {"id": "workplace-community", "name": "Workplace and community talks", "summary": "For buildings and groups hosting hives: what to expect, how to stay safe, and how the honey gets made.", "designation": "both"}, {"id": "pollinator-planting", "name": "Pollinator-friendly planting", "summary": "Balcony, rooftop and garden plants that feed bees through the season.", "designation": "both"}, {"id": "live-honey-harvest", "name": "Live Honey Harvest", "summary": "A honey harvest in front of a live audience: frames lifted, uncapped and spun, with honey flowing from the extractor while our keeper explains each step. For businesses, building hosts and events.", "designation": "commercial"}];/*END-EDU-CONFIG*/
 // Rendered from PROGRAMS (education/programs.json, synced by `python -m kingbee edu sync`). Designation is set by an admin only.
@@ -303,13 +507,18 @@ document.getElementById("harvestEdu").innerHTML=harvestFeature("education");
 
 // Service cards on Home + service tabs
 const cards = document.getElementById("serviceCards");
-SERVICES.forEach(s=>{
-  const c=document.createElement("div"); c.className="card";
-  c.innerHTML=`<svg class="hex" viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,3 30,3 40,20 30,37 10,37 0,20" fill="#fff1c7" stroke="#c98d00" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#15120d">${s.icon}</text></svg><h3>${s.name}</h3><p>${s.blurb}</p>${s.href?`<a class="cta alt" href="${s.href}">More</a>`:`<button class="cta alt" data-go="${s.id}">More</button>`}`;
+const hexIcon=s=>`<svg class="hex" viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,3 30,3 40,20 30,37 10,37 0,20" fill="#fce8a6" stroke="#a86400" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#17130c">${s.icon}</text></svg>`;
+SERVICES.forEach((s,n)=>{
+  const c=document.createElement("article"); c.className="svc"+(n<2?" big":"");
+  const more=s.href?`<a class="more" href="${s.href}">See ${s.name}</a>`:`<button class="more" data-go="${s.id}">What's included</button>`;
+  c.innerHTML=`${hexIcon(s)}<h3>${s.name}</h3><p>${s.blurb}</p><div class="acts"><button class="cta small" data-go="contact" data-svc="${s.name}">Book</button>${more}</div>`;
   cards.appendChild(c);
   const tab=document.getElementById(s.id);
   if(tab && s.points.length){
-    tab.innerHTML=`<div class="wrap"><h2>${s.name}</h2><p class="lead">${s.blurb}</p><ul class="ticks">${s.points.map(p=>`<li>${p}</li>`).join("")}</ul><div class="row"><button class="cta" data-go="contact" data-svc="${s.name}">Request ${s.name.toLowerCase()}</button></div>${harvestFeature(s.id)}</div>`;
+    tab.setAttribute("aria-labelledby",s.id+"H");
+    tab.innerHTML=`<div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / ${s.name}</p><h1 id="${s.id}H">${s.name}</h1><p class="lead">${s.blurb}</p></div></div>
+      <div class="wrap split"><div><h2>What's included</h2><ul class="ticks">${s.points.map(p=>`<li>${p}</li>`).join("")}</ul>${harvestFeature(s.id)}</div>
+      <aside class="aside" aria-label="Book ${s.name}"><h3>Book ${s.name}</h3><p>Tell us where and when. A keeper confirms the date and price by email before anything is booked.</p><button class="cta honey" data-go="contact" data-svc="${s.name}">Book ${s.name}</button><small>We serve New York, Connecticut, New Jersey and Pennsylvania.</small></aside></div>`;
   }
 });
 
@@ -328,18 +537,29 @@ const STORE = [
 document.getElementById("storeGrid").innerHTML=STORE.map(s=>`<div class="card"><h3>${s.name}</h3><p>${s.text}</p><span class="badge">Coming soon</span><p><button class="cta alt" data-go="contact" data-svc="Store" data-item="${s.name}">Ask about this</button></p></div>`).join("");
 
 // Tabs
-function show(id, svc){
-  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===id));
-  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===id));
+const TITLES={home:"King Bee Ai: urban beehive services in NY, CT, NJ and PA",contact:"Book a visit | King Bee Ai"};
+const nav=document.getElementById("mainNav"), menuBtn=document.getElementById("menuBtn");
+function menu(open){nav.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open);}
+menuBtn.addEventListener("click",()=>menu(!nav.classList.contains("open")));
+function show(id, svc, focus=true){
+  const sec=document.getElementById(id); if(!sec||!sec.classList.contains("tab")) return;
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s===sec));
+  document.querySelectorAll("nav.main button").forEach(b=>b.dataset.tab===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   if(svc){document.getElementById("svc").value=svc;}
+  const h=sec.querySelector("h1");
+  document.title=TITLES[id]||`${h?h.textContent:"King Bee Ai"} | King Bee Ai`;
+  if(location.hash!=="#"+id) history.replaceState(null,"",id==="home"?location.pathname:"#"+id);
+  menu(false);
   window.scrollTo({top:0});
+  if(focus&&h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
   if(id!=="home"){ bee.say("point"); bee.flip&&bee.flip(); }
 }
 // deep links: index.html#about opens that tab
 const startTab=location.hash.slice(1);
-if(startTab&&document.getElementById(startTab)?.classList.contains("tab")) setTimeout(()=>{show(startTab); setTimeout(()=>window.scrollTo({top:0}),80);},0);   // undo the browser's own jump to the #anchor, which hides the title under the menu
+if(startTab&&document.getElementById(startTab)?.classList.contains("tab")) setTimeout(()=>{show(startTab,null,false); setTimeout(()=>window.scrollTo({top:0}),80);},0);   // undo the browser's own jump to the #anchor, which hides the title under the menu
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-go]"); if(!t) return;
+  if(t.tagName==="A") e.preventDefault();
   show(t.dataset.tab||t.dataset.go, t.dataset.svc);
   if(t.dataset.course){const m=document.getElementById("fMsg"); m.value=`Course: ${t.dataset.course}\n`+m.value.replace(/^Course: .*\n/,"");}
   if(t.dataset.item){const m=document.getElementById("fMsg"); m.value=`Store item: ${t.dataset.item}\n`+m.value.replace(/^Store item: .*\n/,"");}
@@ -534,7 +754,7 @@ const KB=[
   {k:["honey","harvest","extract","jar","wax","comb"],a:"Honey Harvest: we time the harvest to leave the colony enough for winter, then extract, filter and jar it. Businesses can book a Live Honey Harvest in front of an audience through the Education Portal. See the Honey Harvest page.",tab:"education"},
   {k:["learn","class","school","workshop","teach","education","talk"],a:"Education Portal: courses for businesses (commercial) and for schools and community groups (institutional), from beginner beekeeping to pollinator planting. Schools and groups can also join Bee-Better, our outreach program.",tab:"education"},
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
-  {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Email hello@kingbee.com or use the Contact tab to request a visit.",tab:"contact"},
+  {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Tap Book a visit at the top of the page, or email hello@kingbee.com, and a keeper confirms the date and price by email.",tab:"contact"},
   {k:["area","where","city","location","zip","near"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Use the Contact tab to ask whether we reach your town.",tab:"contact"},
   {k:["ryan","who","about","team"],tab:"about",a:`Ryan Hughes is The King Bee, our partner at King Bee Ai. I'm ${MEE.name}, not Ryan.`},
   {k:["are you","human","real","ai","bot"],a:`I'm ${MEE.name}, King Bee Ai's virtual guide. I'm not a person, and a person on the team approves anything that matters.`}
@@ -554,7 +774,7 @@ document.getElementById("askForm").addEventListener("submit",()=>{
   add(q,"you"); i.value=""; answer(q);
 });
 const chips=document.getElementById("chips");
-["Swarm on my fence","Host a rooftop hive","Classes for a school","Are you a person?"].forEach(t=>{
+["Swarm on my fence","Host a rooftop hive","Classes for a school","How do I book?","Are you a person?"].forEach(t=>{
   const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{add(t,"you");answer(t);};chips.appendChild(b);});
 add(`Hi, I'm ${MEE.name}! Ask me about urban beehive services.`,"bee");
 </script>
