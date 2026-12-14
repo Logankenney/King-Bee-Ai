@@ -166,6 +166,33 @@
   form.visit .send-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   form.visit .send-row small{color:var(--muted)}
 
+  /* address check + Areas Served map */
+  .addr{display:grid;gap:8px}
+  .addr .in{display:flex;gap:8px}
+  .addr .in input{flex:1;min-width:0}
+  .addr .in button{flex:none}
+  .aside .addr .cta{width:auto;margin-top:0}
+  .aside .addr{margin:14px 0 6px}
+  .addr-res{font-weight:650;min-height:1.4em;margin:0}
+  .addr-res.ok{color:var(--ok)}.addr-res.bad{color:#b3261e}
+  .aside .addr-res.ok{color:#9fe0b5}.aside .addr-res.bad{color:#ffb4a8}
+  .addr-map{position:relative;z-index:0;height:240px;border-radius:var(--r-s);border:1px solid var(--line);background:#efe6cf}
+  .addr-map[hidden]{display:none}
+  .addr-credit{font-size:.8rem;color:var(--muted)}
+  .aside .addr-credit{color:#b9ae96}.aside .addr-credit a{color:#efe5cf}
+  .aside .addr label{color:#fff}
+  .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .thumbs figure{margin:0;position:relative;width:96px}
+  .thumbs img,.thumbs video{width:96px;height:96px;object-fit:cover;border-radius:var(--r-s);border:1px solid var(--line);display:block;background:#000}
+  .thumbs figcaption{font-size:.75rem;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;line-height:1}
+  .confirm{display:flex;gap:10px;align-items:center;font-weight:650;background:#e9f5ee;border:2px solid var(--ok);border-radius:var(--r-s);padding:12px 14px;cursor:pointer}
+  .confirm[hidden]{display:none}
+  .confirm input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+  .confirm.out{background:#fff6d6;border-color:var(--honey-deep)}
+  .upload{cursor:pointer}
+  .upload:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+  .hint{font-weight:400;font-size:.88rem;color:var(--muted)}
   footer{background:var(--coat);color:#cfc5b0;padding:48px 0 30px;font-size:.95rem}
   footer a{color:#efe5cf}
   footer a:hover{color:var(--honey)}
@@ -410,10 +437,21 @@
       </label>
       <label>Your name <input id="fName" autocomplete="name" required aria-describedby="fNameErr"><span class="err" id="fNameErr"></span></label>
       <label>Phone <span class="opt">(optional)</span><input id="fPhone" type="tel" autocomplete="tel"></label>
-      <label>State<select id="fState"><option>New York</option><option>Connecticut</option><option>New Jersey</option><option>Pennsylvania</option></select></label>
-      <label>Town or ZIP <input id="fTown" autocomplete="postal-code" required aria-describedby="fTownErr" placeholder="For example 11211"><span class="err" id="fTownErr"></span></label>
-      <label class="full">Tell us about the site <textarea id="fMsg" rows="5" placeholder="Rooftop, backyard, balcony, school, or where the swarm is"></textarea></label>
-      <div class="full send-row"><button class="cta honey" type="submit">Write my booking email</button><small>Opens your own email app with everything filled in. Nothing is sent until you press send.</small></div>
+      <div class="full addr" id="formCheck">
+        <label for="fAddr">Address of the site</label>
+        <div class="in"><input id="fAddr" class="addr-q" autocomplete="street-address" required aria-describedby="fAddrErr fAddrRes" placeholder="Street, town and state, or a ZIP code"><button type="button" class="cta alt small addr-go">Check address</button></div>
+        <span class="err" id="fAddrErr"></span>
+        <p class="addr-res" id="fAddrRes" role="status" aria-live="polite"></p>
+        <label class="confirm" id="confirmBox" hidden><input type="checkbox" id="fConfirm" aria-describedby="fConfirmErr"> Click here to confirm this is the address for the visit</label>
+        <span class="err" id="fConfirmErr"></span>
+        <div class="addr-map" aria-label="Map of our Areas Served" role="img"></div>
+        <p class="addr-credit">Yellow shows our Areas Served. Address search and map: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. See <a href="privacy.html#site">privacy</a>.</p>
+      </div>
+      <label class="full">Tell us about the site <textarea id="fMsg" rows="5"></textarea></label>
+      <div class="full send-row"><button class="cta honey" type="submit">Write my booking email</button>
+        <label class="cta alt upload"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z M12 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="mediaLabel">Upload photos or videos</span><input id="fMedia" class="sr" type="file" accept="image/*,video/*" multiple aria-describedby="mediaHint"></label></div>
+      <div class="full"><span class="hint" id="mediaHint">Optional. Up to 25 MB in total works with most email apps.</span><span class="thumbs" id="mediaList"></span></div>
+      <div class="full"><small id="sendHint">Opens your own email app with everything filled in. Nothing is sent until you press send.</small></div>
     </form>
     <aside class="aside" aria-label="Other ways to reach us">
       <h3>Prefer to email?</h3>
@@ -466,14 +504,93 @@
 <script>
 const CONTACT_EMAIL = "hello@kingbee.com"; // one place to change it
 document.querySelectorAll("a.mail").forEach(a=>{a.href="mailto:"+CONTACT_EMAIL;a.textContent=CONTACT_EMAIL;});
-document.getElementById("visitForm").addEventListener("submit",e=>{e.preventDefault();
+// ---- Areas Served: the layer is site/areas-served.geojson, edited with `python -m kingbee areas edit` ----
+const LEAFLET={css:["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css","sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"],js:["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js","sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"]};
+let leafletP=null, areasP=null;
+function loadLeaflet(){ if(leafletP) return leafletP;
+  const l=document.createElement("link"); l.rel="stylesheet"; l.href=LEAFLET.css[0]; l.integrity=LEAFLET.css[1]; l.crossOrigin=""; document.head.appendChild(l);
+  return leafletP=new Promise((ok,no)=>{const s=document.createElement("script"); s.src=LEAFLET.js[0]; s.integrity=LEAFLET.js[1]; s.crossOrigin=""; s.onload=()=>ok(window.L); s.onerror=no; document.head.appendChild(s);}); }
+function loadAreas(){ return areasP||(areasP=fetch("areas-served.geojson",{cache:"no-cache"}).then(r=>r.json())); }
+function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
+function areaAt(fc,x,y){for(const f of fc.features){const g=f.geometry,ps=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+  if(ps.some(p=>inRing(x,y,p[0])&&!p.slice(1).some(h=>inRing(x,y,h))))return f.properties.name||"Areas Served";}return null;}
+const geoCache={};
+async function geocode(q){ const k=q.toLowerCase(); if(geoCache[k]) return geoCache[k];
+  const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({format:"jsonv2",limit:1,countrycodes:"us",q}));
+  if(!r.ok) throw new Error("lookup failed"); const d=await r.json();
+  return geoCache[k]=d.length?{lat:+d[0].lat,lon:+d[0].lon,label:d[0].display_name}:null; }
+const AREA_STYLE={color:"#a86400",weight:2,fillColor:"#f2b705",fillOpacity:.3};
+async function drawMap(box,hit){
+  const el=box.querySelector(".addr-map"); if(!el) return; el.hidden=false; hit=hit||box._hit;
+  try{ const [L,fc]=await Promise.all([loadLeaflet(),loadAreas()]);
+    if(!el._map){ el._map=L.map(el,{scrollWheelZoom:false}); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(el._map);
+      el._areas=L.geoJSON(fc,{style:AREA_STYLE}).bindTooltip(l=>l.feature.properties.name).addTo(el._map); el._map.fitBounds(el._areas.getBounds()); }
+    el._map.invalidateSize();
+    if(hit){ if(el._pin) el._pin.remove(); el._pin=L.marker([hit.lat,hit.lon],{title:hit.label}).addTo(el._map); el._map.setView([hit.lat,hit.lon],11); }
+  }catch(e){ el.hidden=true; } }
+async function checkAddress(box){
+  const q=box.querySelector(".addr-q").value.trim(), out=box.querySelector(".addr-res");
+  box.dataset.result=""; if(!q){out.className="addr-res bad";out.textContent="Type an address or ZIP code first."; return null;}
+  out.className="addr-res"; out.textContent="Checking the address...";
+  try{ const [hit,fc]=await Promise.all([geocode(q),loadAreas()]);
+    if(!hit){ out.className="addr-res bad"; out.textContent="We couldn't find that address. Try adding the town and state, or use a ZIP code."; box.dataset.result="not found"; return {found:false}; }
+    const area=areaAt(fc,hit.lon,hit.lat); box._hit=hit;
+    out.className="addr-res "+(area?"ok":"bad");
+    out.textContent=area?`Good news: we serve this address (${area}).`:"This address is outside our Areas Served. You can still send a request and we'll tell you if we can help.";
+    box.dataset.result=area?`inside Areas Served (${area})`:"outside Areas Served"; box.dataset.area=area||"";
+    drawMap(box,hit); if(box.id==="formCheck") offerConfirm(area); return {found:true,area,label:hit.label};
+  }catch(e){ out.className="addr-res bad"; out.textContent="The address check isn't available right now. You can still send your request."; box.dataset.result="not checked"; return null; } }
+document.addEventListener("click",e=>{const b=e.target.closest(".addr-go"); if(b){e.preventDefault(); const box=b.closest(".addr"); checkAddress(box);}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("addr-q")&&e.target.id!=="fAddr"){e.preventDefault(); e.target.closest(".addr").querySelector(".addr-go").click();}});
+document.addEventListener("click",e=>{const b=e.target.closest(".addr-book"); if(!b) return;
+  const box=b.closest(".aside")?.querySelector(".addr"), f=document.getElementById("formCheck"); if(!box||!box.querySelector(".addr-q").value.trim()) return;
+  document.getElementById("fAddr").value=box.querySelector(".addr-q").value; f.querySelector(".addr-res").textContent=box.querySelector(".addr-res").textContent;
+  f.querySelector(".addr-res").className=box.querySelector(".addr-res").className; f.dataset.result=box.dataset.result||""; f.dataset.area=box.dataset.area||""; f._hit=box._hit;
+  if(box.dataset.result&&box.dataset.result!=="not found"&&box.dataset.result!=="not checked") offerConfirm(box.dataset.area);});
+document.getElementById("fAddr").addEventListener("input",()=>{const f=document.getElementById("formCheck"); f.dataset.result=""; f.dataset.area=""; f._hit=null; f.querySelector(".addr-res").textContent=""; document.getElementById("confirmBox").hidden=true; document.getElementById("fConfirm").checked=false;});
+document.getElementById("fConfirm").addEventListener("change",e=>{if(e.target.checked) document.getElementById("fConfirmErr").textContent="";});
+
+function offerConfirm(area){const b=document.getElementById("confirmBox"); b.hidden=false; b.classList.toggle("out",!area);
+  document.getElementById("fConfirm").checked=false; document.getElementById("fConfirmErr").textContent="";}
+// ---- details text and photos/videos, shaped by the service ----
+const DETAILS={
+  "Swarm Removal":["Upload swarm photos or videos","Where is the swarm (tree, fence, wall, roof, car)? How high up, and how long has it been there?\nDescribe the access around the swarm (provide access pictures if possible)."],
+  "Hive Installs":["Upload photos or videos of the site","Rooftop, backyard or balcony? Roughly how much space, sun and shelter, and how do we get up there?"],
+  "Maintenance":["Upload photos or videos of the hive","How many hives, how long you've had them, and anything you've noticed?"],
+  "Honey Harvest":["Upload photos or videos of the hive","How many hives, and when they were last harvested?"],
+  "Education Portal":["Upload photos of the venue","Who is the group (age, size), and when and where would you like the course?"],
+  "Store":["Upload photos","Which items, how many, and pickup or delivery?"]};
+function shapeForm(){const d=DETAILS[document.getElementById("svc").value]||DETAILS["Hive Installs"];
+  document.getElementById("mediaLabel").textContent=d[0]; document.getElementById("fMsg").placeholder=d[1];}
+document.getElementById("svc").addEventListener("change",shapeForm); shapeForm();
+let media=[];
+const mb=n=>(n/1048576).toFixed(n<10485760?1:0)+" MB";
+function showMedia(){const box=document.getElementById("mediaList"); box.innerHTML="";
+  media.forEach((f,i)=>{const fig=document.createElement("figure"); const url=URL.createObjectURL(f);
+    const el=document.createElement(f.type.startsWith("video")?"video":"img"); el.src=url; if(el.tagName==="IMG") el.alt=f.name; else {el.muted=true;el.setAttribute("aria-label",f.name);}
+    const x=document.createElement("button"); x.type="button"; x.textContent="×"; x.setAttribute("aria-label","Remove "+f.name); x.onclick=()=>{media.splice(i,1);showMedia();};
+    const cap=document.createElement("figcaption"); cap.textContent=f.name; fig.append(el,x,cap); box.appendChild(fig);});
+  const total=media.reduce((s,f)=>s+f.size,0);
+  document.getElementById("mediaHint").textContent=media.length?`${media.length} file${media.length>1?"s":""}, ${mb(total)}.`+(total>26214400?" That's more than most email apps take: send the largest videos in a second email.":""):"Optional. Up to 25 MB in total works with most email apps.";}
+document.getElementById("fMedia").addEventListener("change",e=>{media=media.concat([...e.target.files].filter(f=>/^(image|video)\//.test(f.type))); e.target.value=""; showMedia();});
+
+document.getElementById("visitForm").addEventListener("submit",async e=>{e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  const need=[["fName","Add your name so we know who to reply to."],["fTown","Add your town or ZIP so we can check we reach you."]];
+  const need=[["fName","Add your name so we know who to reply to."],["fAddr","Add the address (or at least the town and ZIP) so we can check we reach you."]];
   let first=null;
   need.forEach(([id,msg])=>{const el=document.getElementById(id),bad=!v(id);el.setAttribute("aria-invalid",bad);document.getElementById(id+"Err").textContent=bad?msg:"";if(bad&&!first)first=el;});
   if(first){first.focus();return;}
-  const subject=`Visit request: ${v("svc")} (${v("fTown")}, ${v("fState")})`;
-  const body=`Name: ${v("fName")}\nPhone: ${v("fPhone")||"-"}\nService: ${v("svc")}\nState: ${v("fState")}\nTown or ZIP: ${v("fTown")}\n\n${v("fMsg")}`;
+  const box=document.getElementById("formCheck"); if(!box.dataset.result) await checkAddress(box);
+  const cb=document.getElementById("fConfirm");
+  if(!document.getElementById("confirmBox").hidden&&!cb.checked){document.getElementById("fConfirmErr").textContent="Tick the box to confirm the address before we write the email."; cb.focus(); return;}
+  const area=box.dataset.area;
+  const subject=`Visit request: ${v("svc")}${area?" ("+area+")":""}`;
+  const files=media.length?`\n\nPhotos and videos (${media.length}): ${media.map(f=>f.name).join(", ")}`:"";
+  const body=`Name: ${v("fName")}\nPhone: ${v("fPhone")||"-"}\nService: ${v("svc")}\nAddress: ${v("fAddr")}\nAreas Served check: ${box.dataset.result||"not checked"}${cb.checked?" (address confirmed by customer)":""}\n\n${v("fMsg")}${files}`;
+  if(media.length&&navigator.canShare&&navigator.canShare({files:media})){
+    try{ await navigator.share({title:subject,text:`To: ${CONTACT_EMAIL}\nSubject: ${subject}\n\n${body}`,files:media}); return; }catch(err){ if(err.name==="AbortError") return; }
+  }
+  if(media.length) document.getElementById("sendHint").textContent=`Your email app is opening. Attach the ${media.length} photo${media.length>1?"s or videos":" or video"} you chose before you press send: email links can't attach files by themselves.`;
   location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;});
 /*EDU-CONFIG*/const PROGRAMS = [{"id": "beginner-beekeeping", "name": "Beginner beekeeping", "summary": "Hive anatomy, the colony's year, suits and smoke, and your first inspection with a keeper beside you.", "designation": "commercial"}, {"id": "school-youth", "name": "School and youth visits", "summary": "An observation frame, the life of a worker bee, pollination and why cities need bees.", "designation": "institutional"}, {"id": "workplace-community", "name": "Workplace and community talks", "summary": "For buildings and groups hosting hives: what to expect, how to stay safe, and how the honey gets made.", "designation": "both"}, {"id": "pollinator-planting", "name": "Pollinator-friendly planting", "summary": "Balcony, rooftop and garden plants that feed bees through the season.", "designation": "both"}, {"id": "live-honey-harvest", "name": "Live Honey Harvest", "summary": "A honey harvest in front of a live audience: frames lifted, uncapped and spun, with honey flowing from the extractor while our keeper explains each step. For businesses, building hosts and events.", "designation": "commercial"}];/*END-EDU-CONFIG*/
 // Rendered from PROGRAMS (education/programs.json, synced by `python -m kingbee edu sync`). Designation is set by an admin only.
@@ -518,7 +635,11 @@ SERVICES.forEach((s,n)=>{
     tab.setAttribute("aria-labelledby",s.id+"H");
     tab.innerHTML=`<div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / ${s.name}</p><h1 id="${s.id}H">${s.name}</h1><p class="lead">${s.blurb}</p></div></div>
       <div class="wrap split"><div><h2>What's included</h2><ul class="ticks">${s.points.map(p=>`<li>${p}</li>`).join("")}</ul>${harvestFeature(s.id)}</div>
-      <aside class="aside" aria-label="Book ${s.name}"><h3>Book ${s.name}</h3><p>Tell us where and when. A keeper confirms the date and price by email before anything is booked.</p><button class="cta honey" data-go="contact" data-svc="${s.name}">Book ${s.name}</button><small>We serve New York, Connecticut, New Jersey and Pennsylvania.</small></aside></div>`;
+      <aside class="aside" aria-label="Book ${s.name}"><h3>Book ${s.name}</h3><p>Tell us where and when. A keeper confirms the date and price by email before anything is booked.</p>
+      <div class="addr"><label for="q-${s.id}">Do we serve your address?</label><div class="in"><input id="q-${s.id}" class="addr-q" autocomplete="street-address" placeholder="Street and town, or ZIP"><button type="button" class="cta small honey addr-go">Check</button></div>
+      <p class="addr-res" role="status" aria-live="polite"></p><div class="addr-map" hidden aria-label="Map of our Areas Served" role="img"></div></div>
+      <button class="cta honey addr-book" data-go="contact" data-svc="${s.name}">Book ${s.name}</button>
+      <small>${s.id==="swarm"?"On the next step you can add photos and videos of the swarm and the access around it. ":""}We serve New York, Connecticut, New Jersey and Pennsylvania. <span class="addr-credit">Address search: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</span></small></aside></div>`;
   }
 });
 
@@ -552,6 +673,7 @@ function show(id, svc, focus=true){
   menu(false);
   window.scrollTo({top:0});
   if(focus&&h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
+  if(id==="contact"){ shapeForm(); drawMap(document.getElementById("formCheck")); }
   if(id!=="home"){ bee.say("point"); bee.flip&&bee.flip(); }
 }
 // deep links: index.html#about opens that tab
@@ -755,7 +877,7 @@ const KB=[
   {k:["learn","class","school","workshop","teach","education","talk"],a:"Education Portal: courses for businesses (commercial) and for schools and community groups (institutional), from beginner beekeeping to pollinator planting. Schools and groups can also join Bee-Better, our outreach program.",tab:"education"},
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
   {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Tap Book a visit at the top of the page, or email hello@kingbee.com, and a keeper confirms the date and price by email.",tab:"contact"},
-  {k:["area","where","city","location","zip","near"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Use the Contact tab to ask whether we reach your town.",tab:"contact"},
+  {k:["area","where","city","location","zip","near","serve","address"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Type your address on the booking form and press Check address: the map shows whether you're inside our Areas Served.",tab:"contact"},
   {k:["ryan","who","about","team"],tab:"about",a:`Ryan Hughes is The King Bee, our partner at King Bee Ai. I'm ${MEE.name}, not Ryan.`},
   {k:["are you","human","real","ai","bot"],a:`I'm ${MEE.name}, King Bee Ai's virtual guide. I'm not a person, and a person on the team approves anything that matters.`}
 ];
