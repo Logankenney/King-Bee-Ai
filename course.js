@@ -16,14 +16,14 @@ function paint(){
   const p=P(), c=get(CK), n=K.sections.filter(s=>p.read.includes(s.id)).length, steps=K.sections.length+1, done=n+(c?1:0);
   $$("[data-kb-bar]").forEach(b=>{b.style.width=Math.round(100*done/steps)+"%";});
   $$("[data-kb-bar-wrap]").forEach(w=>{w.setAttribute("aria-valuenow",Math.round(100*done/steps));});
-  $$("[data-kb-count]").forEach(el=>{el.textContent=`${n} of ${K.sections.length} sections read`+(c?` · quiz passed (${c.score} of ${c.total})`:" · quiz not passed yet");});
+  $$("[data-kb-count]").forEach(el=>{el.textContent=`${n} of ${K.sections.length} sections read`+(c?` · ${K.certPage?"quiz":"self-check"} passed (${c.score} of ${c.total})`:(K.certPage?" · quiz not passed yet":" · self-check not taken yet"));});
   $$("[data-kb-sec]").forEach(el=>{el.classList.toggle("read",p.read.includes(el.dataset.kbSec));});
   $$("[data-kb-cert]").forEach(el=>{el.hidden=!c;});
   $$("[data-kb-nocert]").forEach(el=>{el.hidden=!!c;});
   const r=$("[data-kb-resume]"); if(r){const s=next();
     if(!n&&!p.last){r.textContent="Start the lesson"; r.href=K.sections[0].href;}
     else if(s){r.textContent=`Resume the lesson: ${s.n}. ${s.title}`; r.href=s.href;}
-    else {r.textContent=c?"Review the lesson":"Take the quiz"; r.href=c?K.sections[0].href:K.quiz;}}
+    else {r.textContent=c?"Review the lesson":(K.certPage?"Take the quiz":"Take the self-check quiz"); r.href=c?K.sections[0].href:K.quiz;}}
 }
 window.KB_COURSE_PAINT=paint;
 // Section pages: remember the visit, and mark the section read when its end is reached.
@@ -31,7 +31,15 @@ if(K.here){visit(K.here); const end=$("[data-end]");
   if(end&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){markRead(K.here); io.disconnect();}})); io.observe(end);}}
 // The quiz.
 const qf=$("#quizForm");
-if(qf){let last=0; const cf=$("#certForm");
+if(qf&&!K.certPage){
+  qf.addEventListener("submit",e=>{e.preventDefault(); let s=0;
+    qf.querySelectorAll("fieldset").forEach(fs=>{const v=fs.querySelector("input:checked"), ok=v&&v.value===fs.dataset.ok; if(ok) s++;
+      const fb=fs.querySelector(".fb"); fb.className="fb "+(ok?"ok":"no"); fb.textContent=ok?"Correct.":"Not quite. The answer is: "+fs.dataset.right;});
+    const pass=s>=K.pass, pct=Math.round(100*s/K.total);
+    if(pass){const old=get(CK)||{}; put(CK,{score:Math.max(s,old.score||0),total:K.total,date:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}); paint();}
+    $("#score").textContent=`You scored ${s} out of ${K.total} (${pct}%). `+(pass?"Well done. You are ready for the session, where your certificate is given.":`Aim for ${K.pass} (80%). Review the sections and try again.`);});
+}
+else if(qf){let last=0; const cf=$("#certForm");
   qf.addEventListener("submit",e=>{e.preventDefault(); let s=0;
     qf.querySelectorAll("fieldset").forEach(fs=>{const v=fs.querySelector("input:checked"), ok=v&&v.value===fs.dataset.ok; if(ok) s++;
       const fb=fs.querySelector(".fb"); fb.className="fb "+(ok?"ok":"no"); fb.textContent=ok?"Correct.":"Not quite. The answer is: "+fs.dataset.right;});
