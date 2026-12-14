@@ -698,7 +698,6 @@ const cv=document.getElementById("meeCanvas"), g=cv.getContext("2d");
 const C={coat:MEE.coat||"#15120d",trim:MEE.trim||"#f2b705",accent:MEE.accent||"#f2b705",line:"#2b241a",skin:"#ffe9c9",hair:"#6b3f10",hairHi:"#c98d00",wing:"rgba(180,220,255,.45)"};
 const bee={t:0,blink:0,nextBlink:3,wave:2.5,paused:false,mood:"wave",moodT:2.5,
   say(m){this.mood=m;this.moodT=2;}};
-let packets=[0,.33,.66];
 
 function stroke(w=3){g.lineWidth=w;g.lineCap="round";g.lineJoin="round";g.strokeStyle=C.line;}
 function ell(x,y,rx,ry,fill){g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){g.fillStyle=fill;g.fill();}g.stroke();}
@@ -709,12 +708,8 @@ function draw(){
   const bob=bee.paused?0:Math.sin(bee.t*2.4)*5, cx=200;
   // soft hover shadow (she flies; no floor)
   g.fillStyle=`rgba(27,23,18,${bee.paused?.10:.07+Math.sin(bee.t*2.4)*.03})`;g.beginPath();g.ellipse(cx,262,40-bob,7,0,0,7);g.fill();
-  // AI signal: dashed data line from her right antenna up to the server, out of frame
-  const ax=cx+34, ay=26+bob;
-  g.save();g.setLineDash([5,6]);g.strokeStyle="rgba(201,141,0,.6)";g.lineWidth=2;
-  g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(300,30,330,-20);g.stroke();g.restore();
-  packets.forEach(p=>{const u=p,x=(1-u)*(1-u)*ax+2*(1-u)*u*300+u*u*330,y=(1-u)*(1-u)*ay+2*(1-u)*u*30+u*u*-20;
-    g.fillStyle=C.accent;g.fillRect(x-3,y-3,6,6);});
+  // no data-flow line from her antenna (removed at Logan's request, 2026-12-14)
+  const ax=cx+34, ay=26+bob;   // antenna tip, still used to draw the antenna
   const y0=bob, Y=C.accent, K="#1d1912", T=bee.paused?0:bee.t;
   const gold=(x0,y_0,x1,y_1)=>{const gr=g.createLinearGradient(x0,y_0,x1,y_1);gr.addColorStop(0,"#fff3b0");gr.addColorStop(.45,"#f2b705");gr.addColorStop(1,"#a8650a");return gr;};
   const gem=(x,y,r,col)=>{g.fillStyle=col;stroke(1.5);g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r*.8,y);g.lineTo(x,y+r);g.lineTo(x-r*.8,y);g.closePath();g.fill();g.stroke();
@@ -850,7 +845,6 @@ function loop(now){
     bee.t+=dt; runFor+=dt;
     bee.nextBlink-=dt; if(bee.nextBlink<=0){bee.blink=.15;bee.nextBlink=3+Math.random();}
     if(bee.blink>0) bee.blink-=dt;
-    packets=packets.map(p=>(p+dt*.35)%1);
     if(bee.moodT>0){bee.moodT-=dt; if(bee.moodT<=0&&bee.mood!=="think") bee.mood="idle";}
     if(bee.hop>0) bee.hop=Math.max(0,bee.hop-dt);
     fly();
