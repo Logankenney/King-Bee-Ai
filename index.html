@@ -136,7 +136,7 @@
   .card{background:var(--wax);border:1px solid var(--line);border-radius:var(--r-m);padding:22px}
   .card p{color:var(--ink-2)}
   .card .cta{margin-top:8px}
-  .card.course{display:flex;flex-direction:column}.card.course>p{margin-bottom:14px}.card.course>.cta,.card.course>.cta-foot{margin-top:auto;align-self:flex-start}
+  .card.item{display:flex;flex-direction:column}.card.item .item-foot{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-top:6px}.card.course{display:flex;flex-direction:column}.card.course>p{margin-bottom:14px}.card.course>.cta,.card.course>.cta-foot{margin-top:auto;align-self:flex-start}
   .split{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:start}
   .aside{position:sticky;top:92px;background:var(--coat);color:#efe5cf;border-radius:var(--r-l);padding:26px}
   .aside h3{color:#fff}.aside p{color:#d9cfb7}
@@ -667,7 +667,7 @@ const STORE = [
   {name:"Beeswax wraps", text:"Reusable food wraps made with our beeswax, a swap for plastic wrap."},
   {name:"Course gift card", text:"Give a place in an Education Portal course, or a Live Honey Harvest."},
   {name:"Hive starter kit", text:"The gear a new hive host needs, chosen to match a King Bee Ai install."}];
-document.getElementById("storeGrid").innerHTML=STORE.map(s=>`<div class="card"><h3>${s.name}</h3><p>${s.text}</p><span class="badge">Coming soon</span><p><button class="cta alt" data-go="contact" data-svc="Store" data-item="${s.name}">Ask about this</button></p></div>`).join("");
+document.getElementById("storeGrid").innerHTML=STORE.map(s=>`<div class="card item"><h3>${s.name}</h3><p>${s.text}</p><div class="item-foot"><span class="badge">Coming soon</span><button class="cta alt" data-go="contact" data-svc="Store" data-item="${s.name}">Ask about this</button></div></div>`).join("");
 
 // Tabs
 const TITLES={home:"King Bee Ai: urban beehive services in NY, CT, NJ and PA",contact:"Book a visit | King Bee Ai"};
