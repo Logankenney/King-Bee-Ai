@@ -42,7 +42,7 @@ function openCart(done){
     if(i.kind==="course") return `<a class="cta alt" href="${i.href}">Open the course: ${esc(i.name)}</a>`;
     return `<a class="cta alt" href="${i.file}" download>Download: ${esc(i.name)}</a>`;}).join("");
   dlg.innerHTML=`<div class="hd"><h2 id="kbCartH">Your cart</h2><button class="close" aria-label="Close cart" data-cart-close>×</button></div><div class="bd">
-    ${a.length?`<ul>${rows}</ul><div class="tot"><span>Total</span><span>Free</span></div>`:`<p>Your cart is empty. Add free courses from the Education Portal.</p>`}
+    ${a.length?`<ul>${rows}</ul><div class="tot"><span>Total</span><span>Free</span></div>`:`<p>Your cart is empty. Add free courses from Bee-Better Education.</p>`}
     ${a.length&&!done?`<button class="cta" data-cart-checkout>Get my free items</button> <button class="cta alt" data-cart-clear>Empty cart</button>`:""}
     ${a.length&&done?`<p>These courses and downloads are free. No payment, sign-up or email needed.</p><div class="get">${links}</div>`:""}
     <p style="font-size:.85rem;color:#6a604f;margin-top:14px">Your cart is saved in this browser, and to your account when you are logged in. <a href="privacy.html#site">Privacy</a></p></div>`;
@@ -65,7 +65,7 @@ function paint(){
 }
 window.KB_CART.paint=paint;
 
-// Free course cards for the Education Portal: same look as the course cards, buttons at the bottom.
+// Free course cards for Bee-Better Education: same look as the course cards, buttons at the bottom.
 window.KB_CART.card=function(i){
   let open="", done="", bar="";
   if(i.kind==="course"){

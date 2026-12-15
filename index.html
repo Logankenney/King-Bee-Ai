@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>King Bee Ai: urban beehive services in NY, CT, NJ and PA</title>
-<meta name="description" content="Urban beehive services in New York, Connecticut, New Jersey and Pennsylvania: hive installs, maintenance, swarm removal, honey harvest and an Education Portal. A Mentis Veritas family product.">
+<meta name="description" content="Urban beehive services in New York, Connecticut, New Jersey and Pennsylvania: hive installs, maintenance, swarm removal, honey harvest and Bee-Better Education. A Mentis Veritas family product.">
 <link rel="canonical" href="https://logankenney.github.io/King-Bee-Ai/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="King Bee Ai"><meta property="og:title" content="King Bee Ai · Urban Beehive Services">
 <meta property="og:description" content="Hive installs, maintenance, swarm removal, honey harvest and education across NY, CT, NJ and PA.">
@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#17130c">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='10,3 30,3 40,20 30,37 10,37 0,20' fill='%23f2b705'/%3E%3Cpath d='M13 20h14M15 14h10M15 26h10' stroke='%2317130c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"King Bee Ai","description":"Urban beehive services: hive installs, maintenance, live swarm removal, honey harvest and bee education.","url":"https://logankenney.github.io/King-Bee-Ai/","email":"hello@kingbee.com","image":"https://logankenney.github.io/King-Bee-Ai/social-images/og.png","areaServed":[{"@type":"State","name":"New York"},{"@type":"State","name":"Connecticut"},{"@type":"State","name":"New Jersey"},{"@type":"State","name":"Pennsylvania"}],"parentOrganization":{"@type":"Organization","name":"Mentis Veritas","url":"https://mentisveritas.com/"},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hive Installs"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Swarm Removal"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Honey Harvest"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Education Portal"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"King Bee Ai","description":"Urban beehive services: hive installs, maintenance, live swarm removal, honey harvest and bee education.","url":"https://logankenney.github.io/King-Bee-Ai/","email":"hello@kingbee.com","image":"https://logankenney.github.io/King-Bee-Ai/social-images/og.png","areaServed":[{"@type":"State","name":"New York"},{"@type":"State","name":"Connecticut"},{"@type":"State","name":"New Jersey"},{"@type":"State","name":"Pennsylvania"}],"parentOrganization":{"@type":"Organization","name":"Mentis Veritas","url":"https://mentisveritas.com/"},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hive Installs"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Swarm Removal"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Honey Harvest"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bee-Better Education"}}]}</script>
 <style>
   :root{
     --ink:#17130c; --ink-2:#3d352a; --muted:#6a604f; --paper:#fbf5e6; --wax:#fffdf7;
@@ -160,6 +160,8 @@
   /* form */
   form.visit{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--wax);border:1px solid var(--line);border-radius:var(--r-l);padding:28px}
   form.visit .full{grid-column:1/-1}
+  form.visit .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  form.visit .trio .err:empty{display:none}
   label{display:grid;gap:6px;font-weight:650;font-size:.95rem}
   label .opt{font-weight:400;color:var(--muted)}
   input,select,textarea{font:inherit;font-size:16px;padding:12px 13px;border:1px solid #d8cbab;border-radius:var(--r-s);background:#fff;color:var(--ink);width:100%}
@@ -215,6 +217,7 @@
     .split{grid-template-columns:1fr}.aside{position:static}
     .gallery{grid-template-columns:repeat(3,1fr)}
     form.visit{grid-template-columns:1fr;padding:20px}
+    form.visit .trio{grid-template-columns:1fr}
     .fcols{grid-template-columns:1fr}
     .face{grid-template-columns:1fr}
     .closing{padding:28px}
@@ -277,8 +280,7 @@
       <button data-tab="maintenance">Maintenance</button>
       <button data-tab="swarm">Swarm Removal</button>
       <a href="honey-harvest.html">Honey Harvest</a>
-      <button data-tab="education">Education Portal</button>
-      <button data-tab="beebetter">Bee-Better</button>
+      <button data-tab="education">Bee-Better Education</button>
       <button data-tab="store">Store</button>
       <button data-tab="about">About Us</button>
       <button data-tab="contact">Contact</button>
@@ -357,16 +359,16 @@
 
 <!-- EDUCATION -->
 <section class="tab" id="education" aria-labelledby="educationH">
-  <div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / Education Portal</p><h1 id="educationH">Education Portal</h1></div></div>
+  <div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / Bee-Better Education</p><h1 id="educationH">Bee-Better Education</h1></div></div>
   <div class="wrap">
-    <p class="lead">Our education service: every King Bee Ai course in one place. Hands-on beekeeping classes, school visits and talks, led by our keepers at your site or at one of our hives.</p>
+    <p class="lead"><strong>Our education and outreach program.</strong> Every King Bee Ai course in one place, from free online courses to hands-on beekeeping classes, school visits and talks. Bee-Better takes King Bee Ai out into schools, community groups and workplaces across New York, Connecticut, New Jersey and Pennsylvania, to teach neighbours why city bees matter and how everyone can help them thrive.</p>
     <ul class="ticks">
       <li>Sessions shaped to the group: beginners, classrooms, residents or staff</li>
       <li>Live observation frame and protective gear provided where the session calls for it</li>
       <li>One-off sessions or a series through the season</li>
-      <li>Courses for schools and community groups also run through <a href="#beebetter" data-go="beebetter">Bee-Better</a>, our educational outreach program</li>
+      <li>Led by our keepers at your site or at one of our hives, for schools, nonprofits, community groups and workplaces</li>
     </ul>
-    <div class="row"><button class="cta" data-go="contact" data-svc="Education Portal">Request a course</button></div>
+    <div class="row"><button class="cta" data-go="contact" data-svc="Bee-Better Education">Request a course</button> <button class="cta alt" data-go="contact" data-svc="Bee-Better Education">Bring Bee-Better to your group</button></div>
     <div id="harvestEdu"></div>
     <h2 style="margin-top:36px">Courses</h2>
     <div class="chips filt" role="group" aria-label="Show courses for">
@@ -386,18 +388,6 @@
     <details><summary>Can I keep bees in the city?</summary><p>Often yes, but local rules differ on registration, hive count and setbacks. We check the rules for your address before any install.</p></details>
     <details><summary>What if I'm stung or allergic?</summary><p>Remove the stinger by scraping it out. If you have trouble breathing, swelling of the face or throat, or feel faint, call emergency services right away.</p></details>
     </div>
-  </div>
-</section>
-
-<!-- BEE-BETTER -->
-<section class="tab" id="beebetter" aria-labelledby="beebetterH">
-  <div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / Bee-Better</p><h1 id="beebetterH">Bee-Better</h1></div></div>
-  <div class="wrap">
-    <p class="lead"><strong>Our educational outreach program.</strong> Bee-Better takes King Bee Ai out into schools, community groups and workplaces across New York, Connecticut, New Jersey and Pennsylvania, to teach neighbours why city bees matter and how everyone can help them thrive.</p>
-    <div class="row"><button class="cta" data-go="contact">Bring Bee-Better to your group</button> <button class="cta alt" data-go="education">Education Portal</button></div>
-    <h2 style="margin-top:36px">Bee-Better courses</h2>
-    <p>Education is at the heart of outreach. These Education Portal courses are offered to schools, nonprofits and community groups. <a href="#education" data-go="education">See every course in the Education Portal</a>.</p>
-    <div class="grid" id="outreachGrid"></div>
     <h2 style="margin-top:36px">How you can Bee-Better</h2>
     <p>Small things anyone can do, on a rooftop, a balcony or a backyard, to make the city a better place for bees.</p>
     <div class="grid">
@@ -462,10 +452,13 @@
   <div class="wrap split">
     <form class="visit" id="visitForm" novalidate>
       <label class="full">Service
-        <select id="svc"><option>Hive Installs</option><option>Maintenance</option><option>Swarm Removal</option><option>Honey Harvest</option><option>Education Portal</option><option>Store</option></select>
+        <select id="svc"><option>Hive Installs</option><option>Maintenance</option><option>Swarm Removal</option><option>Honey Harvest</option><option>Bee-Better Education</option><option>Store</option></select>
       </label>
-      <label>Your name <input id="fName" autocomplete="name" required aria-describedby="fNameErr"><span class="err" id="fNameErr"></span></label>
-      <label>Phone <span class="opt">(optional)</span><input id="fPhone" type="tel" autocomplete="tel"></label>
+      <div class="full trio">
+        <label>Your name <input id="fName" autocomplete="name" required aria-describedby="fNameErr"><span class="err" id="fNameErr"></span></label>
+        <label>Email <input id="fEmail" type="email" autocomplete="email" inputmode="email" aria-describedby="fEmailErr"><span class="err" id="fEmailErr"></span></label>
+        <label>Phone <input id="fPhone" type="tel" autocomplete="tel"></label>
+      </div>
       <div class="full addr" id="formCheck">
         <label for="fAddr">Address of the site</label>
         <div class="in"><input id="fAddr" class="addr-q" autocomplete="street-address" required aria-describedby="fAddrErr fAddrRes" placeholder="Street, town and state, or a ZIP code"><button type="button" class="cta alt small addr-go">Check address</button></div>
@@ -489,6 +482,7 @@
       <p>Keep people and pets back and don't spray. Swarms are usually calm. Choose Swarm Removal and say where the bees are.</p>
       <h3 style="margin-top:20px">Stung and unwell?</h3>
       <p>Trouble breathing or swelling of the face or throat: call 911 now.</p>
+      <p>Learn what to do: <a href="protective-equipment/first-aid-for-stings.html" style="color:var(--honey)">First aid for a normal sting</a> and <a href="protective-equipment/anaphylaxis.html" style="color:var(--honey)">Recognising and responding to anaphylaxis</a>, in our free Protective Equipment and Aid course.</p>
     </aside>
   </div>
 </section>
@@ -519,11 +513,11 @@
       </div>
       <div>
         <h3>Services</h3>
-        <ul><li><button data-go="installs">Hive Installs</button></li><li><button data-go="maintenance">Maintenance</button></li><li><button data-go="swarm">Swarm Removal</button></li><li><a href="honey-harvest.html">Honey Harvest</a></li><li><button data-go="education">Education Portal</button></li></ul>
+        <ul><li><button data-go="installs">Hive Installs</button></li><li><button data-go="maintenance">Maintenance</button></li><li><button data-go="swarm">Swarm Removal</button></li><li><a href="honey-harvest.html">Honey Harvest</a></li><li><button data-go="education">Bee-Better Education</button></li></ul>
       </div>
       <div>
         <h3>More</h3>
-        <ul><li><button data-go="beebetter">Bee-Better</button></li><li><button data-go="store">Store</button></li><li><button data-go="about">About Us</button></li><li><button data-go="contact">Book a visit</button></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+        <ul><li><button data-go="education">Bee-Better Education</button></li><li><button data-go="store">Store</button></li><li><button data-go="about">About Us</button></li><li><button data-go="contact">Book a visit</button></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul>
       </div>
     </div>
     <p class="fine"><span data-mee-name>Bee-yonce</span> gives general information; she never books, quotes or approves on her own. © 2026 Mentis Veritas LLC.</p>
@@ -587,7 +581,7 @@ const DETAILS={
   "Hive Installs":["Upload photos or videos of the site","Rooftop, backyard or balcony? Roughly how much space, sun and shelter, and how do we get up there?"],
   "Maintenance":["Upload photos or videos of the hive","How many hives, how long you've had them, and anything you've noticed?"],
   "Honey Harvest":["Upload photos or videos of the hive","How many hives, and when they were last harvested?"],
-  "Education Portal":["Upload photos of the venue","Who is the group (age, size), and when and where would you like the course?"],
+  "Bee-Better Education":["Upload photos of the venue","Who is the group (age, size), and when and where would you like the course?"],
   "Store":["Upload photos","Which items, how many, and pickup or delivery?"]};
 function shapeForm(){const d=DETAILS[document.getElementById("svc").value]||DETAILS["Hive Installs"];
   document.getElementById("mediaLabel").textContent=d[0]; document.getElementById("fMsg").placeholder=d[1];}
@@ -608,6 +602,7 @@ document.getElementById("visitForm").addEventListener("submit",async e=>{e.preve
   const need=[["fName","Add your name so we know who to reply to."],["fAddr","Add the address (or at least the town and ZIP) so we can check we reach you."]];
   let first=null;
   need.forEach(([id,msg])=>{const el=document.getElementById(id),bad=!v(id);el.setAttribute("aria-invalid",bad);document.getElementById(id+"Err").textContent=bad?msg:"";if(bad&&!first)first=el;});
+  {const em=document.getElementById("fEmail"),bad=!!v("fEmail")&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("fEmail"));em.setAttribute("aria-invalid",bad);document.getElementById("fEmailErr").textContent=bad?"Check the email address, or leave it blank.":"";if(bad&&!first)first=em;}
   if(first){first.focus();return;}
   const box=document.getElementById("formCheck"); if(!box.dataset.result) await checkAddress(box);
   const cb=document.getElementById("fConfirm");
@@ -615,7 +610,7 @@ document.getElementById("visitForm").addEventListener("submit",async e=>{e.preve
   const area=box.dataset.area;
   const subject=`Visit request: ${v("svc")}${area?" ("+area+")":""}`;
   const files=media.length?`\n\nPhotos and videos (${media.length}): ${media.map(f=>f.name).join(", ")}`:"";
-  const body=`Name: ${v("fName")}\nPhone: ${v("fPhone")||"-"}\nService: ${v("svc")}\nAddress: ${v("fAddr")}\nAreas Served check: ${box.dataset.result||"not checked"}${cb.checked?" (address confirmed by customer)":""}\n\n${v("fMsg")}${files}`;
+  const body=`Name: ${v("fName")}\nEmail: ${v("fEmail")||"-"}\nPhone: ${v("fPhone")||"-"}\nService: ${v("svc")}\nAddress: ${v("fAddr")}\nAreas Served check: ${box.dataset.result||"not checked"}${cb.checked?" (address confirmed by customer)":""}\n\n${v("fMsg")}${files}`;
   if(media.length&&navigator.canShare&&navigator.canShare({files:media})){
     try{ await navigator.share({title:subject,text:`To: ${CONTACT_EMAIL}\nSubject: ${subject}\n\n${body}`,files:media}); return; }catch(err){ if(err.name==="AbortError") return; }
   }
@@ -627,13 +622,12 @@ const LABEL={commercial:"Commercial",institutional:"Institutional",educational:"
 function courseCard(p){const tags=p.designation==="both"?["commercial","institutional"]:[p.designation];
   if(p.designation==="educational"){const i=window.KB_CART&&KB_CART.catalog.find(x=>x.id===p.id); if(i) return KB_CART.card(i);
     return `<div class="card course"><h3>${p.name}</h3><div class="badges"><span class="badge educational">Educational</span><span class="badge free">${p.price||"Free"}</span><span class="badge done" data-cert-state="${p.id}" hidden>Completed ✓</span></div><p>${p.summary}</p><p><a href="${p.href}">Start the free course →</a></p><button class="cta" type="button" data-cart-add="${p.id}">Add to cart · Free</button></div>`;}
-  return `<div class="card course"><h3>${p.name}</h3><div class="badges">${tags.map(t=>`<span class="badge ${t}">${LABEL[t]}</span>`).join("")}</div><p>${p.summary}</p>${p.href?`<p><a href="${p.href}">Read the course online →</a></p>`:""}<button class="cta alt" data-go="contact" data-svc="Education Portal" data-course="${p.name}">Request this course</button></div>`;}
+  return `<div class="card course"><h3>${p.name}</h3><div class="badges">${tags.map(t=>`<span class="badge ${t}">${LABEL[t]}</span>`).join("")}</div><p>${p.summary}</p>${p.href?`<p><a href="${p.href}">Read the course online →</a></p>`:""}<button class="cta alt" data-go="contact" data-svc="Bee-Better Education" data-course="${p.name}">Request this course</button></div>`;}
 function renderCourses(filt="all"){
   document.getElementById("portalGrid").innerHTML=PROGRAMS.filter(p=>filt==="all"||p.designation===filt||(p.designation==="both"&&filt!=="educational")).map(courseCard).join("");
   document.querySelectorAll(".filt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filt===filt));
   if(window.KB_CART) KB_CART.paint();}
 renderCourses();
-document.getElementById("outreachGrid").innerHTML=PROGRAMS.filter(p=>p.designation!=="commercial").map(courseCard).join("");
 document.querySelector(".filt").addEventListener("click",e=>{const b=e.target.closest("[data-filt]"); if(b) renderCourses(b.dataset.filt);});
 
 const SERVICES = [
@@ -644,13 +638,13 @@ const SERVICES = [
   {id:"swarm", name:"Swarm Removal", icon:"➜", blurb:"Live, humane removal of swarms and colonies in the wrong place.",
    points:["Swarm collection from trees, fences, cars and walls","Live removal of established colonies from structures","Bees rehomed, never exterminated","Advice on keeping them from coming back"]},
   {id:"harvest", name:"Honey Harvest", icon:"◉", blurb:"Extraction and jarring of your own local honey, and live harvests in front of an audience.", href:"honey-harvest.html", points:[]},
-  {id:"education", name:"Education Portal", icon:"✎", blurb:"Bookable courses for businesses, schools and community groups.", points:[]}
+  {id:"education", name:"Bee-Better Education", icon:"✎", blurb:"Bookable courses for businesses, schools and community groups.", points:[]}
 ];
 
 /*HARVEST-CONFIG*/const HARVEST = {"title": "Honey Harvest", "action": "See Honey Harvest", "href": "honey-harvest.html", "places": {"installs": "Every hive we install is set up for harvest: when the colony is strong, the honey is yours.", "maintenance": "Maintenance keeps the colony strong enough to harvest, and tells us when the honey is ready.", "education": "Watch a harvest happen: the Live Honey Harvest is a commercial course held in front of a live audience."}, "live": {"id": "live-honey-harvest", "name": "Live Honey Harvest"}};/*END-HARVEST-CONFIG*/
-// Honey Harvest feature action: one source (site/content/honey-harvest.json), shown in Hive Installs, Maintenance and the Education Portal.
+// Honey Harvest feature action: one source (site/content/honey-harvest.json), shown in Hive Installs, Maintenance and Bee-Better Education.
 function harvestFeature(place){const line=HARVEST.places&&HARVEST.places[place]; if(!line) return "";
-  const live=place==="education"?`<button class="cta" data-go="contact" data-svc="Education Portal" data-course="${HARVEST.live.name}">Request ${HARVEST.live.name}</button>`:"";
+  const live=place==="education"?`<button class="cta" data-go="contact" data-svc="Bee-Better Education" data-course="${HARVEST.live.name}">Request ${HARVEST.live.name}</button>`:"";
   return `<aside class="feature" aria-label="${HARVEST.title}"><span class="ficon" aria-hidden="true">◉</span><div><h3>${HARVEST.title}</h3><p>${line}</p><div class="row"><a class="cta alt" href="${HARVEST.href}">${HARVEST.action}</a>${live}</div></div></aside>`;}
 document.getElementById("harvestEdu").innerHTML=harvestFeature("education");
 
@@ -685,7 +679,7 @@ const STORE = [
   {name:"Comb honey", text:"Honey still sealed in the wax comb the bees built, cut and boxed."},
   {name:"Beeswax candles", text:"Hand-poured candles from our own beeswax, clean-burning with a light honey scent."},
   {name:"Beeswax wraps", text:"Reusable food wraps made with our beeswax, a swap for plastic wrap."},
-  {name:"Course gift card", text:"Give a place in an Education Portal course, or a Live Honey Harvest."},
+  {name:"Course gift card", text:"Give a place in an Bee-Better Education course, or a Live Honey Harvest."},
   {name:"Hive starter kit", text:"The gear a new hive host needs, chosen to match a King Bee Ai install."}];
 document.getElementById("storeGrid").innerHTML=STORE.map(s=>`<div class="card item"><h3>${s.name}</h3><p>${s.text}</p><div class="item-foot"><span class="badge">Coming soon</span><button class="cta alt" data-go="contact" data-svc="Store" data-item="${s.name}">Ask about this</button></div></div>`).join("");
 
@@ -694,7 +688,9 @@ const TITLES={home:"King Bee Ai: urban beehive services in NY, CT, NJ and PA",co
 const nav=document.getElementById("mainNav"), menuBtn=document.getElementById("menuBtn");
 function menu(open){nav.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open);}
 menuBtn.addEventListener("click",()=>menu(!nav.classList.contains("open")));
+const TAB_ALIAS={beebetter:"education"};   // Bee-Better merged into Bee-Better Education (2026-12-15)
 function show(id, svc, focus=true){
+  id=TAB_ALIAS[id]||id;
   const sec=document.getElementById(id); if(!sec||!sec.classList.contains("tab")) return;
   document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s===sec));
   document.querySelectorAll("nav.main button").forEach(b=>b.dataset.tab===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
@@ -709,10 +705,10 @@ function show(id, svc, focus=true){
   if(id!=="home"){ bee.say("point"); bee.flip&&bee.flip(); }
 }
 // deep links: index.html#about opens that tab
-const startTab=location.hash.slice(1);
+const startTab=TAB_ALIAS[location.hash.slice(1)]||location.hash.slice(1);
 // index.html?course=NAME#contact (the "Request this course" button on a course page) opens the form with the course filled in
 const askCourse=(new URLSearchParams(location.search).get("course")||"").slice(0,80);
-if(startTab&&document.getElementById(startTab)?.classList.contains("tab")) setTimeout(()=>{show(startTab,askCourse&&startTab==="contact"?"Education Portal":null,false); if(askCourse&&startTab==="contact"){const m=document.getElementById("fMsg"); m.value=`Course: ${askCourse}\n`+m.value.replace(/^Course: .*\n/,"");} setTimeout(()=>window.scrollTo({top:0}),80);},0);   // undo the browser's own jump to the #anchor, which hides the title under the menu
+if(startTab&&document.getElementById(startTab)?.classList.contains("tab")) setTimeout(()=>{show(startTab,askCourse&&startTab==="contact"?"Bee-Better Education":null,false); if(askCourse&&startTab==="contact"){const m=document.getElementById("fMsg"); m.value=`Course: ${askCourse}\n`+m.value.replace(/^Course: .*\n/,"");} setTimeout(()=>window.scrollTo({top:0}),80);},0);   // undo the browser's own jump to the #anchor, which hides the title under the menu
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-go]"); if(!t) return;
   if(t.tagName==="A") e.preventDefault();
@@ -908,8 +904,8 @@ const KB=[
   {k:["maint","inspect","mite","winter","feed","queen","health"],a:"Maintenance: seasonal inspections, queen and brood checks, mite monitoring and winter prep. See the Maintenance tab.",tab:"maintenance"},
   {k:["swarm","remove","removal","wall","tree","colony in"],a:"Swarm Removal: live, humane collection and rehoming. Please don't spray a swarm; they're usually calm. See the Swarm Removal tab.",tab:"swarm"},
   {k:["store","shop","buy","candle","wrap","gift","kit","order"],a:"Our Store has raw local honey, comb honey, beeswax candles and wraps, course gift cards and hive starter kits. Online checkout is coming soon; tap Ask about this on any item and our team confirms availability and price by email.",tab:"store"},
-  {k:["honey","harvest","extract","jar","wax","comb"],a:"Honey Harvest: we time the harvest to leave the colony enough for winter, then extract, filter and jar it. Businesses can book a Live Honey Harvest in front of an audience through the Education Portal. See the Honey Harvest page.",tab:"education"},
-  {k:["learn","class","school","workshop","teach","education","talk"],a:"Education Portal: courses for businesses (commercial) and for schools and community groups (institutional), from beginner beekeeping to pollinator planting. Schools and groups can also join Bee-Better, our outreach program. For a free start, Bee Basics and our other free courses are online lessons with a quiz and a certificate.",tab:"education"},
+  {k:["honey","harvest","extract","jar","wax","comb"],a:"Honey Harvest: we time the harvest to leave the colony enough for winter, then extract, filter and jar it. Businesses can book a Live Honey Harvest in front of an audience through Bee-Better Education. See the Honey Harvest page.",tab:"education"},
+  {k:["learn","class","school","workshop","teach","education","talk","course","bee-better","outreach"],a:"Bee-Better Education: courses for businesses (commercial) and for schools and community groups (institutional), from beginner beekeeping to pollinator planting. Schools and groups can also join Bee-Better, our outreach program. For a free start, Bee Basics and our other free courses are online lessons with a quiz and a certificate.",tab:"education"},
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
   {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Tap Book a visit at the top of the page, or email hello@kingbee.com, and a keeper confirms the date and price by email.",tab:"contact"},
   {k:["area","where","city","location","zip","near","serve","address"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Type your address on the booking form and press Check address: the map shows whether you're inside our Areas Served.",tab:"contact"},

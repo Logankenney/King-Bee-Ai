@@ -66,7 +66,7 @@ function png(c){
   const slab='"Rockwell","Roboto Slab","Zilla Slab",Georgia,serif', sans='"Segoe UI",system-ui,sans-serif';
   const t=(s,y,font,col)=>{g.font=font; g.fillStyle=col||"#17130c"; g.textAlign="center"; g.fillText(s,W/2,y);};
   for(let i=0;i<7;i++){const x=W/2-180+i*60, y=200; g.beginPath(); for(let k=0;k<6;k++){const a=Math.PI/3*k; g.lineTo(x+22*Math.cos(a),y+22*Math.sin(a));} g.closePath(); g.fillStyle=i%2?"#fce8a6":"#f2b705"; g.fill();}
-  t("KING BEE AI EDUCATION PORTAL",300,"700 34px "+sans,"#a86400");
+  t("KING BEE AI · BEE-BETTER EDUCATION",300,"700 34px "+sans,"#a86400");
   t("Certificate of Completion",420,"700 96px "+slab);
   t("This certifies that",530,"40px "+sans,"#3d352a");
   t(c.name,660,"700 92px "+slab);

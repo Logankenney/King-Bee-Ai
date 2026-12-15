@@ -150,10 +150,10 @@ function courseCards(state){
 function cartList(state){ const cat=(window.KB_CART&&window.KB_CART.catalog)||[], by=Object.fromEntries(cat.map(i=>[i.id,i]));
   const a=(state["kb-cart"]||[]).filter(id=>by[id]);
   return a.length?`<ul class="plain">${a.map(id=>`<li>${esc(by[id].name)} <small>(${esc(by[id].format)})</small></li>`).join("")}</ul><button class="cta alt" type="button" data-open-cart>Open the cart</button>`
-    :`<p>Your cart is empty. Add free courses from the <a href="index.html#education">Education Portal</a>.</p>`; }
+    :`<p>Your cart is empty. Add free courses from the <a href="index.html#education">Bee-Better Education</a>.</p>`; }
 function renderProfile(){ const el=box(); if(!el) return;
   const state=localState(), cards=courseCards(state);
-  const courses=`<h2>Your courses</h2>${cards?`<div class="grid">${cards}</div>`:`<p>You haven't started a course yet. Browse the free courses in the <a href="index.html#education">Education Portal</a>.</p>`}
+  const courses=`<h2>Your courses</h2>${cards?`<div class="grid">${cards}</div>`:`<p>You haven't started a course yet. Browse the free courses in the <a href="index.html#education">Bee-Better Education</a>.</p>`}
     <h2>Your cart</h2>${cartList(state)}`;
   if(!S){ el.innerHTML=`<p class="who">Log in or create a free account to keep your course progress, quiz results, certificates and cart in one place, on any device.</p>
     <p><button class="cta" type="button" data-auth-open="login">Log in</button><button class="cta alt" type="button" data-auth-open="signup">Create an account</button></p>
