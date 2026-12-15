@@ -148,6 +148,8 @@
   ul.ticks li::before{content:"";position:absolute;left:0;top:15px;width:17px;height:15px;background:var(--honey);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
   .face{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center}
   .photo{width:180px;height:180px;border-radius:50%;background:repeating-linear-gradient(135deg,var(--comb) 0 12px,#fff 12px 24px);border:4px solid var(--honey);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center;padding:14px}
+  .photo.mee-photo{padding:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff6d6 0,#ffe08a 60%,#f2b705 100%)}
+  .mee-photo canvas{width:100%;height:100%;display:block}
   .face .role{font-family:var(--slab);font-size:1.15rem;color:var(--honey-deep);margin-bottom:10px}
   .note{background:#fff6d6;border-left:4px solid var(--honey);padding:10px 14px;border-radius:6px;color:#4a4032;font-size:.93rem;margin:.6rem 0 0}
   details{background:var(--wax);border:1px solid var(--line);border-radius:var(--r-s);padding:14px 18px;margin:10px 0}
@@ -440,6 +442,15 @@
         <h3>Logan Kenney</h3>
         <p class="role">COO</p>
         <p>Logan oversees King Bee Ai's operations.</p>
+      </div>
+    </div>
+    <div class="face card" style="margin-top:18px">
+      <div class="photo mee-photo"><canvas id="teamMee" width="360" height="360" role="img" aria-label="Bee-yonce, our animated queen bee guide"></canvas></div>
+      <div>
+        <h3 data-mee-name>Bee-yonce</h3>
+        <p class="role">Queen Bee &amp; Site Guide</p>
+        <p><span data-mee-name>Bee-yonce</span> is the queen bee you'll see buzzing in the corner of every page. She answers questions about our services and courses and points you to the right place. She's a virtual guide, not a person, so quotes, bookings and anything else that matters always come from Ryan and the team.</p>
+        <p><button type="button" class="cta honey small" id="teamMeeAsk"><span>Ask <span data-mee-name>Bee-yonce</span></span></button></p>
       </div>
     </div>
   </div>
@@ -860,6 +871,12 @@ function fly(){
   flyBody.style.transform=`rotate(${r.toFixed(1)}deg)`;   // she tilts; her label and hint stay level
 }
 bee.hop=0; bee.flip=()=>{ if(!bee.paused) bee.hop=1.2; };
+const teamCv=document.getElementById("teamMee"), tg=teamCv&&teamCv.getContext("2d");
+function paintTeamMee(){   // the About Us team card shows the same animated Bee-yonce
+  if(!tg||!teamCv.offsetParent) return;
+  tg.clearRect(0,0,360,360); const h=360*1.06, w=h*cv.width/cv.height;
+  tg.drawImage(cv,(360-w)/2,6,w,h);
+}
 let last=performance.now(), runFor=0;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000); last=now;
@@ -871,7 +888,7 @@ function loop(now){
     if(bee.hop>0) bee.hop=Math.max(0,bee.hop-dt);
     fly();
   }
-  draw(); requestAnimationFrame(loop);
+  draw(); paintTeamMee(); requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 
@@ -881,6 +898,7 @@ function openChat(open){pop.hidden=!open;meeBtn.setAttribute("aria-expanded",ope
   if(open){bee.say("wave");bee.flip();setTimeout(()=>document.getElementById("ask").focus(),50);} else meeBtn.focus();}
 meeBtn.onclick=()=>openChat(pop.hidden);
 document.getElementById("meeClose").onclick=()=>openChat(false);
+const teamAsk=document.getElementById("teamMeeAsk"); if(teamAsk) teamAsk.onclick=()=>openChat(true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)openChat(false);});
 setTimeout(()=>{if(pop.hidden){hint.hidden=false;bee.say("wave");setTimeout(()=>hint.hidden=true,8000);}},1200);
 
@@ -895,7 +913,7 @@ const KB=[
   {k:["sting","allerg","stung"],a:"Scrape a stinger out. If there's trouble breathing, face or throat swelling, or faintness, call emergency services now. I can't give medical advice beyond that."},
   {k:["price","cost","quote","how much","book","appointment"],a:"I can't quote or book; a person on the team does that. Tap Book a visit at the top of the page, or email hello@kingbee.com, and a keeper confirms the date and price by email.",tab:"contact"},
   {k:["area","where","city","location","zip","near","serve","address"],a:"We serve New York, Connecticut, New Jersey and Pennsylvania. Type your address on the booking form and press Check address: the map shows whether you're inside our Areas Served.",tab:"contact"},
-  {k:["ryan","logan","who","about","team","ceo","coo"],tab:"about",a:`Ryan Hughes is The King Bee, our CEO and Head Beekeeper, and Logan Kenney is our COO. I'm ${MEE.name}, not Ryan.`},
+  {k:["ryan","logan","who","about","team","ceo","coo"],tab:"about",a:`Ryan Hughes is The King Bee, our CEO and Head Beekeeper, and Logan Kenney is our COO. I'm ${MEE.name}, the site's queen bee guide, and you'll find me on the team page too.`},
   {k:["are you","human","real","ai","bot"],a:`I'm ${MEE.name}, King Bee Ai's virtual guide. I'm not a person, and a person on the team approves anything that matters.`}
 ];
 const log=document.getElementById("log");
