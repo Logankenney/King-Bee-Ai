@@ -1,5 +1,5 @@
 // Built by `python -m kingbee site build`. Course progress, the quiz and the certificate.
-// Everything is kept only in this browser (localStorage "kb-<course>-progress" and "kb-<course>-cert"); nothing is sent anywhere.
+// Everything is kept only in this browser (localStorage "kb-<course>-progress" and "kb-<course>-cert"); account.js also saves them to the account of a logged-in visitor.
 (function(){
 const K=window.KB_COURSE; if(!K) return;
 const PK="kb-"+K.id+"-progress", CK="kb-"+K.id+"-cert";
