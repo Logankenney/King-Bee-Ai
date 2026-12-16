@@ -6,7 +6,7 @@
    To switch it off for everyone, replace this file with: self.addEventListener("install",()=>self.skipWaiting());
    self.addEventListener("activate",()=>self.registration.unregister()); */
 const VERSION = "kb-2026-12-16";
-const CORE = ["./", "index.html", "living-hive.js", "swarm-sos.js", "hive-fit.js", "finder.js", "cart.js", "course.js", "account.js", "manifest.webmanifest", "icon.svg"];
+const CORE = ["./", "index.html", "living-hive.js", "kb-ui.js", "hive-fit.js", "cart.js", "course.js", "account.js", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

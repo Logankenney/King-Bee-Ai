@@ -21,7 +21,7 @@
 <style>
   :root{
     --ink:#17130c; --ink-2:#3d352a; --muted:#6a604f; --paper:#fbf5e6; --wax:#fffdf7;
-    --honey:#f2b705; --honey-deep:#a86400; --comb:#fce8a6; --slate:#3e4a52; --slate-2:#5d6b74;
+    --honey:#f2b705; --honey-deep:#9a5b00; --comb:#fce8a6; --slate:#3e4a52; --slate-2:#5d6b74;
     --line:#eadfc6; --coat:#17130c; --ok:#2f6b4a; --focus:#1f6fd1;
     --slab:"Rockwell","Rockwell Nova","Roboto Slab","Zilla Slab","Bookman Old Style","DejaVu Serif",Georgia,serif;
     --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
@@ -256,7 +256,7 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .filt button{font-size:.95rem;padding:7px 14px}.filt button[aria-pressed="true"]{background:var(--honey);border-color:var(--honey);font-weight:600}
   .feature{display:flex;gap:16px;align-items:flex-start;margin-top:32px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#fff1c7,#ffe08a);border:2px solid var(--honey)}
-  .feature h3{margin:0 0 4px}.feature p{margin:0}.feature .row{margin-top:12px}.ficon{font-size:2rem;line-height:1;color:var(--honey-deep)}
+  .feature h2,.feature h3{margin:0 0 4px}.feature h2.h3{font-size:1.17rem}.feature p{margin:0}.feature .row{margin-top:12px}.ficon{font-size:2rem;line-height:1;color:var(--honey-deep)}
   .badges{display:flex;gap:6px;flex-wrap:wrap;margin:.2rem 0 .6rem}.badge{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
   .badge.commercial{background:#fff1c7;border-color:#c98d00;color:#5a3d00}.badge.institutional{background:#e6f1fb;border-color:#3b82c4;color:#123d66}
   .chips button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid #d8cbab;background:#fff;cursor:pointer}
@@ -267,7 +267,10 @@
   .living{margin:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:28px 0 32px;pointer-events:none}
   .living>*{pointer-events:auto}
   .living canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;z-index:0}
-  .living canvas.hive-bg{background:#17130c;pointer-events:none}
+  .living canvas.hive-bg{pointer-events:none}
+  .living canvas.hive-bg.far{background:#17130c}
+  .living canvas{will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .hero{overflow:hidden}
   .hero{min-height:min(640px,86vh);display:flex}
   .hero>.wrap{pointer-events:none;width:100%;box-sizing:border-box}
   .hero>.wrap>*{pointer-events:auto}
@@ -301,42 +304,14 @@
   .year-card dt{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--honey-deep)}
   .year-card dd{margin:4px 0 0;color:var(--ink-2)}
   .year-card .row{display:flex;gap:10px;flex-wrap:wrap}
+  .sos-feature{border-color:#f3c5bf;background:#fff6f4}
+  .find-btn kbd{font:inherit;font-size:.72rem;border:1px solid #5b4f3c;border-radius:5px;padding:0 5px;color:#b9ad93}
   .gallery[hidden],.hive-toast[hidden],.offline-card[hidden],.hive-back[hidden],.sos-back[hidden]{display:none!important}
   .linkish{all:unset;cursor:pointer;color:var(--honey-deep);text-decoration:underline;text-underline-offset:3px;font-weight:650}
   .find-btn{display:inline-flex;align-items:center;gap:8px;background:#2a241a;border:1px solid #4a4032;color:#efe5cf;border-radius:999px;padding:8px 12px;margin-right:10px;cursor:pointer;font:inherit}
-  .find-btn kbd,.finder kbd{font:inherit;font-size:.72rem;border:1px solid #5b4f3c;border-radius:5px;padding:0 5px;color:#b9ad93}
   .find-btn svg{flex:none;width:18px;height:18px}
   @media (max-width:1599px){.find-btn kbd{display:none}.find-btn{padding:8px 10px;margin-right:6px}}
   .find-btn:hover{color:var(--honey);border-color:var(--honey)}
-  dialog.sheet{border:0;border-radius:var(--r-l);padding:0;max-width:min(680px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  dialog.sheet::backdrop{background:rgba(15,12,8,.6);backdrop-filter:blur(3px)}
-  dialog.sheet[open]{animation:sheetIn .22s ease-out}
-  @keyframes sheetIn{from{transform:translateY(16px);opacity:0}}
-  .sos-head{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--ink);color:#fff}
-  .sos-head strong{flex:1;font-family:var(--slab);font-size:1.1rem}
-  .sos-back,.sheet-x{background:none;border:0;color:#fff;font:inherit;font-size:1rem;cursor:pointer;padding:4px 8px;border-radius:8px}
-  .sheet-x{font-size:1.6rem;line-height:1}
-  .sos-911{margin:0;padding:12px 20px;background:#fde8e6;color:#5a1510;font-size:.92rem;border-bottom:1px solid #f3c5bf}
-  .sos-911 a{color:#8a1c12}
-  .sos-body{padding:22px 24px 26px;max-height:70vh;overflow:auto}
-  .sos-body h2{font-size:1.6rem}
-  .sos-pick{display:grid;gap:10px;margin-top:14px}
-  .sos-opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--wax);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
-  .sos-opt:hover{border-color:var(--honey);background:#fff8de}
-  .sos-opt svg{flex:none;width:54px;height:54px}
-  .sos-opt strong{display:block}.sos-opt small{color:var(--muted);font-size:.9rem}
-  .sos-do{padding-left:1.2em}.sos-do li{margin:6px 0}
-  .sos-where{display:grid;gap:12px;margin:18px 0}
-  .sos-chips{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-  .sos-chips legend{font-weight:700;margin-bottom:6px;width:100%}
-  .sos-chips label{cursor:pointer}
-  .sos-chips input{position:absolute;opacity:0}
-  .sos-chips span{display:inline-block;border:1px solid var(--line);background:var(--wax);border-radius:999px;padding:7px 13px;font-size:.92rem}
-  .sos-chips input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .sos-chips input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
-  .sos-body .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .sos-body .row small{color:var(--muted);flex:1 1 220px}
-  .sos-feature{border-color:#f3c5bf;background:#fff6f4}
   .fit{background:var(--wax);border:1px solid var(--line);border-radius:var(--r-m);padding:20px 22px;margin-top:12px}
   .fit-top{display:flex;align-items:center;gap:12px;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
   .fit-prog{flex:1;height:6px;background:#f1e6cb;border-radius:9px;overflow:hidden}.fit-prog span{display:block;height:100%;background:var(--honey);transition:width .3s}
@@ -351,14 +326,6 @@
   .offline-card h3{color:#fff;margin:0 0 6px}.offline-card p{margin:0}
   .offline-card .cta{background:var(--honey);color:var(--ink);border-color:var(--honey)}
   .offline-st{font-size:.88rem;color:#cfc3a8;margin-top:8px!important;min-height:1.2em}
-  dialog.finder{max-width:min(620px,calc(100vw - 24px));margin-top:12vh}
-  .fd-in{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted)}
-  .fd-in input{flex:1;border:0;background:none;font:inherit;font-size:1.1rem;color:var(--ink);outline:none;padding:6px 0}
-  .finder ul{list-style:none;margin:0;padding:6px;max-height:55vh;overflow:auto}
-  .finder li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer}
-  .finder li small{color:var(--muted);white-space:nowrap}
-  .finder li[aria-selected="true"]{background:#fff3c9}
-  .finder li.none{color:var(--muted);cursor:default}
   @media (max-width:900px){
     .hero .wrap{grid-template-columns:1fr}
     .hero{min-height:0;display:block}
@@ -607,7 +574,7 @@
 </main>
 
 <!-- Mee agent: free floating, opens a chat pop-up -->
-<div class="mee-fly" id="meeFly">
+<div class="mee-fly" id="meeFly" role="complementary" aria-label="Bee-yonce, our site guide">
   <div class="mee-hint" id="meeHint" hidden>Hi, I'm <span data-mee-name>Bee-yonce</span>! Tap me to ask about our services.</div>
   <button type="button" class="body" id="meeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="meePop" aria-label="Chat with Bee-yonce"><canvas id="meeCanvas" width="220" height="250" role="img" aria-label="Bee-yonce, a small animated queen bee with a crown, a black lab coat and a honey-stick wand"></canvas></button>
 </div>
@@ -763,7 +730,7 @@ const SERVICES = [
 // Honey Harvest feature action: one source (site/content/honey-harvest.json), shown in Hive Installs, Maintenance and Bee-Better Education.
 function harvestFeature(place){const line=HARVEST.places&&HARVEST.places[place]; if(!line) return "";
   const live=place==="education"?`<button class="cta" data-go="contact" data-svc="Bee-Better Education" data-course="${HARVEST.live.name}">Request ${HARVEST.live.name}</button>`:"";
-  return `<aside class="feature" aria-label="${HARVEST.title}"><span class="ficon" aria-hidden="true">◉</span><div><h3>${HARVEST.title}</h3><p>${line}</p><div class="row"><a class="cta alt" href="${HARVEST.href}">${HARVEST.action}</a>${live}</div></div></aside>`;}
+  return `<aside class="feature" aria-label="${HARVEST.title}"><span class="ficon" aria-hidden="true">◉</span><div><h2 class="h3">${HARVEST.title}</h2><p>${line}</p><div class="row"><a class="cta alt" href="${HARVEST.href}">${HARVEST.action}</a>${live}</div></div></aside>`;}
 document.getElementById("harvestEdu").innerHTML=harvestFeature("education");
 
 // Service cards on Home + service tabs
@@ -1053,32 +1020,18 @@ const chips=document.getElementById("chips");
 add(`Hi, I'm ${MEE.name}! Ask me about urban beehive services.`,"bee");
 </script>
 
-<!-- Swarm SOS (swarm-sos.js) -->
-<dialog class="sheet sos" id="sos" aria-labelledby="sosH">
-  <div class="sos-head">
-    <button type="button" class="sos-back" hidden>‹ Back</button>
-    <strong>Swarm SOS</strong>
-    <button type="button" class="sheet-x" data-sos-close aria-label="Close">×</button>
-  </div>
-  <p class="sos-911"><strong>Someone stung and struggling to breathe, or swelling in the face or throat?</strong> Call 911 now. <a href="protective-equipment/anaphylaxis.html">Signs of a severe reaction</a> · <a href="protective-equipment/first-aid-for-stings.html">First aid for a normal sting</a></p>
-  <div class="sos-body"></div>
-</dialog>
-
-<!-- Finder (finder.js) -->
-<dialog class="sheet finder" id="finder" aria-label="Search the site">
-  <div class="fd-in"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  <input type="search" placeholder="Search services, courses, the hive year…" aria-label="Search the site" role="combobox" aria-expanded="true" aria-controls="fdList" autocomplete="off"><kbd>Esc</kbd></div>
-  <ul id="fdList" role="listbox"></ul>
-</dialog>
-
 <script src="living-hive.js" defer></script>
-<script src="swarm-sos.js" defer></script>
 <script src="hive-fit.js" defer></script>
-<script src="finder.js" defer></script>
+<script src="kb-ui.js" defer></script>
 <script>
 // Shortcuts into the new tools, and offline mode for the courses.
 document.addEventListener("click",e=>{ if(e.target.closest("[data-fit-go]")){ show("installs"); setTimeout(()=>document.querySelector("[data-hive-fit]")?.scrollIntoView({behavior:"smooth",block:"center"}),60); }});
-if(new URLSearchParams(location.search).get("sos")) addEventListener("DOMContentLoaded",()=>document.querySelector("[data-sos]")?.click());
+{ const q=new URLSearchParams(location.search);
+  if(q.get("sos")) addEventListener("DOMContentLoaded",()=>document.querySelector("[data-sos]")?.click());
+  if(q.has("month")) addEventListener("DOMContentLoaded",()=>{ const m=+q.get("month"); if(m>=0&&m<12&&window.KB_HIVE){ KB_HIVE.set(m,false); setTimeout(()=>document.getElementById("hiveYearSec")?.scrollIntoView(),100);} });
+  // Swarm SOS on another page carries its answers here.
+  try{ const p=JSON.parse(sessionStorage.getItem("kb-prefill")||"null"); if(p){ sessionStorage.removeItem("kb-prefill"); addEventListener("DOMContentLoaded",()=>setTimeout(()=>window.KB_PREFILL&&KB_PREFILL(p.svc,p.text,/^$/),150)); } }catch(e){}
+}
 if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
   addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(()=>{
     const card=document.getElementById("offlineCard"), btn=document.getElementById("offlineSave"), st=document.getElementById("offlineSt");

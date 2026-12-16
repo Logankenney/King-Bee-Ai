@@ -79,7 +79,7 @@ dialog.kb-auth::backdrop{background:rgba(23,19,12,.55)} .kb-auth .hd{display:fle
 .kb-auth label{display:block;font-weight:600;font-size:.92rem;margin:10px 0 0} .kb-auth input{display:block;width:100%;font:inherit;padding:10px 12px;border:1px solid #cdbf9f;border-radius:10px;margin-top:4px;background:#fff}
 .kb-auth .go{width:100%;margin:16px 0 0;background:#17130c;color:#fff;border:2px solid #17130c;border-radius:999px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
 .kb-auth .go:hover{color:#f2b705} .kb-auth .go[disabled]{opacity:.6;cursor:wait}
-.kb-auth .sw{margin:14px 0 0;font-size:.92rem;text-align:center} .kb-auth .sw button{background:none;border:0;color:#a86400;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.kb-auth .sw{margin:14px 0 0;font-size:.92rem;text-align:center} .kb-auth .sw button{background:none;border:0;color:#9a5b00;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 .kb-auth .msg{min-height:1.3em;margin:10px 0 0;font-size:.93rem;color:#14532d} .kb-auth .msg.err{color:#9b2c1d} .kb-auth .fine{font-size:.82rem;color:#6a604f;margin:12px 0 0}`;
 document.head.appendChild(css);
 const ICON=`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 18c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
