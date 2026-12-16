@@ -14,13 +14,14 @@
 <meta property="og:image:alt" content="King Bee Ai: hives on city rooftops, with a bee's flight path between them.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17130c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='10,3 30,3 40,20 30,37 10,37 0,20' fill='%23f2b705'/%3E%3Cpath d='M13 20h14M15 14h10M15 26h10' stroke='%2317130c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"King Bee Ai","description":"Urban beehive services: hive installs, maintenance, live swarm removal, honey harvest and bee education.","url":"https://logankenney.github.io/King-Bee-Ai/","email":"hello@kingbee.com","image":"https://logankenney.github.io/King-Bee-Ai/social-images/og.png","areaServed":[{"@type":"State","name":"New York"},{"@type":"State","name":"Connecticut"},{"@type":"State","name":"New Jersey"},{"@type":"State","name":"Pennsylvania"}],"parentOrganization":{"@type":"Organization","name":"Mentis Veritas","url":"https://mentisveritas.com/"},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hive Installs"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Swarm Removal"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Honey Harvest"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bee-Better Education"}}]}</script>
 <style>
   :root{
     --ink:#17130c; --ink-2:#3d352a; --muted:#6a604f; --paper:#fbf5e6; --wax:#fffdf7;
-    --honey:#f2b705; --honey-deep:#a86400; --comb:#fce8a6; --slate:#3e4a52; --slate-2:#5d6b74;
+    --honey:#f2b705; --honey-deep:#9a5b00; --comb:#fce8a6; --slate:#3e4a52; --slate-2:#5d6b74;
     --line:#eadfc6; --coat:#17130c; --ok:#2f6b4a; --focus:#1f6fd1;
     --slab:"Rockwell","Rockwell Nova","Roboto Slab","Zilla Slab","Bookman Old Style","DejaVu Serif",Georgia,serif;
     --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
@@ -52,7 +53,7 @@
   .book{background:var(--honey);color:var(--ink);border:0;font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .book:hover{background:#ffcb2e}
   .menu-btn{display:none;margin-left:auto;background:none;border:1px solid #4a4032;color:#fff;font:inherit;font-size:15px;padding:8px 12px;border-radius:var(--r-s);cursor:pointer}
-  @media (max-width:1240px){
+  @media (max-width:1400px){
     .menu-btn{display:inline-flex;align-items:center;gap:8px}
     nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--coat);flex-direction:column;align-items:stretch;padding:8px 16px 18px;margin:0;border-top:1px solid #2e271c;max-height:calc(100vh - 68px);overflow:auto}
     nav.main.open{display:flex}
@@ -255,12 +256,91 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .filt button{font-size:.95rem;padding:7px 14px}.filt button[aria-pressed="true"]{background:var(--honey);border-color:var(--honey);font-weight:600}
   .feature{display:flex;gap:16px;align-items:flex-start;margin-top:32px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#fff1c7,#ffe08a);border:2px solid var(--honey)}
-  .feature h3{margin:0 0 4px}.feature p{margin:0}.feature .row{margin-top:12px}.ficon{font-size:2rem;line-height:1;color:var(--honey-deep)}
+  .feature h2,.feature h3{margin:0 0 4px}.feature h2.h3{font-size:1.17rem}.feature p{margin:0}.feature .row{margin-top:12px}.ficon{font-size:2rem;line-height:1;color:var(--honey-deep)}
   .badges{display:flex;gap:6px;flex-wrap:wrap;margin:.2rem 0 .6rem}.badge{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
   .badge.commercial{background:#fff1c7;border-color:#c98d00;color:#5a3d00}.badge.institutional{background:#e6f1fb;border-color:#3b82c4;color:#123d66}
   .chips button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid #d8cbab;background:#fff;cursor:pointer}
   .chips button:hover{border-color:var(--ink)}
   .filt{margin-top:10px}
+  /* ===== 2026-12-16: Living Hive hero, hive year, Swarm SOS, Hive Fit, Finder ===== */
+  .hero{transition:background-color .8s}
+  .living{margin:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:28px 0 32px;pointer-events:none}
+  .living>*{pointer-events:auto}
+  .living canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;z-index:0}
+  .living canvas.hive-bg{pointer-events:none}
+  .living canvas.hive-bg.far{background:#17130c}
+  .living canvas{will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .hero{overflow:hidden}
+  .hero{min-height:min(640px,86vh);display:flex}
+  .hero>.wrap{pointer-events:none;width:100%;box-sizing:border-box}
+  .hero>.wrap>*{pointer-events:auto}
+  .hero>.wrap>.living{pointer-events:none}
+  .hero .copy{position:relative;z-index:1;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .hero .living canvas{pointer-events:auto}
+  .hive-now{position:relative;z-index:1;align-self:flex-end;display:flex;gap:10px;align-items:flex-start;background:rgba(15,12,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(242,183,5,.25);color:#f6efdd;border-radius:12px;padding:10px 14px;font-size:.92rem;line-height:1.4;max-width:420px}
+  .hive-now strong{display:block;color:var(--honey);font-family:var(--sans);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+  .hn-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--honey);margin-top:5px;box-shadow:0 0 0 0 rgba(242,183,5,.6);animation:hnp 2.4s infinite}
+  @keyframes hnp{70%{box-shadow:0 0 0 9px rgba(242,183,5,0)}100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}}
+  .hive-toast{position:absolute;z-index:2;left:70%;top:50%;transform:translate(-50%,-50%);margin:0;background:var(--honey);color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px;font-size:.9rem;white-space:nowrap;pointer-events:none}
+  .hive-scrub{position:relative;z-index:1;align-self:flex-end;width:min(420px,100%);box-sizing:border-box;border-radius:14px;border:1px solid rgba(242,183,5,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;background:rgba(15,12,8,.72);padding:12px 16px 14px;color:#cfc3a8;font-size:.85rem}
+  .hive-scrub label{grid-column:1/-1}
+  .hive-scrub input{--p:0%;width:100%;appearance:none;-webkit-appearance:none;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--honey) var(--p),#3a3123 var(--p));margin:8px 0 2px}
+  .hive-scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--honey);border:3px solid #17130c;box-shadow:0 0 0 2px var(--honey);cursor:grab}
+  .hive-scrub input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--honey);border:3px solid #17130c;cursor:grab}
+  .hive-scrub .ticks{grid-column:1;display:flex;justify-content:space-between;font-size:.72rem;color:#8d8169;padding:0 4px}
+  .hive-back{grid-row:2/4;grid-column:2;background:none;border:1px solid var(--honey);color:var(--honey);border-radius:999px;font:inherit;font-size:.82rem;padding:6px 12px;cursor:pointer}
+  .year{margin-top:72px}
+  .year-months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:22px 0 14px}
+  .year-months button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--wax);border:1px solid var(--line);border-radius:10px;padding:10px 2px 8px;font:inherit;font-size:.85rem;font-weight:650;color:var(--ink-2);cursor:pointer}
+  .year-months button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .ym-bar{width:60%;height:34px;border-radius:4px;background:linear-gradient(to top,var(--honey) calc(var(--a)*100%),#f1e6cb calc(var(--a)*100%))}
+  .ym-now{position:absolute;top:-9px;background:var(--honey);color:var(--ink);font-size:.66rem;padding:1px 6px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+  .year-card{background:var(--wax);border:1px solid var(--line);border-radius:var(--r-m);padding:24px 26px}
+  .yc-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .yc-head h3{margin:0;font-size:1.5rem}
+  .yc-meter{flex:0 1 220px;height:8px;background:#f1e6cb;border-radius:9px;overflow:hidden;margin:0}
+  .yc-meter span{display:block;height:100%;background:var(--honey)}
+  .year-card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:18px 0 20px}
+  .year-card dt{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--honey-deep)}
+  .year-card dd{margin:4px 0 0;color:var(--ink-2)}
+  .year-card .row{display:flex;gap:10px;flex-wrap:wrap}
+  .sos-feature{border-color:#f3c5bf;background:#fff6f4}
+  .find-btn kbd{font:inherit;font-size:.72rem;border:1px solid #5b4f3c;border-radius:5px;padding:0 5px;color:#b9ad93}
+  .gallery[hidden],.hive-toast[hidden],.offline-card[hidden],.hive-back[hidden],.sos-back[hidden]{display:none!important}
+  .linkish{all:unset;cursor:pointer;color:var(--honey-deep);text-decoration:underline;text-underline-offset:3px;font-weight:650}
+  .find-btn{display:inline-flex;align-items:center;gap:8px;background:#2a241a;border:1px solid #4a4032;color:#efe5cf;border-radius:999px;padding:8px 12px;margin-right:10px;cursor:pointer;font:inherit}
+  .find-btn svg{flex:none;width:18px;height:18px}
+  @media (max-width:1599px){.find-btn kbd{display:none}.find-btn{padding:8px 10px;margin-right:6px}}
+  .find-btn:hover{color:var(--honey);border-color:var(--honey)}
+  .fit{background:var(--wax);border:1px solid var(--line);border-radius:var(--r-m);padding:20px 22px;margin-top:12px}
+  .fit-top{display:flex;align-items:center;gap:12px;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+  .fit-prog{flex:1;height:6px;background:#f1e6cb;border-radius:9px;overflow:hidden}.fit-prog span{display:block;height:100%;background:var(--honey);transition:width .3s}
+  .fit h3{margin:14px 0 12px;font-size:1.3rem}
+  .fit-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+  .fit-opts button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer;color:var(--ink)}
+  .fit-opts button:hover,.fit-opts button[aria-pressed="true"]{border-color:var(--honey);background:#fff8de}
+  .fit-back{margin-top:12px;background:none;border:0;color:var(--honey-deep);font:inherit;text-decoration:underline;cursor:pointer;padding:4px 0}
+  .fit-fine{font-size:.88rem;color:var(--muted)}
+  .fit .row{display:flex;gap:10px;flex-wrap:wrap}
+  .offline-card{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:30px;background:var(--ink);color:#efe5cf;border-radius:var(--r-m);padding:22px 26px}
+  .offline-card h3{color:#fff;margin:0 0 6px}.offline-card p{margin:0}
+  .offline-card .cta{background:var(--honey);color:var(--ink);border-color:var(--honey)}
+  .offline-st{font-size:.88rem;color:#cfc3a8;margin-top:8px!important;min-height:1.2em}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero{min-height:0;display:block}
+    .living{margin:0 -24px;padding:0;position:relative;display:block}
+    .living canvas{position:relative;inset:auto;height:auto;aspect-ratio:4/3}
+    .living canvas.hive-bg{position:absolute;top:0;left:0}
+    .hive-now{position:absolute;left:12px;right:12px;top:12px;max-width:none}
+    .hive-scrub{width:100%;border-radius:0;border:0;backdrop-filter:none;background:#120f09}
+    .hive-toast{left:50%}
+    .year-months{grid-template-columns:repeat(6,1fr)}
+    .year-card dl{grid-template-columns:1fr}
+    .offline-card{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){ .find-btn kbd{display:none} .find-btn{padding:8px 10px;margin-right:6px} .hive-now{font-size:.85rem;padding:8px 11px} }
+  @media (prefers-reduced-motion:reduce){ .hn-dot{animation:none} dialog.sheet[open]{animation:none} }
 </style>
 <script src="cart.js"></script>
 <script src="account.js" defer></script>
@@ -285,6 +365,7 @@
       <button data-tab="about">About Us</button>
       <button data-tab="contact">Contact</button>
     </nav>
+    <button class="find-btn" type="button" data-finder aria-label="Search the site (press /)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><kbd>/</kbd></button>
     <button class="book" data-go="contact">Book a visit</button>
   </div>
 </header>
@@ -299,29 +380,24 @@
         <p class="lead">Rooftop and backyard hives, seasonal care, live swarm removal, honey harvests and hands-on education, from the first survey to the first jar.</p>
         <div class="row">
           <button class="cta honey" data-go="contact">Book a visit</button>
-          <button class="cta alt" data-go="swarm">I have a swarm</button>
+          <button class="cta alt" data-sos>I have a swarm</button>
         </div>
         <ul class="states" aria-label="States we serve"><li>New York</li><li>Connecticut</li><li>New Jersey</li><li>Pennsylvania</li></ul>
       </div>
-      <svg class="skyline" viewBox="0 0 560 420" role="img" aria-label="City rooftops with beehives on them, and a bee flying a path from hive to hive.">
-        <circle class="sun" cx="430" cy="110" r="90"/>
-        <rect class="bldg2" x="20" y="200" width="120" height="220"/>
-        <rect class="bldg" x="130" y="150" width="140" height="270"/>
-        <rect class="bldg2" x="262" y="230" width="110" height="190"/>
-        <rect class="bldg" x="362" y="120" width="120" height="300"/>
-        <rect class="bldg2" x="474" y="250" width="86" height="170"/>
-        <g>
-          <rect class="win lit" x="150" y="180" width="16" height="22"/><rect class="win" x="180" y="180" width="16" height="22"/><rect class="win" x="210" y="180" width="16" height="22"/><rect class="win lit" x="240" y="220" width="16" height="22"/>
-          <rect class="win" x="150" y="260" width="16" height="22"/><rect class="win lit" x="210" y="300" width="16" height="22"/><rect class="win" x="382" y="150" width="16" height="22"/><rect class="win lit" x="412" y="190" width="16" height="22"/>
-          <rect class="win" x="442" y="150" width="16" height="22"/><rect class="win" x="382" y="230" width="16" height="22"/><rect class="win lit" x="442" y="270" width="16" height="22"/><rect class="win" x="40" y="230" width="16" height="22"/>
-          <rect class="win lit" x="70" y="270" width="16" height="22"/><rect class="win" x="282" y="260" width="16" height="22"/><rect class="win lit" x="312" y="300" width="16" height="22"/><rect class="win" x="494" y="280" width="16" height="22"/>
-        </g>
-        <g><rect class="hive" x="160" y="118" width="40" height="32" rx="3"/><path class="hive-line" d="M160 129h40M160 139h40"/><rect class="hive" x="156" y="112" width="48" height="8" rx="2"/></g>
-        <g><rect class="hive" x="398" y="88" width="40" height="32" rx="3"/><path class="hive-line" d="M398 99h40M398 109h40"/><rect class="hive" x="394" y="82" width="48" height="8" rx="2"/></g>
-        <g><rect class="hive" x="48" y="168" width="40" height="32" rx="3"/><path class="hive-line" d="M48 179h40M48 189h40"/><rect class="hive" x="44" y="162" width="48" height="8" rx="2"/></g>
-        <path class="path" id="flight" d="M68 160 C 90 90, 150 70, 180 108 S 300 30, 340 70 S 400 40, 418 80"/>
-        <g class="bee"><ellipse cx="0" cy="0" rx="8" ry="6"/><ellipse cx="-2" cy="-7" rx="5" ry="4" fill="#fff" opacity=".7"/><animateMotion class="fly-once" dur="3.2s" begin="0s" fill="freeze" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"><mpath href="#flight"/></animateMotion></g>
-      </svg>
+      <figure class="living">
+        <canvas id="livingHive" class="skyline" width="560" height="420" role="img" aria-label="City rooftops with three beehives."></canvas>
+        <p class="hive-toast" id="hiveToast" role="status" hidden></p>
+        <figcaption class="hive-now">
+          <span class="hn-dot" aria-hidden="true"></span>
+          <span><strong id="hiveWhen">New York</strong><span id="hiveDoing"></span></span>
+        </figcaption>
+        <div class="hive-scrub">
+          <label for="hiveYear">Drag through the hive's year</label>
+          <input type="range" id="hiveYear" min="0" max="11" step="1" value="0">
+          <span class="ticks" id="hiveTicks" aria-hidden="true"></span>
+          <button type="button" class="hive-back" id="hiveNow" hidden>Back to now</button>
+        </div>
+      </figure>
     </div>
   </div>
   <div class="facts"><div class="wrap facts-in">
@@ -336,14 +412,19 @@
 
     <h2 style="margin-top:72px">How booking works</h2>
     <ol class="steps">
-      <li><h3>Tell us about the site</h3><p>Use the booking form or email. Rooftop, backyard, school, or a swarm on the fence.</p></li>
+      <li><h3>Tell us about the site</h3><p>Use the booking form or email. Rooftop, backyard, school, or a swarm on the fence. Planning a hive? <button type="button" class="linkish" data-fit-go>Try the 30-second Hive Fit check</button>.</p></li>
       <li><h3>We reply and plan</h3><p>A keeper checks local rules and the spot, then confirms the date and price in writing.</p></li>
       <li><h3>Bees in good hands</h3><p>We install, inspect, rehome or harvest, and tell you what we found.</p></li>
     </ol>
 
-    <h2 style="margin-top:72px">From the hive</h2>
-    <p class="sub">Photos from the program's Instagram appear here once the account is linked.</p>
-    <div class="gallery" id="gallery"></div>
+    <section class="year" id="hiveYearSec" aria-labelledby="yearH">
+      <h2 id="yearH">The year in a city hive</h2>
+      <p class="sub">What the bees are doing each month in a typical year around New York, what's in bloom, and what we do for them. Tap a month, or drag the bar in the picture above.</p>
+      <div class="year-months" id="yearMonths" role="tablist" aria-label="Months"></div>
+      <div class="year-card" id="yearCard" role="tabpanel" aria-live="polite"></div>
+    </section>
+    <!-- "From the hive" Instagram strip: comes back once the account is linked (it was six empty placeholders). -->
+    <div class="gallery" id="gallery" hidden></div>
 
     <div class="closing">
       <div><h2>Ready for bees?</h2><p>Book a visit and a keeper will get back to you.</p></div>
@@ -380,6 +461,10 @@
     <h2 id="basicsH" style="margin-top:36px">Free Basic Education courses</h2>
     <p>Start with Bee Basics, then go further with hive boxes, protective equipment, bee aid and honey extraction. Each course has a section per page with a narrated video, a progress bar that remembers where you stopped, a short quiz and a certificate when you score 80% or more. Everything here is <strong>Educational</strong> and <strong>free</strong>: add it to your cart and get it straight away, with no payment, sign-up or email.</p>
     <div class="grid" id="basicsGrid" data-course-grid="courses"></div>
+    <div class="offline-card" id="offlineCard" hidden>
+      <div><h3>Take the courses to the apiary</h3><p>Save every free course section, with its pictures, on this device. They open with no signal, out at the hives. Videos stay online-only to save space.</p></div>
+      <div><button type="button" class="cta" id="offlineSave">Save for offline</button><p class="offline-st" id="offlineSt" role="status"></p></div>
+    </div>
     <h3 style="margin-top:30px">Free printables</h3>
     <div class="grid" data-course-grid="downloads"></div>
     <h3 style="margin-top:30px">Quick answers</h3>
@@ -489,7 +574,7 @@
 </main>
 
 <!-- Mee agent: free floating, opens a chat pop-up -->
-<div class="mee-fly" id="meeFly">
+<div class="mee-fly" id="meeFly" role="complementary" aria-label="Bee-yonce, our site guide">
   <div class="mee-hint" id="meeHint" hidden>Hi, I'm <span data-mee-name>Bee-yonce</span>! Tap me to ask about our services.</div>
   <button type="button" class="body" id="meeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="meePop" aria-label="Chat with Bee-yonce"><canvas id="meeCanvas" width="220" height="250" role="img" aria-label="Bee-yonce, a small animated queen bee with a crown, a black lab coat and a honey-stick wand"></canvas></button>
 </div>
@@ -645,7 +730,7 @@ const SERVICES = [
 // Honey Harvest feature action: one source (site/content/honey-harvest.json), shown in Hive Installs, Maintenance and Bee-Better Education.
 function harvestFeature(place){const line=HARVEST.places&&HARVEST.places[place]; if(!line) return "";
   const live=place==="education"?`<button class="cta" data-go="contact" data-svc="Bee-Better Education" data-course="${HARVEST.live.name}">Request ${HARVEST.live.name}</button>`:"";
-  return `<aside class="feature" aria-label="${HARVEST.title}"><span class="ficon" aria-hidden="true">◉</span><div><h3>${HARVEST.title}</h3><p>${line}</p><div class="row"><a class="cta alt" href="${HARVEST.href}">${HARVEST.action}</a>${live}</div></div></aside>`;}
+  return `<aside class="feature" aria-label="${HARVEST.title}"><span class="ficon" aria-hidden="true">◉</span><div><h2 class="h3">${HARVEST.title}</h2><p>${line}</p><div class="row"><a class="cta alt" href="${HARVEST.href}">${HARVEST.action}</a>${live}</div></div></aside>`;}
 document.getElementById("harvestEdu").innerHTML=harvestFeature("education");
 
 // Service cards on Home + service tabs
@@ -660,7 +745,7 @@ SERVICES.forEach((s,n)=>{
   if(tab && s.points.length){
     tab.setAttribute("aria-labelledby",s.id+"H");
     tab.innerHTML=`<div class="band"><div class="wrap"><p class="crumb"><button data-go="home">Home</button> / ${s.name}</p><h1 id="${s.id}H">${s.name}</h1><p class="lead">${s.blurb}</p></div></div>
-      <div class="wrap split"><div><h2>What's included</h2><ul class="ticks">${s.points.map(p=>`<li>${p}</li>`).join("")}</ul>${harvestFeature(s.id)}</div>
+      <div class="wrap split"><div><h2>What's included</h2><ul class="ticks">${s.points.map(p=>`<li>${p}</li>`).join("")}</ul>${s.id==="installs"?'<h2 style="margin-top:36px">Could your space host a hive?</h2><div data-hive-fit></div>':""}${s.id==="swarm"?'<aside class="feature sos-feature"><span class="ficon" aria-hidden="true">!</span><div><h3>Bees right now?</h3><p>Three taps tell you whether it\'s honey bees, what to do while you wait, and send a keeper the details.</p><div class="row"><button type="button" class="cta honey" data-sos>Start Swarm SOS</button></div></div></aside>':""}${harvestFeature(s.id)}</div>
       <aside class="aside" aria-label="Book ${s.name}"><h3>Book ${s.name}</h3><p>Tell us where and when. A keeper confirms the date and price by email before anything is booked.</p>
       <div class="addr"><label for="q-${s.id}">Do we serve your address?</label><div class="in"><input id="q-${s.id}" class="addr-q" autocomplete="street-address" placeholder="Street and town, or ZIP"><button type="button" class="cta small honey addr-go">Check</button></div>
       <p class="addr-res" role="status" aria-live="polite"></p><div class="addr-map" hidden aria-label="Map of our Areas Served" role="img"></div></div>
@@ -874,7 +959,10 @@ function paintTeamMee(){   // the About Us team card shows the same animated Bee
   tg.drawImage(cv,(360-w)/2,6,w,h);
 }
 let last=performance.now(), runFor=0;
+let lastPaint=0;
 function loop(now){
+  if(now-lastPaint<32){requestAnimationFrame(loop);return;}   // 30 frames a second is plenty for her, and halves the work
+  lastPaint=now;
   const dt=Math.min(.05,(now-last)/1000); last=now;
   if(!bee.paused){
     bee.t+=dt; runFor+=dt;
@@ -930,6 +1018,37 @@ const chips=document.getElementById("chips");
 ["Swarm on my fence","Host a rooftop hive","Classes for a school","How do I book?","Are you a person?"].forEach(t=>{
   const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{add(t,"you");answer(t);};chips.appendChild(b);});
 add(`Hi, I'm ${MEE.name}! Ask me about urban beehive services.`,"bee");
+</script>
+
+<script src="living-hive.js" defer></script>
+<script src="hive-fit.js" defer></script>
+<script src="kb-ui.js" defer></script>
+<script>
+// Shortcuts into the new tools, and offline mode for the courses.
+document.addEventListener("click",e=>{ if(e.target.closest("[data-fit-go]")){ show("installs"); setTimeout(()=>document.querySelector("[data-hive-fit]")?.scrollIntoView({behavior:"smooth",block:"center"}),60); }});
+{ const q=new URLSearchParams(location.search);
+  if(q.get("sos")) addEventListener("DOMContentLoaded",()=>document.querySelector("[data-sos]")?.click());
+  if(q.has("month")) addEventListener("DOMContentLoaded",()=>{ const m=+q.get("month"); if(m>=0&&m<12&&window.KB_HIVE){ KB_HIVE.set(m,false); setTimeout(()=>document.getElementById("hiveYearSec")?.scrollIntoView(),100);} });
+  // Swarm SOS on another page carries its answers here.
+  try{ const p=JSON.parse(sessionStorage.getItem("kb-prefill")||"null"); if(p){ sessionStorage.removeItem("kb-prefill"); addEventListener("DOMContentLoaded",()=>setTimeout(()=>window.KB_PREFILL&&KB_PREFILL(p.svc,p.text,/^$/),150)); } }catch(e){}
+}
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(()=>{
+    const card=document.getElementById("offlineCard"), btn=document.getElementById("offlineSave"), st=document.getElementById("offlineSt");
+    if(!card) return; card.hidden=false;
+    if(localStorage.getItem("kb-offline")) st.textContent="Saved on this device. Save again to pick up new sections.";
+    btn.onclick=async()=>{
+      btn.disabled=true; st.textContent="Finding the courses…";
+      try{
+        const xml=await (await fetch("sitemap.xml")).text();
+        const urls=[...xml.matchAll(/<loc>[^<]*\/King-Bee-Ai\/([^<]+\.html)<\/loc>/g)].map(m=>m[1]).filter(u=>u.includes("/")||/^[a-z-]+\.html$/.test(u));
+        const reg=await navigator.serviceWorker.ready, ch=new MessageChannel();
+        ch.port1.onmessage=e=>{const {done,total}=e.data; st.textContent=done<total?`Saving ${done} of ${total}…`:`Saved ${total} pages. They'll open with no signal.`; if(done>=total){btn.disabled=false; localStorage.setItem("kb-offline",new Date().toISOString());}};
+        reg.active.postMessage({type:"save-courses",urls},[ch.port2]);
+      }catch(err){ btn.disabled=false; st.textContent="Couldn't save right now. Try again with a connection."; }
+    };
+  }).catch(()=>{}));
+}
 </script>
 </body>
 </html>

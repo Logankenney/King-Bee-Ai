@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#17130c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='10,3 30,3 40,20 30,37 10,37 0,20' fill='%23f2b705'/%3E%3C/svg%3E">
 <style>
-  :root{--ink:#17130c;--ink-2:#3d352a;--muted:#6a604f;--paper:#fbf5e6;--wax:#fffdf7;--honey:#f2b705;--honey-deep:#a86400;--comb:#fce8a6;--line:#eadfc6;--coat:#17130c;--focus:#1f6fd1;
+  :root{--ink:#17130c;--ink-2:#3d352a;--muted:#6a604f;--paper:#fbf5e6;--wax:#fffdf7;--honey:#f2b705;--honey-deep:#9a5b00;--comb:#fce8a6;--line:#eadfc6;--coat:#17130c;--focus:#1f6fd1;
     --slab:"Rockwell","Rockwell Nova","Roboto Slab","Zilla Slab","Bookman Old Style","DejaVu Serif",Georgia,serif}
   *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;font-size:17px;color:var(--ink);background:var(--paper);line-height:1.6}
   a{color:var(--honey-deep);text-underline-offset:3px} .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
@@ -23,7 +23,8 @@
   .skip{position:absolute;left:12px;top:-60px;background:var(--honey);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700;z-index:9} .skip:focus{top:12px}
   header{position:sticky;top:0;z-index:5;background:var(--coat);color:#fff} header .wrap{max-width:1320px;display:flex;align-items:center;gap:18px;min-height:68px}
   .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--slab);font-weight:700;font-size:1.25rem;white-space:nowrap} .brand svg{width:30px;height:30px}
-  nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none} nav::-webkit-scrollbar{display:none}
+  nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:22px} nav::-webkit-scrollbar{display:none}
+  header .acts{display:flex;align-items:center;gap:8px;flex:none} header a.book{background:var(--honey);color:var(--ink);font-weight:700;border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap} header a.book:hover{background:#ffcb2e}
   nav a{color:#efe5cf;text-decoration:none;padding:8px 9px;border-radius:8px;font-size:14.5px;white-space:nowrap} nav a:hover{color:#fff;background:#2b2419}
   nav a[aria-current]{color:var(--honey);box-shadow:inset 0 -2px 0 var(--honey);border-radius:0}
   nav a.book{background:var(--honey);color:var(--ink);font-weight:700;border-radius:999px;margin-left:8px;padding:8px 15px} nav a.book:hover{background:#ffcb2e;color:var(--ink)}
@@ -38,7 +39,9 @@
   .card{background:var(--wax);border:1px solid var(--line);border-radius:14px;padding:22px} .live{background:var(--honey);border-radius:26px;padding:32px} .live .lead{color:#3b2c05}
   .badge{display:inline-block;font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:999px;background:#fce8a6;border:1px solid var(--honey-deep);color:#5a3d00}
   footer{background:var(--coat);color:#cfc5b0;padding:36px 0;margin-top:30px} footer a{color:#efe5cf} footer a:hover{color:var(--honey)}
-  @media (max-width:700px){header .wrap{flex-wrap:wrap;gap:4px;padding-top:8px} nav{margin-left:0;width:100%;padding-bottom:6px}}
+  @media (max-width:700px){header .wrap{flex-wrap:wrap;gap:4px;padding-top:8px} header .acts{margin-left:auto} nav{order:3;margin-left:0;width:100%;padding-bottom:6px}}
+  @media (max-width:420px){header a.book{padding:7px 12px;font-size:.9rem} .brand{font-size:1.1rem}}
+  .sos-link{all:unset;cursor:pointer;color:var(--honey);text-decoration:underline;text-underline-offset:3px}
 
   [hidden]{display:none!important} button.cta{font:inherit;font-weight:650;cursor:pointer}
   .hero .badges{margin:6px 0 14px} .course-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-2);font-size:.95rem;margin:10px 0 4px}
@@ -62,11 +65,11 @@
   .secbar ol li.read a{background:#e5f6ea;border-color:#2f8f4e} .secbar ol li.here a{background:#17130c;color:#f2b705;border-color:#17130c}
   .secbar .kbprog{margin:0;flex:1;min-width:180px} .secbar .wrap>a{font-weight:700;color:var(--ink)}
   .part h2{font-size:2rem;margin:0 0 6px} .kicker{font-weight:700;color:var(--honey-deep);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
-  .part h3{margin:26px 0 6px;font-size:1.25rem}
+  .part h2,.part h3{margin:26px 0 6px;font-size:1.25rem}
   video{width:100%;border-radius:14px;background:#000;display:block;margin:14px 0 20px;aspect-ratio:16/9}
   figure{margin:16px 0} figure img{width:100%;height:auto;border-radius:14px;display:block;background:#fff} figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
   .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-  .facts{background:#fff6d6;border-left:4px solid var(--honey);border-radius:8px;padding:12px 18px;margin-top:22px} .facts h3{margin:0 0 4px;font-size:1.05rem}
+  .facts{background:#fff6d6;border-left:4px solid var(--honey);border-radius:8px;padding:12px 18px;margin-top:22px} .facts h2,.facts h3{margin:0 0 4px;font-size:1.05rem}
   .caution{background:#fdecea;border-left:4px solid #b42318;border-radius:8px;padding:12px 18px;margin:16px 0}
   .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)} .pager .cta{margin:0}
   .quiz fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 12px;background:var(--wax)} .quiz legend{font-weight:700;padding:0 6px}
@@ -90,8 +93,8 @@
 </head>
 <body>
 <a class="skip" href="bee-basics/water-collection.html#main">Skip to content</a><header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,3 30,3 40,20 30,37 10,37 0,20" fill="#f2b705"/><path d="M13 20h14M15 14h10M15 26h10" stroke="#17130c" stroke-width="3" stroke-linecap="round"/></svg>King Bee Ai</a>
-  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#installs">Hive Installs</a><a href="index.html#maintenance">Maintenance</a><a href="index.html#swarm">Swarm Removal</a><a href="honey-harvest.html">Honey Harvest</a><a href="index.html#education">Bee-Better Education</a><a href="index.html#store">Store</a><a href="index.html#about">About Us</a><a href="index.html#contact">Contact</a><a class="book" href="index.html#contact">Book a visit</a></nav>
-</div></header>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#installs">Hive Installs</a><a href="index.html#maintenance">Maintenance</a><a href="index.html#swarm">Swarm Removal</a><a href="honey-harvest.html">Honey Harvest</a><a href="index.html#education">Bee-Better Education</a><a href="index.html#store">Store</a><a href="index.html#about">About Us</a><a href="index.html#contact">Contact</a></nav><span class="acts"><button class="find-btn" type="button" data-finder aria-label="Search the site (press /)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="book" href="index.html#contact">Book a visit</a></span>
+</div></header><script src="kb-ui.js" defer></script>
 <main id="main">
 <nav class="secbar" aria-label="Course sections"><div class="wrap"><a href="bee-basics.html">Course home</a><ol><li data-kb-sec="meeting-bees-safely"><a href="bee-basics/meeting-bees-safely.html" aria-label="Section 1: Meeting bees safely">1</a></li><li data-kb-sec="what-bees-need"><a href="bee-basics/what-bees-need.html" aria-label="Section 2: What bees need">2</a></li><li data-kb-sec="inside-the-hive"><a href="bee-basics/inside-the-hive.html" aria-label="Section 3: Inside the hive">3</a></li><li data-kb-sec="flowers-and-pollen"><a href="bee-basics/flowers-and-pollen.html" aria-label="Section 4: Flowers, nectar and pollen">4</a></li><li data-kb-sec="water-collection" class="here"><a href="bee-basics/water-collection.html" aria-label="Section 5: Water collection" aria-current="page">5</a></li><li data-kb-sec="queen-and-workers"><a href="bee-basics/queen-and-workers.html" aria-label="Section 6: The queen, the workers and the drones">6</a></li><li><a href="bee-basics/quiz.html" aria-label="Quiz and certificate">✓</a></li></ol><div class="kbprog"><div class="bar" data-kb-bar-wrap role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-kb-bar></i></div><p data-kb-count aria-live="polite"></p></div></div></nav>
 <section class="part"><div class="wrap">
@@ -100,12 +103,12 @@
   <video controls preload="none" playsinline poster="bee-basics/videos/water-collection.jpg" aria-label="Water collection video"><source src="bee-basics/videos/water-collection.mp4" type="video/mp4"><track kind="captions" src="bee-basics/videos/water-collection.vtt" srclang="en" label="English" default></video>
   
   <div class="figs"><figure><img src="bee-basics/img/photos/water-collection.jpg" alt="A row of honey bees drinking water at the edge of a wet blue sponge" loading="lazy" width="1280" height="528"><figcaption>Photo: Anne Worner, <a href="https://commons.wikimedia.org/wiki/File:The_Buzz_About_Bees_(Explored_August_12,_2018)_-_Flickr_-_Anne_Worner.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></figcaption></figure></div>
-  <h3>Why bees need water</h3><p>Bees drink water, use it to dilute stored honey into food for larvae, and use it to keep the hive cool.</p><h3>Evaporative cooling</h3><p>On hot days, bees spread droplets of water across the comb and fan their wings. As the water evaporates it cools the hive, the same way sweat cools you.</p><h3>Safe places to drink</h3><p>Bees cannot swim. They need a landing spot while they drink, such as a wet stone, a floating cork or the edge of a puddle.</p><h3>Build a bee bath</h3><p>Fill a shallow dish with pebbles or marbles, then add water so the tops of the stones stay dry. Place it near flowers and refresh it every day or two.</p>
+  <h2>Why bees need water</h2><p>Bees drink water, use it to dilute stored honey into food for larvae, and use it to keep the hive cool.</p><h2>Evaporative cooling</h2><p>On hot days, bees spread droplets of water across the comb and fan their wings. As the water evaporates it cools the hive, the same way sweat cools you.</p><h2>Safe places to drink</h2><p>Bees cannot swim. They need a landing spot while they drink, such as a wet stone, a floating cork or the edge of a puddle.</p><h2>Build a bee bath</h2><p>Fill a shallow dish with pebbles or marbles, then add water so the tops of the stones stay dry. Place it near flowers and refresh it every day or two.</p>
   
-  <div class="facts"><h3>Did you know?</h3><ul><li>On a hot day a colony can use more than a quart of water.</li><li>Bees remember reliable water sources and recruit sisters to them.</li><li>Water is carried in the same honey stomach used for nectar.</li></ul></div>
+  <div class="facts"><h2>Did you know?</h2><ul><li>On a hot day a colony can use more than a quart of water.</li><li>Bees remember reliable water sources and recruit sisters to them.</li><li>Water is carried in the same honey stomach used for nectar.</li></ul></div>
   <div class="pager" data-end="water-collection"><a class="cta alt" href="bee-basics/flowers-and-pollen.html">← 4. Flowers, nectar and pollen</a><a class="cta alt" href="bee-basics.html">Course home</a><a class="cta" href="bee-basics/queen-and-workers.html">Next: 6. The queen, the workers and the drones →</a></div>
 </div></section>
 </main>
-<footer><div class="wrap">King Bee Ai · Urban Beehive Services · New York, Connecticut, New Jersey, Pennsylvania · a <a href="https://mentisveritas.com">Mentis Veritas</a> family product · <a href="mailto:hello@kingbee.com">hello@kingbee.com</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div></footer>
+<footer><div class="wrap">King Bee Ai · Urban Beehive Services · New York, Connecticut, New Jersey, Pennsylvania · a <a href="https://mentisveritas.com">Mentis Veritas</a> family product · <a href="mailto:hello@kingbee.com">hello@kingbee.com</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Bees right now? <button type="button" class="sos-link" data-sos>Swarm SOS</button></div></footer>
 </body>
 </html>
