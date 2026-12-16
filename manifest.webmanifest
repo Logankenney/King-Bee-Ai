@@ -1,0 +1,20 @@
+{
+  "name": "King Bee Ai",
+  "short_name": "King Bee",
+  "description": "Urban beehive services in NY, CT, NJ and PA, and free bee courses that work offline at the apiary.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17130c",
+  "theme_color": "#17130c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Swarm SOS", "url": "./?sos=1" },
+    { "name": "Free courses", "url": "./#education" },
+    { "name": "Book a visit", "url": "./#contact" }
+  ]
+}
